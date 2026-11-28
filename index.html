@@ -289,6 +289,13 @@ button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 .inl{display:flex;gap:6px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd)}
 .inl input{flex:1}
 .bub.sel{outline:2px solid var(--ac);outline-offset:2px}
+.rcl{border-radius:16px;overflow:hidden;border:1px solid var(--bd);max-height:340px;overflow-y:auto}
+.rcp{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:9px 12px;text-align:right;font-size:.8em;color:#3c4c6b;box-shadow:none}
+.rcp:last-child{border-bottom:0}
+.rcp span:first-child{text-align:right;flex:1}
+.rcp.sup{color:var(--ac);font-weight:800;background:var(--acs)}
+.rcp.sel{box-shadow:inset 3px 0 0 var(--ac)}
+.rcp .adm{font-size:.68em;padding:1px 7px;border-radius:999px;background:var(--acs);color:var(--ac);font-weight:700;flex:none}
 </style></head><body>
 <div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside><div style="text-align:center;font-size:11px;color:#888;margin:8px">نسخه ۵.۲</div>
 <script>
@@ -341,7 +348,7 @@ const S = {tab: 'submit', edit: null, viewId: null, ws: null, wid: null, M: null
   isSuper: false, ch: [], cats: [], fields: [], weeks: [], done: new Set(), saved: false, today: null, platformLogo: null, mships: [], iconDraft: {}};
 let legacy = false;
 
-const logo = (n = 40, src) => { const s = src !== undefined ? src : (S.ws?.logo || S.platformLogo); return s ? `<img src="${s}" alt="" style="width:${n}px;height:${n}px;object-fit:contain">` : DEF_LOGO.replace('<svg ', `<svg width="${n}" height="${n}" `); };
+const logo = (n = 40, src) => { const s2 = src !== undefined ? src : (S.ws?.logo || S.platformLogo); return `<img src="${s2 || './logo.png'}" alt="" style="width:${n}px;height:${n}px;object-fit:contain">`; };
 const av = (p, n = 56) => p.avatar ? `<img class=\"av\" src=\"${p.avatar}\" alt=\"\" style=\"width:${n}px;height:${n}px\">` : `<div class=\"av\" style=\"width:${n}px;height:${n}px;background:none\">${defAvatar(p.gender, n)}</div>`;
 const nmOf = p => p ? (((p.name || '') + ' ' + (p.last_name || '')).trim() || '—') : '—';
 function notify(t, ok = true) {
@@ -539,7 +546,7 @@ async function readForm(keys, reqMap, cur = {}) {
   for (const k of keys) {
     const m = FIELDS[k]; let v = null;
     if (m.t === 'jdate') v = jdRead('f_' + k);
-    else if (m.t === 'file') { const f = $('#f_' + k).files[0]; if (f) v = await resizeImg(f, 256); }
+    else if (m.t === 'file') { const f = $('#f_' + k).files[0]; if (f) v = await resizeImg(f, 128); }
     else if (m.t === 'num' || m.t === 'dec') v = normD($('#f_' + k).value) || null;
     else if (m.t === 'loc') v = $('#f_' + k).dataset.v || null;
     else v = ($('#f_' + k).value || '').trim() || null;
@@ -564,7 +571,7 @@ async function boot() {
   const {data: {session}} = await sb.auth.getSession();
   if (!session) {
     const g = await sb.from('game_settings').select('logo').single();
-    if (!g.error) S.platformLogo = g.data.logo;
+    S.platformLogo = (!g.error && g.data.logo) || './logo.png';
     return authView('login');
   }
   S.uid = session.user.id;
@@ -572,7 +579,7 @@ async function boot() {
     sb.from('game_settings').select('logo').single(),
     sb.from('profiles').select('*').eq('id', S.uid).single(),
     sb.from('memberships').select('*').eq('user_id', S.uid)]);
-  if (!g.error) S.platformLogo = g.data.logo;
+  S.platformLogo = (!g.error && g.data.logo) || './logo.png';
   if (p.error || !p.data || p.data.status !== 'active') { await sb.auth.signOut(); return authView('login'); }
   S.me = p.data; S.isSuper = !!p.data.is_super;
   if (mm.error) return notify('خطا: ' + mm.error.message, false);
@@ -638,7 +645,7 @@ async function logout() { closeDrawer(); await sb.auth.signOut(); S.ws = null; S
 async function wsListView() {
   S.ws = null; S.wid = null; S.edit = null;
   $('#app').innerHTML = loaderHtml();
-  const all = (await sb.from('workspaces').select('id,name,visibility,logo,status,code,max_members').order('name')).data || [];
+  const all = (await sb.from('workspaces').select('id,name,visibility,status,code,max_members').order('name')).data || [];
   const W = {}; all.forEach(w => W[w.id] = w);
   const mine = {}; S.mships.forEach(m => mine[m.workspace_id] = m);
   const statusOf = m => m.status === 'active' ? (m.role === 'admin' ? 'ادمین' : 'عضو') : m.status === 'completed' ? 'تکمیل‌شده' : m.status === 'pending' ? 'منتظر تایید ادمین' : 'خارج شده';
@@ -761,7 +768,7 @@ async function changeMax(id, cur) {
 async function setPlatformLogo(inp) {
   const f = inp.files[0]; if (!f) return;
   try {
-    const data = await resizeImg(f, 256, 'image/png');
+    const data = await resizeImg(f, 128, 'image/png');
     const {error} = await sb.from('game_settings').update({logo: data}).eq('id', 1);
     if (error) throw error;
     notify('لوگو تغییر کرد ✅'); boot();
@@ -1099,7 +1106,7 @@ function toggleHist(btn) { const el = $('#histMore'); const open = el.style.disp
 async function uploadAvatar(inp) {
   const f = inp.files[0]; if (!f) return;
   try {
-    const avatar = await resizeImg(f, 256);
+    const avatar = await resizeImg(f, 128);
     const {error} = await sb.rpc('update_member_profile', {p_ws: S.wid, p_profile: {avatar}});
     if (error) throw error;
     notify('عکس ذخیره شد ✅'); reload();
@@ -1391,7 +1398,7 @@ async function saveFields() {
 async function setLogo(inp) {
   const f = inp.files[0]; if (!f) return;
   try {
-    const data = await resizeImg(f, 256, 'image/png');
+    const data = await resizeImg(f, 128, 'image/png');
     const {error} = await sb.from('workspaces').update({logo: data}).eq('id', S.wid);
     if (error) throw error;
     notify('لوگوی لیگ تغییر کرد ✅'); reload();
@@ -1487,10 +1494,15 @@ async function chatView(tab) {
   const {data: mem} = await sb.rpc('get_scores', {p_ws: S.wid, p_from: S.today});
   const NAME = {}; (mem || []).forEach(r => NAME[r.member_id] = r.name);
   if (S.chatTab === 'new') {
-    const opts = `<optgroup label="گروه‌ها"><option value="ADMINS">ادمین‌های لیگ</option><option value="SUPPORT">پشتیبان چالشکده</option></optgroup><optgroup label="اعضای لیگ">` + Object.entries(NAME).filter(([id]) => id !== S.uid).map(([id, n]) => `<option value="${id}">${esc(n)}</option>`).join('') + `</optgroup>`;
+    const {data: ids} = await sb.rpc('league_admin_ids', {p_ws: S.wid});
+    const adminSet = new Set(ids || []);
+    const members = Object.entries(NAME).filter(([id]) => id !== S.uid).sort((a, b) => a[1].localeCompare(b[1], 'fa'));
+    const rows = [`<button type="button" class="rcp sup" data-v="SUPPORT" onclick="pickRcp(this)"><span>پشتیبان چالشکده</span></button>`]
+      .concat(members.map(([id, n]) => `<button type="button" class="rcp mem" data-v="${id}" onclick="pickRcp(this)"><span>${esc(n)}</span>${adminSet.has(id) ? '<span class="adm">ادمین</span>' : ''}</button>`));
     m.innerHTML = seg + `<div class="c"><h3>پیام جدید</h3>
-      <label class="mu">گیرنده<select id="msg_to"><option value="">انتخاب کنید</option>${opts}</select></label>
-      <label class="mu" style="margin-top:8px">متن پیام<textarea id="msg_body" rows="4" maxlength="1000"></textarea></label>
+      <div class="rcl">${rows.join('')}</div>
+      <input type="hidden" id="msg_to">
+      <label class="mu" style="margin-top:10px">متن پیام<textarea id="msg_body" rows="4" maxlength="1000"></textarea></label>
       <button class="p big" style="margin-top:10px" onclick="sendMsg()">ارسال پیام</button></div>`;
     return;
   }
@@ -1531,8 +1543,9 @@ async function groupChatView(refresh) {
     <div class="gbox"><div class="grow"><input id="gtxt" placeholder="پیام خود را بنویسید…" maxlength="1000"><button class="p small" onclick="sendGroup()">ارسال</button></div></div></div>`;
   const box = $('#gmsgs'); if (box) box.scrollTop = box.scrollHeight;
   clearInterval(S.gTimer);
-  S.gTimer = setInterval(() => { if (S.tab === 'chat') groupChatView(true); }, 15000);
+  S.gTimer = setInterval(() => { if (S.tab === 'chat' && !document.hidden) groupChatView(true); }, 20000);
 }
+function pickRcp(btn) { document.querySelectorAll('.rcp').forEach(b => b.classList.remove('sel')); btn.classList.add('sel'); $('#msg_to').value = btn.dataset.v; }
 async function setReply(id) {
   S.replyTo = id;
   await groupChatView();
