@@ -249,7 +249,7 @@ button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 .linkrow{display:flex;gap:8px;align-items:center;margin-top:8px;width:100%}
 .linkbtn{flex:1;min-width:0;text-align:start;background:#f3f7fd;border:0;border-radius:12px;padding:10px;font-size:.8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gchat{display:block;height:auto;padding-bottom:150px}
-.gbox{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);width:min(92vw,400px);margin:0;padding:8px;background:var(--card);border-radius:20px;box-shadow:0 8px 24px rgba(20,40,75,.14);z-index:4}
+.gbox{position:fixed;bottom:74px;left:12px;right:12px;transform:none;width:auto;margin:0;padding:8px;background:var(--card);border-radius:20px;box-shadow:0 8px 24px rgba(20,40,75,.14);z-index:4}
 .gbox input{border:1px solid var(--bd)}
 .gbox input:focus{border-color:var(--ac)}
 .grow{display:flex;gap:8px}
@@ -559,7 +559,7 @@ function captureJoin() {
   if (t) { localStorage.setItem('wcd_join', t); history.replaceState(null, '', location.pathname); }
 }
 async function boot() {
-  if (!S.booted) { S.booted = true; $('#app').innerHTML = loaderHtml(); }
+  $('#app').innerHTML = loaderHtml();
   captureJoin();
   const {data: {session}} = await sb.auth.getSession();
   if (!session) {
@@ -637,6 +637,7 @@ async function logout() { closeDrawer(); await sb.auth.signOut(); S.ws = null; S
 /* ---------- فهرست لیگ‌ها، عضویت، سوپر ادمین ---------- */
 async function wsListView() {
   S.ws = null; S.wid = null; S.edit = null;
+  $('#app').innerHTML = loaderHtml();
   const all = (await sb.from('workspaces').select('id,name,visibility,logo,status,code,max_members').order('name')).data || [];
   const W = {}; all.forEach(w => W[w.id] = w);
   const mine = {}; S.mships.forEach(m => mine[m.workspace_id] = m);
@@ -769,7 +770,7 @@ async function setPlatformLogo(inp) {
 
 /* ---------- قاب لیگ ---------- */
 async function openWs(id, tab) {
-  if (!S.ws) $('#app').innerHTML = loaderHtml();
+  if (!S.ws) $('#app').innerHTML = loaderHtml(); else if ($('#main')) $('#main').innerHTML = loaderHtml();
   const today0 = todayIn('Asia/Tehran');
   const [wr, mm, ch, cats, wk, fl, sub] = await Promise.all([
     sb.from('workspaces').select('*').eq('id', id).single(),
@@ -869,9 +870,7 @@ function tot() {
   const all = a.length && done.length === a.length, bonus = all && S.ws.bonus_enabled ? lvlBonus(L) : 0;
   $('#tot').innerHTML = `<span class="chip">امتیاز پایه ${fa(base)}</span><span class="chip">پاداش ${fa(bonus)}</span><b class="sum">مجموع ${fa(base + bonus)}</b>`;
   const same = ck.length === S.done.size && ck.every(x => S.done.has(x)); const sbtn = $('#saveBtn'); if (sbtn) sbtn.disabled = same;
-  const nowAll = a.length > 0 && a.every(c => ck.includes(c.id));
-  if (nowAll && !S.wasAll) celebrate();
-  S.wasAll = nowAll;
+
 }
 async function summary() {
   const P = curPeriod(); if (!P) return;
@@ -884,45 +883,65 @@ async function summary() {
   <div class="mu">🔥 استریک فعلی: <b>${fa(S.M.current_streak)}</b> روز</div></div></div>`;
 }
 
-// ---- انیمیشن امتیاز: ستاره از سطر چالش به مجموع امتیاز پرواز می‌کند ----
+// ---- انیمیشن امتیاز: ستاره از عدد امتیاز چالش به مجموع امتیاز پرواز می‌کند ----
 function tickFx(inp) {
   const label = inp.closest('label');
   const c = lvlChallenges(S.M.level).find(x => x.id === inp.value);
   tot();
-  if (inp.checked && c && label) flyPoints(label, c.base_points);
+  if (inp.checked && c && label) flyPoints(label.querySelector('.pt') || label, c.base_points);
 }
 function flyPoints(fromEl, pts) {
   const to = $('#tot .sum'); if (!to) return;
   const a = fromEl.getBoundingClientRect(), b = to.getBoundingClientRect();
   const star = document.createElement('div'); star.className = 'flystar';
   star.innerHTML = `⭐<span>+${fa(pts)}</span>`;
-  star.style.left = (a.left + a.width / 2) + 'px'; star.style.top = (a.top + a.height / 2) + 'px';
+  const ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+  star.style.left = ax + 'px'; star.style.top = ay + 'px';
   document.body.appendChild(star);
-  const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+  const dx = (b.left + b.width / 2) - ax, dy = (b.top + b.height / 2) - ay;
   const anim = star.animate([
-    {transform: 'translate(-50%,-50%) scale(.6)', opacity: 1},
-    {transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.2)`, opacity: .9}],
-    {duration: 750, easing: 'cubic-bezier(.4,0,.2,1)'});
-  anim.onfinish = () => { star.remove(); const t = $('#tot .sum'); if (t) { t.classList.remove('pop2'); void t.offsetWidth; t.classList.add('pop2'); } };
+    {transform: 'translate(-50%,-50%) scale(.8)', opacity: 1},
+    {transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.15)`, opacity: .95}],
+    {duration: 800, easing: 'cubic-bezier(.45,0,.2,1)'});
+  anim.onfinish = () => {
+    star.remove(); playCoin();
+    const t = $('#tot .sum'); if (t) { t.classList.remove('pop2'); void t.offsetWidth; t.classList.add('pop2'); }
+  };
+}
+// صدای سکه که در صندوق می‌افتد
+function playCoin() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)(); const now = ctx.currentTime;
+    [[1320, 0], [1760, 0.09], [2350, 0.17]].forEach(([f, t]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(f, now + t);
+      g.gain.setValueAtTime(0.0001, now + t);
+      g.gain.exponentialRampToValueAtTime(0.35, now + t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + t + 0.22);
+      o.connect(g); g.connect(ctx.destination); o.start(now + t); o.stop(now + t + 0.25);
+    });
+    setTimeout(() => ctx.close(), 700);
+  } catch (e) {}
 }
 
-// ---- جشن: انفجار نورافشانی، لرزش صفحه، صدای تشویق و پیام تبریک ----
+// ---- جشن: نورافشانی، لرزش، صدای تشویق، پیام تبریک (موقع ثبت) ----
 function playApplause() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const rate = ctx.sampleRate, dur = 2.4, len = Math.floor(rate * dur);
+    const rate = ctx.sampleRate, dur = 3.4, len = Math.floor(rate * dur);
     const buf = ctx.createBuffer(1, len, rate), d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) {
-      const t = i / rate;
-      const burst = Math.pow(Math.abs(Math.sin(t * 24 + Math.sin(t * 3))), 6);
-      const env = Math.exp(-t * 1.1) * (0.35 + 0.65 * burst);
-      d[i] = (Math.random() * 2 - 1) * env * 0.7;
+    for (let k = 0; k < 260; k++) {
+      const t0 = (Math.pow(Math.random(), 0.8) * 2.7) + Math.random() * 0.15;
+      const start = Math.floor(t0 * rate), L = Math.floor(rate * (0.018 + Math.random() * 0.025));
+      const amp = 0.2 + Math.random() * 0.45;
+      for (let i = 0; i < L && start + i < len; i++) d[start + i] += (Math.random() * 2 - 1) * amp * Math.exp(-i / (L * 0.3));
     }
+    for (let i = 0; i < len; i++) { const t = i / rate; const env = Math.min(1, t * 3) * Math.exp(-Math.max(0, t - 1.5) * 1.8); d[i] += (Math.random() * 2 - 1) * 0.05 * env; }
     const src = ctx.createBufferSource(); src.buffer = buf;
-    const filt = ctx.createBiquadFilter(); filt.type = 'bandpass'; filt.frequency.value = 2200; filt.Q.value = 0.7;
-    const gain = ctx.createGain(); gain.gain.value = 0.9;
-    src.connect(filt); filt.connect(gain); gain.connect(ctx.destination); src.start();
-    setTimeout(() => ctx.close(), 2600);
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.6;
+    const gain = ctx.createGain(); gain.gain.value = 0.85;
+    src.connect(bp); bp.connect(gain); gain.connect(ctx.destination); src.start();
+    setTimeout(() => ctx.close(), dur * 1000 + 300);
   } catch (e) {}
 }
 function celebrate() {
@@ -948,12 +967,14 @@ function celebrate() {
   requestAnimationFrame(frame);
   ov.onclick = () => ov.remove();
 }
+
 async function save() {
   const ck = [...document.querySelectorAll('.ch input:checked')].map(i => i.value);
   const {error} = await sb.rpc('submit_today', {p_ws: S.wid, p_done: ck});
   if (error) return notify('ثبت انجام نشد: ' + error.message, false);
   const a = lvlChallenges(S.M.level), all = a.length && a.every(c => ck.includes(c.id));
   notify(all ? 'عالی! امروز همه چالش‌ها کامل شد 🎉' : 'ثبت شد ✅');
+  if (all) celebrate();
   reload();
 }
 
@@ -1466,7 +1487,7 @@ async function chatView(tab) {
   const {data: mem} = await sb.rpc('get_scores', {p_ws: S.wid, p_from: S.today});
   const NAME = {}; (mem || []).forEach(r => NAME[r.member_id] = r.name);
   if (S.chatTab === 'new') {
-    const opts = Object.entries(NAME).filter(([id]) => id !== S.uid).map(([id, n]) => `<option value="${id}">${esc(n)}</option>`).join('');
+    const opts = `<optgroup label="گروه‌ها"><option value="ADMINS">ادمین‌های لیگ</option><option value="SUPPORT">پشتیبان چالشکده</option></optgroup><optgroup label="اعضای لیگ">` + Object.entries(NAME).filter(([id]) => id !== S.uid).map(([id, n]) => `<option value="${id}">${esc(n)}</option>`).join('') + `</optgroup>`;
     m.innerHTML = seg + `<div class="c"><h3>پیام جدید</h3>
       <label class="mu">گیرنده<select id="msg_to"><option value="">انتخاب کنید</option>${opts}</select></label>
       <label class="mu" style="margin-top:8px">متن پیام<textarea id="msg_body" rows="4" maxlength="1000"></textarea></label>
@@ -1539,10 +1560,21 @@ async function sendMsg() {
   const to = $('#msg_to').value, body = $('#msg_body').value.trim();
   if (!to) return notify('گیرنده را انتخاب کنید', false);
   if (!body) return notify('متن پیام خالی است', false);
-  const {error} = await sb.from('messages').insert({workspace_id: S.wid, sender_id: S.uid, recipient_id: to, body});
+  let targets = [];
+  if (to === 'ADMINS') {
+    const {data: ids, error} = await sb.rpc('league_admin_ids', {p_ws: S.wid});
+    if (error) return notify(error.message, false);
+    targets = (ids || []).filter(x => x !== S.uid);
+  } else if (to === 'SUPPORT') {
+    const {data: sid, error} = await sb.rpc('support_user_id');
+    if (error || !sid) return notify('پشتیبان در دسترس نیست', false);
+    targets = [sid];
+  } else targets = [to];
+  if (!targets.length) return notify('گیرنده‌ای برای ارسال پیدا نشد', false);
+  const rows = targets.map(t => ({workspace_id: S.wid, sender_id: S.uid, recipient_id: t, body}));
+  const {error} = await sb.from('messages').insert(rows);
   if (error) return notify('ارسال نشد: ' + error.message, false);
   notify('پیام ارسال شد ✅'); chatView('out');
 }
-
 boot().catch(e => showFatal(e.message || String(e)));
 </script></body></html>
