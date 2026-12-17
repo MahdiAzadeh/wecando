@@ -339,7 +339,7 @@ button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 .pub-t{font-size:1.7em;font-weight:800;line-height:1.6;margin:10px 0 4px}
 .pub-cov{width:100%;border-radius:14px;margin-bottom:8px;display:block}
 </style></head><body>
-<div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside><div style="text-align:center;font-size:11px;color:#888;margin:8px">نسخه ۵.۳</div>
+<div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside><div style="text-align:center;font-size:11px;color:#888;margin:8px">نسخه ۵.۴</div>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
 const SUPABASE_URL = "https://ekmiynpjugfqdnwfofgn.supabase.co";
@@ -1749,7 +1749,7 @@ function blClean(html) {
       if (!tag) { walk(n, dst); return; }
       const e = document.createElement(tag);
       if (['p', 'h2', 'h3', 'li', 'blockquote'].includes(tag)) {
-        const al = String(n.style.textAlign || n.getAttribute('align') || '').replace('-webkit-', '').toLowerCase();
+        const al = String(n.dataset.al || n.style.textAlign || n.getAttribute('align') || '').replace('-webkit-', '').toLowerCase();
         if (ALIGN.includes(al)) e.dataset.al = al;
       }
       if (tag !== 'br' && tag !== 'hr') walk(n, e);
