@@ -1,6 +1,6 @@
 // نسخه کش را هر بار که فایل‌ها تغییر می‌کنند بالا ببرید
-const CACHE = 'challeshkade-v6';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './logo.png'];
+const CACHE = 'wecando-v6';
+const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(

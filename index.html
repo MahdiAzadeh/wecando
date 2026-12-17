@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>چالشکده</title>
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#2f7bf6">
+<meta name="theme-color" content="#2f9e6b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="چالشکده">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -95,209 +95,50 @@ th.today,td.today{background:var(--today);font-weight:700}
 .bdg{position:absolute;top:10px;inset-inline-end:10px;background:#e0533d;color:#fff;border-radius:20px;min-width:26px;height:26px;padding:0 8px;font-size:.8em;display:grid;place-items:center}
 .bdg.warn{background:#b7791f}
 .admhead{display:flex;align-items:center;gap:10px;margin:6px 0 8px;flex-wrap:wrap}.admhead h2{margin:0;font-size:1.15em}
-:root{--bg:#f3f7fd;--card:#ffffff;--tx:#14284b;--mu:#7b87a1;--ac:#2f7bf6;--ac2:#17305f;--bd:#e5ecf7;--wait:#c27c12;--today:#fff4d6}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1830;--card:#18243f;--tx:#e8eefc;--mu:#93a0bf;--ac:#4d8dff;--ac2:#2a4a8a;--bd:#263559;--wait:#e0a84a;--today:#3a3320}}
-body{background:linear-gradient(180deg,#e4edff 0,var(--bg) 340px);padding:12px 12px 120px;max-width:680px}
-.top{margin:6px 2px 10px}
-.top span{font-size:1.05em;font-weight:800}
-.top button.ghost2{border-radius:999px;background:var(--card);box-shadow:0 2px 10px rgba(20,40,75,.08);border:none;padding:8px 16px;font-weight:700;color:var(--tx)}
-.hero{background:none;color:var(--tx);padding:6px 2px;box-shadow:none;border-radius:0}
-.hero .mu2{color:var(--mu)}
-.hero h1{font-size:1.5em;font-weight:800}
-.hero button.ghost{background:var(--card);color:var(--tx);box-shadow:0 2px 10px rgba(20,40,75,.08);border-radius:999px}
-.c{background:var(--card);border:none;border-radius:24px;box-shadow:0 8px 24px rgba(20,40,75,.06);padding:16px}
-.c h3{font-weight:800}
-input,select,textarea{background:#f3f7fd;border:1px solid transparent;border-radius:14px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);background:var(--card)}
-button{border-radius:14px}
-button.p{background:var(--ac2);box-shadow:0 8px 18px rgba(23,48,95,.25);border:0;border-radius:18px;font-weight:800}
-button.p:active{box-shadow:0 2px 6px rgba(23,48,95,.25)}
-button.big{padding:16px;border-radius:18px}
-button.small{border-radius:12px}
-.stat{background:linear-gradient(135deg,var(--acs),#f7fbff);border-radius:24px;box-shadow:none;padding:16px 18px}
-.stat::after{content:"🏆";font-size:36px;margin-inline-start:auto;flex:none}
-.stat .big2{font-size:1.35em}
-.ring{background:conic-gradient(var(--ac) calc(var(--p)*1%),#e3eaf7 0)}
-.ring::before{background:var(--card)}
-.ch{border:none;border-radius:20px;background:var(--card);box-shadow:0 6px 18px rgba(20,40,75,.07);padding:14px;margin:12px 0;border-inline-start:5px solid var(--cc,#9aa6bf)}
-.ch:has(input:checked){border:none;border-inline-start:5px solid var(--cc,#9aa6bf);background:var(--card);box-shadow:0 8px 22px rgba(47,123,246,.14)}
-.ch input[type=checkbox]{border:2px solid #d3ddf0}
-.ch input[type=checkbox]:checked{background:#24b56a;border-color:#24b56a}
-.ch .ib{width:50px;height:50px;border-radius:16px}
-.ch .ct{font-weight:700}
-.ch .ct small{color:var(--mu)}
-.pt{background:var(--acs);color:var(--ac);border-radius:14px;padding:8px 12px;font-weight:800;min-width:46px;text-align:center}
-#tot{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--acs);border-radius:18px;padding:12px 16px;margin:14px 0;font-weight:700;color:var(--tx)}
-#tot .chip{background:transparent;padding:0;margin:0;font-weight:600;color:var(--mu)}
-#tot .sum{color:var(--tx);font-weight:800}
-.tabs{left:12px;right:12px;bottom:12px;border-radius:26px;border:none;box-shadow:0 12px 32px rgba(20,40,75,.16);padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}
-.tabs button{padding:6px 6px;border-radius:16px;position:relative;color:var(--mu)}
-.tabs .on{color:var(--ac);font-weight:800}
-.tabs .on::after{content:"";position:absolute;bottom:-6px;width:26px;height:4px;border-radius:4px;background:var(--ac)}
-.tabs svg{stroke:currentColor}
-.tile{border-radius:26px 34px 26px 34px;box-shadow:0 8px 22px rgba(20,40,75,.07)}
-.tile:nth-child(even){border-radius:34px 26px 34px 26px}
-.tico{border-radius:18px}
-.av{box-shadow:0 0 0 3px var(--card)}
-.tag{background:var(--acs);color:var(--ac);font-weight:700}
-.row{border-bottom:1px solid #eef3fb}
-.toast{border-radius:16px}
-.banner{background:#fff4e0;color:#8a5a00;border-radius:16px}
-.badge.wait{border-radius:999px}
-.bdg{box-shadow:0 2px 6px rgba(224,83,61,.35)}
-.jd select{background:#f3f7fd}
-table{border-spacing:0}
-td,th{border-bottom:1px solid #eef3fb}
-tr.me td{background:var(--acs)}
-.prof-btn{width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;margin-inline-start:auto;background:var(--card);box-shadow:0 4px 12px rgba(20,40,75,.1);border:0;color:var(--tx)}
-#drw-bg{position:fixed;inset:0;background:rgba(10,20,45,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
-body.drw-open #drw-bg{opacity:1;pointer-events:auto}
-#drw{position:fixed;top:0;bottom:0;right:0;width:66vw;max-width:440px;background:var(--card);transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:30;padding:14px 16px 24px;overflow-y:auto;border-radius:26px 0 0 26px;box-shadow:-10px 0 30px rgba(20,40,75,.15)}
-body.drw-open #drw{transform:none}
-.drw-head{display:flex;justify-content:flex-start}
-.drw-me{text-align:center;padding:8px 0 14px}.drw-me h2{font-size:1.1em;margin:10px 0 0}
-.drw-item{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:14px 8px;border-bottom:1px solid #eef3fb;text-align:start;font-weight:700;color:var(--tx);border-radius:0}
-.drw-ic{width:36px;height:36px;border-radius:12px;background:var(--acs);color:var(--ac);display:grid;place-items:center;flex:none}
-.drw-item.danger .drw-ic{background:#fde8e8;color:#c0392b}
-.tabs{left:50%;right:auto;transform:translateX(-50%);width:min(92vw,400px);bottom:10px;padding:5px 8px;background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.75);border-radius:999px;box-shadow:0 8px 24px rgba(20,40,75,.12)}
-.tabs button{padding:2px 8px;font-size:.66em;gap:0}
-.tabs svg{width:18px;height:18px}
-.tabs .on::after{bottom:-3px;width:18px;height:3px}
-.bang{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--mu);color:var(--mu);font-size:.72em;font-weight:800;margin-inline-start:6px;vertical-align:middle;cursor:pointer}
-.lg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.lg-top .icon{border-radius:50%;width:48px;height:48px;background:var(--card);box-shadow:0 4px 12px rgba(20,40,75,.1)}
-.lg-scroll{overflow-x:auto;margin-top:12px;border-radius:18px;background:#f4f8ff;padding:4px 0}
-.lgt{border-collapse:separate;border-spacing:0 6px;width:max-content;min-width:100%;font-size:.85em;direction:rtl}
-.lgt th{color:var(--mu);font-weight:700;padding:8px 10px;white-space:nowrap;background:transparent;border:0}
-.lgt td{background:#fff;padding:9px 10px;text-align:center;border:0;white-space:nowrap}
-.lgt tr td:first-child{border-radius:0 14px 14px 0}.lgt tr td:last-child{border-radius:14px 0 0 14px}
-.lgt tr.me td{background:var(--acs)}
-.lgt th.today,.lgt td.today{color:var(--ac);font-weight:800}
-.lgt .tot{display:inline-block;min-width:44px;padding:6px 10px;border-radius:12px;background:var(--acs);color:var(--ac);font-weight:800}
-.lgt .tot.first{background:var(--ac);color:#fff}
-.dots{color:#aab6cc;letter-spacing:2px}
-.lg-next{margin:8px auto 0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f4f8ff;border:0;color:var(--tx)}
-.seg{display:flex;background:var(--acs);border-radius:16px;padding:4px;margin-bottom:10px}
-.seg button{flex:1;border:0;background:none;border-radius:12px;padding:8px;color:var(--mu)}
-.seg .on{background:var(--card);color:var(--tx);box-shadow:0 2px 8px rgba(20,40,75,.08);font-weight:800}
-.msgb{padding:12px 0;border-bottom:1px solid #eef3fb}
-button.dark{background:#1d2433;color:#fff;border:0;box-shadow:none}
-button.light{background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:none}
-.tiles .tile,.tile,.tile:nth-child(even){border-radius:26px;margin-top:0}
-.tiles{align-items:stretch}
-.tile{height:100%}
-.ch{padding:9px 12px;margin:7px 0;border-radius:16px;border:none;border-inline-start:none;border-inline-end:5px solid var(--cc,#9aa6bf)}
-.ch:has(input:checked){border:none;border-inline-end:5px solid var(--cc,#9aa6bf)}
-.ch input[type=checkbox]{width:20px;height:20px;border-width:1.5px}
-.ch input[type=checkbox]:checked::after{font-size:12px}
-.ch .ib{width:36px;height:36px;border-radius:12px}
-.ch .ib svg{width:18px;height:18px}
-.ch .ct{font-size:.86em;line-height:1.5}
-.ch .ct small{font-size:.74em}
-.ch .bang{width:15px;height:15px;font-size:.68em;margin-inline-start:4px}
-.pt{font-size:.74em;padding:3px 7px;min-width:0;border-radius:9px}
-#tot{font-size:.8em;padding:9px 12px;margin:10px 0;border-radius:14px}
-#tot .sum{font-size:1em}
-.c{padding:14px}
-.c h3{font-size:.95em}
-.stat{padding:12px 14px}
-.stat .big2{font-size:1.15em}
-.ring{width:60px;height:60px}
-button.big{padding:12px;font-size:.92em;border-radius:15px}
-.loader{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
-.lg-mark{animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 8px 18px rgba(47,123,246,.35))}
-@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.04)}}
-.ld-dots{display:flex;gap:8px}
-.ld-dots i{width:9px;height:9px;border-radius:50%;background:var(--ac);opacity:.3;animation:dotp 1.2s infinite}
-.ld-dots i:nth-child(2){animation-delay:.2s}.ld-dots i:nth-child(3){animation-delay:.4s}
-@keyframes dotp{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
-.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-.hero h1{font-size:1.3em}
-.hero-side{text-align:left;color:var(--mu);font-size:.78em;line-height:1.7}
-.dash{color:#aab6cc}
-.lgt .dots{color:#aab6cc;background:transparent;padding:0 4px}
-.lgt th.dots{color:#aab6cc}
-.lg-track{position:relative;height:5px;border-radius:5px;background:#e3ecfb;margin:12px 6px 0}
-.lg-track i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--ac);transition:width .15s,inset-inline-start .15s}
-.gchat{display:flex;flex-direction:column;height:calc(100vh - 250px)}
-.gmsgs{overflow-y:auto;flex:1;padding:4px 2px}
-.bub{max-width:78%;padding:9px 12px;border-radius:16px;background:var(--card);box-shadow:0 2px 8px rgba(20,40,75,.06);margin:6px 0;font-size:.88em}
-.bub.me{margin-inline-start:auto;background:var(--ac2);color:#fff}
-.bn{font-size:.74em;color:var(--ac);font-weight:700}
-.bub.me .bn{display:none}
-.bt{font-size:.68em;opacity:.7;margin-top:2px}
-.gbox{display:flex;gap:8px;margin-top:8px;padding-bottom:70px}
-.gbox input{flex:1}
-:root{--acs:color-mix(in srgb,var(--ac) 12%,#ffffff)}
-#main{animation:fadeUp .35s ease both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.mbox{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,420px);max-height:80vh;overflow:auto}
-.lg-scroll{scrollbar-width:none}.lg-scroll::-webkit-scrollbar{display:none}
-button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
-.spin svg{animation:sp .8s linear infinite}
-.prof-head{text-align:center}
-.av-actions{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}
-.tipw{position:relative;display:inline-block;margin-inline-start:4px;vertical-align:middle}
-.tipb{width:17px;height:17px;padding:0;border-radius:50%;border:1.3px solid var(--mu);color:var(--mu);background:none;font-size:.7em;font-weight:800;line-height:1}
-.tipbox{display:none;position:absolute;bottom:24px;inset-inline-start:-8px;background:var(--tx);color:var(--card);padding:6px 10px;border-radius:10px;font-size:.8em;white-space:nowrap;z-index:5}
-.tipw.open .tipbox{display:block}
-.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
-.theme{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:16px;background:var(--card);border:2px solid transparent;font-size:.75em;box-shadow:0 2px 8px rgba(20,40,75,.08)}
-.theme.sel{border-color:var(--ac)}
-.sw2{width:34px;height:34px;border-radius:50%;display:block}
-.backb{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:0;border-radius:999px;padding:7px 12px;box-shadow:0 2px 10px rgba(20,40,75,.08);font-weight:700;color:var(--tx)}
-.linkrow{display:flex;gap:8px;align-items:center;margin-top:8px;width:100%}
-.linkbtn{flex:1;min-width:0;text-align:start;background:#f3f7fd;border:0;border-radius:12px;padding:10px;font-size:.8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gchat{display:block;height:auto;padding-bottom:150px}
-.gbox{position:fixed;bottom:74px;left:12px;right:12px;transform:none;width:auto;margin:0;padding:8px;background:var(--card);border-radius:20px;box-shadow:0 8px 24px rgba(20,40,75,.14);z-index:4}
-.gbox input{border:1px solid var(--bd)}
-.gbox input:focus{border-color:var(--ac)}
-.grow{display:flex;gap:8px}
-.quote{border-inline-start:3px solid var(--ac);padding:4px 8px;margin-bottom:4px;background:rgba(127,140,170,.12);border-radius:8px;font-size:.8em}
-.bact{display:inline-flex;gap:8px;margin-inline-start:8px}
-.bact button{background:none;border:0;padding:0;color:var(--ac);font-size:.78em;font-weight:700}
-.pinbar{background:var(--acs);border-radius:14px;padding:8px 12px;font-size:.84em;margin-bottom:8px}
-.rbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--acs);border-radius:12px;padding:6px 10px;font-size:.8em;margin-bottom:6px}
-.lgt td:nth-child(3) .tot{min-width:40px}
-.admhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 8px}
-.admhead h2{margin:0;font-size:1.15em}
-.backarr{width:38px;height:38px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--card);box-shadow:0 2px 10px rgba(20,40,75,.08);border:0;color:var(--tx)}
-.avwrap{position:relative;display:inline-block}
-.avb{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--card);box-shadow:0 2px 8px rgba(20,40,75,.18);border:0;display:grid;place-items:center;color:var(--tx);padding:0;cursor:pointer}
-.avb.ed{bottom:-2px;inset-inline-end:-4px}
-.avb.del{top:-2px;inset-inline-end:-4px;color:#c0392b}
-.badge-inv{background:#e5e7eb;color:#4b5563;border-radius:999px;padding:2px 10px;font-size:.75em;font-weight:700}
-#main{animation:fadeIn .35s ease both}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-#main .loader{min-height:45vh}
-.bub.me{background:var(--acs);color:var(--tx);box-shadow:0 2px 8px rgba(20,40,75,.06)}
-.bub.me .bt{color:var(--mu)}
-.flystar{position:fixed;z-index:60;pointer-events:none;display:flex;align-items:center;gap:3px;font-weight:800;color:#f5b400;font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.25)}
-.flystar span{color:var(--ac)}
-.pop2{animation:pop2 .45s ease}
-@keyframes pop2{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
-.celeb{position:fixed;inset:0;z-index:50;background:rgba(10,20,45,.25);display:grid;place-items:center;animation:fadeIn .3s ease}
-.celeb canvas{position:absolute;inset:0;width:100%;height:100%}
-.celeb.out{opacity:0;transition:opacity .5s}
-.celeb-msg{position:relative;background:var(--card);border-radius:24px;padding:22px 26px;text-align:center;font-weight:800;font-size:1.05em;box-shadow:0 18px 40px rgba(20,40,75,.25);animation:popin .55s cubic-bezier(.2,1.4,.4,1);max-width:86vw}
-.celeb-msg small{font-weight:600;color:var(--mu)}
-@keyframes popin{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
-.shake{animation:shake .6s ease}
-@keyframes shake{0%,100%{transform:translate(0,0)}10%{transform:translate(-6px,3px) rotate(-.4deg)}20%{transform:translate(6px,-3px) rotate(.4deg)}30%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}50%{transform:translate(-3px,2px)}60%{transform:translate(3px,-1px)}80%{transform:translate(-1px,1px)}}
-.bio{font-style:italic;color:var(--mu);margin:6px 0}
-.acc{color:var(--ac)}
-.inl{display:flex;gap:6px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd)}
-.inl input{flex:1}
-.bub.sel{outline:2px solid var(--ac);outline-offset:2px}
-.rcl{border-radius:16px;overflow:hidden;border:1px solid var(--bd);max-height:340px;overflow-y:auto}
-.rcp{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:9px 12px;text-align:right;font-size:.8em;color:#3c4c6b;box-shadow:none}
-.rcp:last-child{border-bottom:0}
-.rcp span:first-child{text-align:right;flex:1}
-.rcp.sup{color:var(--ac);font-weight:800;background:var(--acs)}
-.rcp.sel{box-shadow:inset 3px 0 0 var(--ac)}
-.rcp .adm{font-size:.68em;padding:1px 7px;border-radius:999px;background:var(--acs);color:var(--ac);font-weight:700;flex:none}
+/* ---- بلاگ ---- */
+.bl-title{font-size:1.55em;font-weight:800;border:0;border-bottom:2px solid var(--bd);border-radius:0;padding:8px 2px;background:none;line-height:1.5}
+.bl-title:focus{outline:0;border-color:var(--ac)}
+.bl-tools{position:sticky;top:0;z-index:4;display:flex;gap:4px;overflow-x:auto;padding:6px 2px 8px;background:var(--card);border-bottom:1px solid var(--bd);margin:-4px -2px 8px;scrollbar-width:none}
+.bl-tools::-webkit-scrollbar{display:none}
+.tb{flex:none;min-width:36px;height:36px;padding:0 8px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);display:grid;place-items:center;font-size:.9em;line-height:1;box-shadow:none}
+.tb:active{background:color-mix(in srgb,var(--ac) 18%,transparent);transform:none}
+.tb.sep{width:1px;min-width:1px;height:24px;padding:0;border:0;background:var(--bd);margin:0 2px;align-self:center}
+.tb.acc{background:var(--ac);color:#fff;border-color:var(--ac);padding:0 12px;font-weight:700;white-space:nowrap}
+.bl-edwrap{position:relative}
+.ed{min-height:280px;outline:0;padding:6px 2px}
+.ed.is-empty::before{content:attr(data-ph);position:absolute;top:6px;inset-inline-start:2px;color:var(--mu);pointer-events:none}
+.pb{line-height:2;font-size:1.02em;overflow-wrap:anywhere}
+.pb h2{font-size:1.35em;margin:18px 0 6px}.pb h3{font-size:1.15em;margin:14px 0 4px}
+.pb p{margin:8px 0}
+.pb blockquote{margin:12px 0;padding:6px 14px;border-inline-start:4px solid var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent);border-radius:8px}
+.pb ul,.pb ol{margin:8px 0;padding-inline-start:26px}
+.pb a{color:var(--ac);text-decoration:underline}
+.pb hr{border:0;border-top:1px solid var(--bd);margin:18px 0}
+.pb code{background:var(--bd);padding:1px 6px;border-radius:6px;font-size:.9em}
+.pb [data-al=center]{text-align:center}.pb [data-al=left]{text-align:left}.pb [data-al=right]{text-align:right}.pb [data-al=justify]{text-align:justify}
+.bm{margin:14px auto;max-width:100%}
+.bm[data-al=right]{margin-left:auto;margin-right:0}
+.bm[data-al=left]{margin-right:auto;margin-left:0}
+.bm img{width:100%;height:auto;display:block;border-radius:12px}
+.bmw{position:relative;width:100%;background:#000;border-radius:12px;overflow:hidden}
+.bmw iframe,.bmw video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bm figcaption{text-align:center;color:var(--mu);font-size:.85em;margin-top:4px}
+.bmerr{padding:18px;text-align:center;border:1px dashed var(--bd);border-radius:12px;color:var(--mu);font-size:.9em}
+.ed .bm{position:relative;cursor:pointer;outline:2px dashed transparent;outline-offset:3px}
+.ed .bm:hover{outline-color:var(--ac)}
+.ed .bm::after{content:"";position:absolute;inset:0;z-index:2}
+.ed .bm::before{content:"ویرایش";position:absolute;top:6px;inset-inline-end:6px;z-index:3;background:#000a;color:#fff;font-size:.75em;padding:1px 10px;border-radius:10px}
+.mdprev{margin-top:8px;border:1px dashed var(--bd);border-radius:12px;padding:8px;min-height:56px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.swatches button{height:44px;border-radius:12px;padding:0;border:2px solid var(--bd)}
+.bl-card .bl-cov{width:100%;max-height:150px;object-fit:cover;border-radius:12px;margin-bottom:6px;display:block}
+.bl-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.linkbox{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.linkbox input{flex:1;min-width:0}
+.pub-h{display:flex;align-items:center;gap:10px;margin:6px 2px 12px;font-weight:700}
+.pub-t{font-size:1.7em;font-weight:800;line-height:1.6;margin:10px 0 4px}
+.pub-cov{width:100%;border-radius:14px;margin-bottom:8px;display:block}
 </style></head><body>
-<div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside><div style="text-align:center;font-size:11px;color:#888;margin:8px">نسخه ۵.۲</div>
+<div id="app"><div class="c">در حال بارگذاری…</div></div><div style="text-align:center;font-size:11px;color:#888;margin:8px">نسخه ۵.۳</div>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
 const SUPABASE_URL = "https://ekmiynpjugfqdnwfofgn.supabase.co";
@@ -342,13 +183,12 @@ function jdSel(p, minY, maxY, defY, greg) {
 }
 const jdRead = p => toGreg(+$('#' + p + '_y').value, +$('#' + p + '_m').value, +$('#' + p + '_d').value);
 
-const loaderHtml = () => `<div class="loader"><div class="lg-mark">${logo(76, null)}</div><div class="ld-dots"><i></i><i></i><i></i></div><div class="mu">در حال آماده‌سازی…</div></div>`;
-const DEF_LOGO = '<svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bf6"/><stop offset="1" stop-color="#34c77b"/></linearGradient></defs><circle cx="40" cy="13" r="6" fill="url(#lg)"/><path d="M32 25 L42 27 L48 40 L57 45" fill="none" stroke="url(#lg)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 28 L19 38 L11 54" fill="none" stroke="#2f7bf6" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DEF_LOGO = '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#2f9e6b"/><path d="M12 20 22 46 32 26 42 46 52 20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const S = {tab: 'submit', edit: null, viewId: null, ws: null, wid: null, M: null, mode: 'guest', isMember: false, isAdmin: false,
   isSuper: false, ch: [], cats: [], fields: [], weeks: [], done: new Set(), saved: false, today: null, platformLogo: null, mships: [], iconDraft: {}};
 let legacy = false;
 
-const logo = (n = 40, src) => { const s2 = src !== undefined ? src : (S.ws?.logo || S.platformLogo); return `<img src="${s2 || './logo.png'}" alt="" style="width:${n}px;height:${n}px;object-fit:contain">`; };
+const logo = (n = 40, src) => { const s = src !== undefined ? src : (S.ws?.logo || S.platformLogo); return s ? `<img src="${s}" alt="" style="width:${n}px;height:${n}px;object-fit:contain">` : DEF_LOGO.replace('<svg ', `<svg width="${n}" height="${n}" `); };
 const av = (p, n = 56) => p.avatar ? `<img class=\"av\" src=\"${p.avatar}\" alt=\"\" style=\"width:${n}px;height:${n}px\">` : `<div class=\"av\" style=\"width:${n}px;height:${n}px;background:none\">${defAvatar(p.gender, n)}</div>`;
 const nmOf = p => p ? (((p.name || '') + ' ' + (p.last_name || '')).trim() || '—') : '—';
 function notify(t, ok = true) {
@@ -386,7 +226,6 @@ const chIcon = cat => {
   return `<span class="ib" style="background:${c}22">${inner}</span>`;
 };
 const TABI = {
-  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
   submit: '<path d="M5 12l5 5L20 7"/>',
   board: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
   hist: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -394,7 +233,7 @@ const TABI = {
   admin: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__installEv = e; });
 function installBtn() { return window.__installEv ? '<button class="ghost2 small" onclick="installApp()">📲 نصب برنامه</button>' : ''; }
-async function installApp() { const e = window.__installEv; if (!e) return; e.prompt(); await e.userChoice; window.__installEv = null; boot(); }
+async function installApp() { const e = window.__installEv; if (!e) return; e.prompt(); await e.userChoice; window.__installEv = null; render(); }
 // اگر خطایی رخ داد، متنش روی صفحه نشان داده شود (به‌جای بارگذاری بی‌پایان)
 window.addEventListener('error', e => showFatal(e.message));
 window.addEventListener('unhandledrejection', e => showFatal(e.reason?.message || String(e.reason)));
@@ -523,7 +362,6 @@ async function pickUpload(catId) {
   const f = $('#ic_up_' + catId).files[0]; if (!f) return;
   S.iconDraft[catId] = await resizeImg(f, 96, 'image/png'); closeModal(); adminView();
 }
-const tipHtml = text => `<span class="tipw"><button type="button" class="tipb" onclick="this.parentNode.classList.toggle('open')">!</button><span class="tipbox">${text}</span></span>`;
 function formHtml(keys, reqMap, cur = {}) {
   return keys.map(k => {
     const m = FIELDS[k], req = reqMap[k] ? ' <span style="color:#a12a2a">*</span>' : '';
@@ -537,7 +375,7 @@ function formHtml(keys, reqMap, cur = {}) {
     else if (m.t === 'email') inp = `<input id="f_${k}" type="email" dir="ltr" value="${esc(cur[k])}">`;
     else inp = `<input id="f_${k}" value="${esc(cur[k])}">`;
     const wide = ['jdate', 'area', 'file', 'loc'].includes(m.t) ? 'full' : '';
-    return `<div class="${wide}"><div class="mu" style="font-size:.85em">${m.l}${k === 'nickname' ? tipHtml('نام نمایشی برای سایر اعضای لیگ') : ''}${req}</div>${inp}</div>`;
+    return `<div class="${wide}"><div class="mu" style="font-size:.85em">${m.l}${req}</div>${inp}</div>`;
   }).join('');
 }
 // خواندن فرم؛ اگر مقدار قبلی وجود داشته باشد، خالی بودن الزامی نیست
@@ -546,7 +384,7 @@ async function readForm(keys, reqMap, cur = {}) {
   for (const k of keys) {
     const m = FIELDS[k]; let v = null;
     if (m.t === 'jdate') v = jdRead('f_' + k);
-    else if (m.t === 'file') { const f = $('#f_' + k).files[0]; if (f) v = await resizeImg(f, 128); }
+    else if (m.t === 'file') { const f = $('#f_' + k).files[0]; if (f) v = await resizeImg(f, 256); }
     else if (m.t === 'num' || m.t === 'dec') v = normD($('#f_' + k).value) || null;
     else if (m.t === 'loc') v = $('#f_' + k).dataset.v || null;
     else v = ($('#f_' + k).value || '').trim() || null;
@@ -566,12 +404,13 @@ function captureJoin() {
   if (t) { localStorage.setItem('wcd_join', t); history.replaceState(null, '', location.pathname); }
 }
 async function boot() {
-  $('#app').innerHTML = loaderHtml();
+  const pp = new URLSearchParams(location.search).get('post');
+  if (pp) return publicPostView(pp);
   captureJoin();
   const {data: {session}} = await sb.auth.getSession();
   if (!session) {
     const g = await sb.from('game_settings').select('logo').single();
-    S.platformLogo = (!g.error && g.data.logo) || './logo.png';
+    if (!g.error) S.platformLogo = g.data.logo;
     return authView('login');
   }
   S.uid = session.user.id;
@@ -579,7 +418,7 @@ async function boot() {
     sb.from('game_settings').select('logo').single(),
     sb.from('profiles').select('*').eq('id', S.uid).single(),
     sb.from('memberships').select('*').eq('user_id', S.uid)]);
-  S.platformLogo = (!g.error && g.data.logo) || './logo.png';
+  if (!g.error) S.platformLogo = g.data.logo;
   if (p.error || !p.data || p.data.status !== 'active') { await sb.auth.signOut(); return authView('login'); }
   S.me = p.data; S.isSuper = !!p.data.is_super;
   if (mm.error) return notify('خطا: ' + mm.error.message, false);
@@ -605,14 +444,14 @@ const regForm = () => `<div class="f">
 <label>رمز ۵ رقمی<input id="r_pin" type="password" inputmode="numeric" maxlength="5" dir="ltr"></label>
 <label>تکرار رمز<input id="r_pin2" type="password" inputmode="numeric" maxlength="5" dir="ltr"></label></div>
 <button class="p big" style="margin-top:12px" onclick="register()">ثبت‌نام</button>
-<p class="mu">شماره و رمز برای ورود به پلتفرم چالشکده است. اطلاعات هر لیگ را بعد از عضویت در آن لیگ وارد می‌کنید.</p>`;
+<p class="mu">شماره و رمز برای ورود به چالشکده است. اطلاعات هر لیگ را بعد از عضویت در آن لیگ وارد می‌کنید.</p>`;
 function authView(mode = 'login') {
   S.ws = null; S.wid = null;
   const reg = mode === 'register';
   $('#app').innerHTML = `<div class="login">${localStorage.getItem('wcd_join') ? '<div class="banner">برای عضویت در لیگ دعوت‌شده، ابتدا وارد شوید یا ثبت‌نام کنید.</div>' : ''}<div style="margin:0 auto;width:76px">${logo(76, S.platformLogo)}</div>
   <h2 style="margin:6px 0 0">چالشکده</h2><div class="mu">${reg ? 'ثبت‌نام' : 'ورود'}</div>
   <div class="c">${reg ? regForm() : loginForm()}</div>
-  <button class="ghost2" onclick="authView('${reg ? 'login' : 'register'}')">${reg ? 'حساب دارید؟ <b class="acc">ورود</b>' : 'عضو نیستید؟ <b class="acc">ثبت‌نام</b>'}</button></div>`;
+  <button class="ghost2" onclick="authView('${reg ? 'login' : 'register'}')">${reg ? 'حساب دارید؟ ورود' : 'عضو نیستید؟ ثبت‌نام'}</button></div>`;
 }
 async function login() {
   const ph = normD($('#l_ph').value), pin = normD($('#l_pin').value);
@@ -639,13 +478,12 @@ async function register() {
   if (li.error) { notify('ثبت‌نام انجام شد؛ با شماره و رمز وارد شوید.'); return authView('login'); }
   notify('ثبت‌نام انجام شد ✅'); boot();
 }
-async function logout() { closeDrawer(); await sb.auth.signOut(); S.ws = null; S.wid = null; S.mships = []; authView('login'); }
+async function logout() { await sb.auth.signOut(); S.ws = null; S.wid = null; S.mships = []; authView('login'); }
 
 /* ---------- فهرست لیگ‌ها، عضویت، سوپر ادمین ---------- */
 async function wsListView() {
   S.ws = null; S.wid = null; S.edit = null;
-  $('#app').innerHTML = loaderHtml();
-  const all = (await sb.from('workspaces').select('id,name,visibility,status,code,max_members').order('name')).data || [];
+  const all = (await sb.from('workspaces').select('id,name,visibility,logo,status,code,max_members').order('name')).data || [];
   const W = {}; all.forEach(w => W[w.id] = w);
   const mine = {}; S.mships.forEach(m => mine[m.workspace_id] = m);
   const statusOf = m => m.status === 'active' ? (m.role === 'admin' ? 'ادمین' : 'عضو') : m.status === 'completed' ? 'تکمیل‌شده' : m.status === 'pending' ? 'منتظر تایید ادمین' : 'خارج شده';
@@ -657,9 +495,6 @@ async function wsListView() {
     return `<div class="row"><b>${esc(name)}</b><div style="display:flex;gap:8px;align-items:center"><span class="tag">${label}</span>${btn}</div></div>`;
   }).join('');
   const pub = all.filter(w => w.visibility === 'public' && !mine[w.id] && w.status === 'active');
-  const {data: invs} = await sb.rpc('my_invitations');
-  const invHtml = (invs || []).filter(x => !mine[x.workspace_id] || mine[x.workspace_id].status === 'removed' || mine[x.workspace_id].status === 'left')
-    .map(x => card(x.name, '<span class="badge-inv">دعوت شده</span>', `<button class="p small" onclick="joinInvitee('${x.workspace_id}')">پذیرش</button>`)).join('');
   const pubHtml = pub.map(w => `<div class="row"><b>${esc(w.name)}</b><button class="p small" onclick="joinForm('${w.id}')">عضویت</button></div>`).join('');
   let superBlock = '';
   if (S.isSuper) {
@@ -686,7 +521,6 @@ async function wsListView() {
   }
   $('#app').innerHTML = `<div class="top">${logo(30, S.platformLogo)}<span>چالشکده</span><span style="margin-inline-start:auto">${installBtn()}<button class="ghost2 small" onclick="logout()">خروج</button></span></div>
   <div class="hero"><div><h1>سلام ${esc(nmOf(S.me))} 👋</h1></div></div>
-  ${invHtml ? `<div class="c"><h3>دعوت شده‌اید</h3>${invHtml}</div>` : ''}
   ${mineHtml ? `<div class="c"><h3>لیگ‌های من</h3>${mineHtml}</div>` : '<div class="c mu">هنوز در هیچ لیگی عضو نیستید.</div>'}
   ${pubHtml ? `<div class="c"><h3>لیگ گردی</h3><p class="mu">لیگ‌هایی که می‌توانید عضوشان شوید</p>${pubHtml}</div>` : ''}
   ${superBlock}`;
@@ -720,29 +554,16 @@ async function inviteJoinView(token) {
   <button class="ghost2" style="width:100%;margin-top:6px" onclick="localStorage.removeItem('wcd_join');boot()">انصراف</button></div>`;
 }
 async function wsListViewSafe() { const mm = await sb.from('memberships').select('workspace_id,role,status,level').eq('user_id', S.uid); S.mships = mm.data || []; wsListView(); }
-async function joinInvitee(wsId) {
-  const {data, error} = await sb.rpc('invite_join_info_ws', {p_ws: wsId});
-  if (error || !data) return notify(error?.message || 'این دعوت پیدا نشد', false);
-  const reqMap = {}; data.fields.forEach(f => reqMap[f.key] = f.required);
-  const keys = data.fields.map(f => f.key).filter(k => k !== 'avatar');
-  S.join = {wsId, keys, reqMap, token: null, invitee: true};
-  $('#app').innerHTML = `<div class="top"><span>${esc(data.name)}</span></div>
-    <div class="c"><h3>پذیرش دعوت</h3><p class="mu">برای ورود به لیگ، اطلاعات زیر را تکمیل کنید.</p>
-    <div class="f">${formHtml(keys, reqMap)}</div>
-    <button class="p big" style="margin-top:12px" onclick="submitJoin()">پذیرش عضویت</button>
-    <button class="ghost2" style="width:100%;margin-top:6px" onclick="wsListView()">بازگشت</button></div>`;
-}
 async function submitJoin() {
-  const {wsId, keys, reqMap, token, invitee} = S.join;
+  const {wsId, keys, reqMap, token} = S.join;
   const {data, errs} = await readForm(keys, reqMap);
   if (errs.length) return notify(errs[0], false);
-  const rpc = invitee ? sb.rpc('join_as_invitee', {p_ws: wsId, p_profile: data})
-    : token ? sb.rpc('join_by_invite', {p_token: token, p_profile: data})
-    : sb.rpc('join_public_workspace', {p_ws: wsId, p_profile: data});
+  const rpc = token ? sb.rpc('join_by_invite', {p_token: token, p_profile: data})
+                    : sb.rpc('join_public_workspace', {p_ws: wsId, p_profile: data});
   const {data: res, error} = await rpc;
   if (error) return notify(error.message, false);
   if (token) localStorage.removeItem('wcd_join');
-  notify(invitee || token || res === 'active' ? 'عضو لیگ شدید ✅' : 'درخواست شما ثبت شد و منتظر تایید ادمین است.');
+  notify(token || res === 'active' ? 'عضو لیگ شدید ✅' : 'درخواست شما ثبت شد و منتظر تایید ادمین است.');
   boot();
 }
 async function createWs() {
@@ -768,7 +589,7 @@ async function changeMax(id, cur) {
 async function setPlatformLogo(inp) {
   const f = inp.files[0]; if (!f) return;
   try {
-    const data = await resizeImg(f, 128, 'image/png');
+    const data = await resizeImg(f, 256, 'image/png');
     const {error} = await sb.from('game_settings').update({logo: data}).eq('id', 1);
     if (error) throw error;
     notify('لوگو تغییر کرد ✅'); boot();
@@ -777,7 +598,6 @@ async function setPlatformLogo(inp) {
 
 /* ---------- قاب لیگ ---------- */
 async function openWs(id, tab) {
-  if (!S.ws) $('#app').innerHTML = loaderHtml(); else if ($('#main')) $('#main').innerHTML = loaderHtml();
   const today0 = todayIn('Asia/Tehran');
   const [wr, mm, ch, cats, wk, fl, sub] = await Promise.all([
     sb.from('workspaces').select('*').eq('id', id).single(),
@@ -791,7 +611,7 @@ async function openWs(id, tab) {
   if (wr.error || !w) return notify('این لیگ در دسترس نیست', false);
   if (ch.error || wk.error) return notify('خطا در دریافت اطلاعات لیگ', false);
   const M = mm.data || null;
-  S.ws = w; S.wid = id; S.M = M; S.edit = null; S.themeDraft = null;
+  S.ws = w; S.wid = id; S.M = M; S.edit = null;
   S.isMember = !!M && M.status === 'active';
   S.mode = S.isMember ? 'member' : (M ? 'archive' : 'guest');
   S.isAdmin = S.isSuper || (S.isMember && M.role === 'admin');
@@ -806,15 +626,10 @@ async function openWs(id, tab) {
   render();
 }
 function reload() { return openWs(S.wid, S.tab); }
-const THEMES = [
-  {key: 'blue', name: 'آبی', primary: '#2f7bf6', dark: '#17305f'},
-  {key: 'green', name: 'سبز', primary: '#2f9e6b', dark: '#1f5f42'},
-  {key: 'purple', name: 'بنفش', primary: '#7c5cc4', dark: '#3f2f7a'},
-  {key: 'orange', name: 'نارنجی', primary: '#e8833a', dark: '#7a3d12'},
-  {key: 'rose', name: 'صورتی', primary: '#d1537f', dark: '#6e1f40'}];
-const themeObj = () => { const key = S.themeDraft || S.ws?.palette?.key || 'blue'; const t = THEMES.find(x => x.key === key) || THEMES[0]; return {key: t.key, primary: t.primary, dark: t.dark}; };
-function pickTheme(k) { S.themeDraft = k; document.querySelectorAll('.theme').forEach(b => b.classList.toggle('sel', b.dataset.k === k)); }
-function applyPalette(p) { const th = THEMES.find(t => t.key === p?.key) || THEMES[0]; const r = document.documentElement.style; r.setProperty('--ac', p?.primary || th.primary); r.setProperty('--ac2', p?.dark || th.dark); }
+function applyPalette(p) {
+  const r = document.documentElement.style;
+  r.setProperty('--ac', p?.primary || '#2f9e6b'); r.setProperty('--ac2', p?.dark || '#1f7a52');
+}
 // دوره جاری (مرحله‌ی ۷ روزه‌ای که امروز در آن است؛ اگر نیست، نزدیک‌ترین)
 function curPeriod() {
   const open = S.weeks.filter(w => w.status !== 'closed');
@@ -827,29 +642,26 @@ const lvlBonus = L => S.ws.bonus_enabled ? Math.floor(lvlSum(L) * S.ws.bonus_per
 const lvlWin = L => Math.round((lvlSum(L) + lvlBonus(L)) * 7 * S.ws.win_percent / 100);
 const topLevel = () => S.ch.reduce((m, c) => Math.max(m, c.level), 0);
 
-const DRAWER_PAGES = ['hist', 'profile', 'settings', 'achieve', 'pm'];
 function render() {
   const tabs = [];
-  if (S.mode === 'member') tabs.push(['submit', 'ثبت امروز'], ['board', 'لیگ'], ['chat', 'چت']);
-  else if (S.mode === 'archive') tabs.push(['hist', 'سوابق']);
+  if (S.mode === 'member') tabs.push(['submit', 'ثبت امروز'], ['board', 'لیگ'], ['hist', 'تاریخچه'], ['profile', 'پروفایل']);
+  else if (S.mode === 'archive') tabs.push(['hist', 'سوابق'], ['profile', 'پروفایل']);
   else tabs.push(['board', 'لیگ']);
   if (S.isAdmin) tabs.push(['admin', 'مدیریت']);
-  if (!tabs.some(t => t[0] === S.tab) && !DRAWER_PAGES.includes(S.tab)) S.tab = tabs[0][0];
-  const banner = S.ws?.status === 'stopped' ? '<div class="banner">این لیگ متوقف شده است.</div>'
-    : S.ws?.status === 'finished' ? '<div class="banner">این لیگ به پایان رسیده است.</div>' : '';
+  if (!tabs.some(t => t[0] === S.tab)) S.tab = tabs[0][0];
+  const banner = S.ws.status === 'stopped' ? '<div class="banner">این لیگ متوقف شده است.</div>'
+    : S.ws.status === 'finished' ? '<div class="banner">این لیگ به پایان رسیده است.</div>' : '';
   const p = S.M?.profile || {};
-  const firstName = p.name || S.me?.display_name || '';
-  $('#app').innerHTML = `<div class="top">${logo(30)}<span>${esc(S.ws?.name || '')}</span>
-    <button class="prof-btn" onclick="openDrawer()" aria-label="منو">${svg(TABI.profile, 'currentColor', 22)}</button></div>
-  <div class="hero"><div><h1>سلام ${esc(firstName)} 👋</h1></div>
-  <div class="hero-side">${fd(S.today, {weekday: 'long', day: 'numeric', month: 'long'})}${S.mode === 'member' ? `<br>سطح ${fa(S.M.level)}` : ''}</div></div>
+  $('#app').innerHTML = `<div class="top">${logo(30)}<span>${esc(S.ws.name)}</span>
+  <span style="margin-inline-start:auto;display:flex;gap:6px">${installBtn()}<button class="ghost2 small" onclick="wsListView()">⇄ لیگ‌ها</button></span></div>
+  <div class="hero"><div><div class="mu2">${fd(S.today, {weekday: 'long', day: 'numeric', month: 'long'})}</div>
+  <h1>سلام ${esc(nmOf(p))} 👋</h1>${S.mode === 'member' ? `<div class="mu2">سطح ${fa(S.M.level)}</div>` : ''}</div>
+  <button class="ghost" data-b onclick="logout()">خروج</button></div>
   ${banner}<div id="main"></div>
   <nav class="tabs">${tabs.map(([k, v]) => `<button class="${S.tab === k ? 'on' : ''}" onclick="go('${k}')">${svg(TABI[k])}<span>${v}</span></button>`).join('')}</nav>`;
-  renderDrawer();
-  $('#main').innerHTML = loaderHtml();
-  ({submit: submitView, board: boardView, hist: histView, profile: profileView, admin: adminView, chat: groupChatView, pm: chatView, achieve: achieveView, settings: settingsView})[S.tab]();
+  ({submit: submitView, board: boardView, hist: histView, profile: profileView, admin: adminView})[S.tab]();
 }
-function go(k) { clearInterval(S.gTimer); S.tab = k; if (k !== 'profile') S.viewId = null; if (k === 'admin') S.adminSub = null; S.edit = null; render(); }
+function go(k) { S.tab = k; if (k !== 'profile') S.viewId = null; if (k === 'admin') { S.adminSub = null; S.blogSub = null; S.blogEdit = null; } S.edit = null; render(); }
 function openProfile(id) { S.viewId = id; go('profile'); }
 
 /* ---------- ثبت امروز ---------- */
@@ -862,13 +674,12 @@ function submitView() {
   ${notStarted ? `<div class="c"><b>ثبت شما از ${fd(S.M.active_from, {day: 'numeric', month: 'long'})} شروع می‌شود.</b></div>` : ''}
   ${!inPeriod && !notStarted ? '<div class="c mu">امروز در هیچ مرحله‌ای از این لیگ نیست.</div>' : ''}
   <div class="c"><div class="mu">چالش‌های مرحله ${fa(L)} — <b>${fd(S.today, {weekday: 'long', day: 'numeric', month: 'long'})}</b></div>
-  ${a.map(c => `<label class="ch" style="--cc:${catOf(c)?.color || '#9aa6bf'}"><input type="checkbox" value="${c.id}" ${S.done.has(c.id) ? 'checked' : ''} onchange="tickFx(this)">${chIcon(catOf(c))}
-    <span class="ct">${esc(c.title)}${c.description || c.link ? `<span class="bang" onclick="event.preventDefault();event.stopPropagation();showInfo('${c.id}')">!</span>` : ''}<small>${catOf(c) ? esc(catOf(c).name) : ''}</small></span>
-    <b class="pt">${fa(c.base_points)}+</b></label>`).join('')}
+  ${a.map(c => `<div class="ch-wrap"><label class="ch"><input type="checkbox" value="${c.id}" ${S.done.has(c.id) ? 'checked' : ''} onchange="tot()">${chIcon(catOf(c))}
+    <span class="ct">${esc(c.title)}<small>${catOf(c) ? esc(catOf(c).name) : ''}</small></span><b class="pt">+${fa(c.base_points)}</b></label>
+    <button type="button" class="info" aria-label="توضیحات" onclick="showInfo('${c.id}')">!</button></div>`).join('')}
   <p id="tot"></p>
-  ${inPeriod && !notStarted ? `<button class="p big" id="saveBtn" disabled onclick="save()">${S.saved ? 'به‌روز رسانی فعالیت امروز' : 'ثبت فعالیت امروز'}</button>` : ''}
+  ${inPeriod && !notStarted ? `<button class="p big" onclick="save()">${S.saved ? 'بروزرسانی فعالیت امروز' : 'ثبت فعالیت امروز'}</button>` : ''}
   <p class="mu">برای ثبت یا ویرایش امتیاز روزهای گذشته برو به قسمت تاریخچه</p></div>`;
-  S.wasAll = a.length > 0 && a.every(c => S.done.has(c.id));
   tot(); summary();
 }
 function tot() {
@@ -876,8 +687,6 @@ function tot() {
   const done = a.filter(c => ck.includes(c.id)), base = done.reduce((s, c) => s + c.base_points, 0);
   const all = a.length && done.length === a.length, bonus = all && S.ws.bonus_enabled ? lvlBonus(L) : 0;
   $('#tot').innerHTML = `<span class="chip">امتیاز پایه ${fa(base)}</span><span class="chip">پاداش ${fa(bonus)}</span><b class="sum">مجموع ${fa(base + bonus)}</b>`;
-  const same = ck.length === S.done.size && ck.every(x => S.done.has(x)); const sbtn = $('#saveBtn'); if (sbtn) sbtn.disabled = same;
-
 }
 async function summary() {
   const P = curPeriod(); if (!P) return;
@@ -889,105 +698,17 @@ async function summary() {
   <div class="big2">${fa(score)} <small>امتیاز از ${fa(th)} امتیاز لازم برای پیروزی</small></div>
   <div class="mu">🔥 استریک فعلی: <b>${fa(S.M.current_streak)}</b> روز</div></div></div>`;
 }
-
-// ---- انیمیشن امتیاز: ستاره از عدد امتیاز چالش به مجموع امتیاز پرواز می‌کند ----
-function tickFx(inp) {
-  const label = inp.closest('label');
-  const c = lvlChallenges(S.M.level).find(x => x.id === inp.value);
-  tot();
-  if (inp.checked && c && label) flyPoints(label.querySelector('.pt') || label, c.base_points);
-}
-function flyPoints(fromEl, pts) {
-  const to = $('#tot .sum'); if (!to) return;
-  const a = fromEl.getBoundingClientRect(), b = to.getBoundingClientRect();
-  const star = document.createElement('div'); star.className = 'flystar';
-  star.innerHTML = `⭐<span>+${fa(pts)}</span>`;
-  const ax = a.left + a.width / 2, ay = a.top + a.height / 2;
-  star.style.left = ax + 'px'; star.style.top = ay + 'px';
-  document.body.appendChild(star);
-  const dx = (b.left + b.width / 2) - ax, dy = (b.top + b.height / 2) - ay;
-  const anim = star.animate([
-    {transform: 'translate(-50%,-50%) scale(.8)', opacity: 1},
-    {transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.15)`, opacity: .95}],
-    {duration: 800, easing: 'cubic-bezier(.45,0,.2,1)'});
-  anim.onfinish = () => {
-    star.remove(); playCoin();
-    const t = $('#tot .sum'); if (t) { t.classList.remove('pop2'); void t.offsetWidth; t.classList.add('pop2'); }
-  };
-}
-// صدای سکه که در صندوق می‌افتد
-function playCoin() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)(); const now = ctx.currentTime;
-    [[1320, 0], [1760, 0.09], [2350, 0.17]].forEach(([f, t]) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'triangle'; o.frequency.setValueAtTime(f, now + t);
-      g.gain.setValueAtTime(0.0001, now + t);
-      g.gain.exponentialRampToValueAtTime(0.35, now + t + 0.005);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + t + 0.22);
-      o.connect(g); g.connect(ctx.destination); o.start(now + t); o.stop(now + t + 0.25);
-    });
-    setTimeout(() => ctx.close(), 700);
-  } catch (e) {}
-}
-
-// ---- جشن: نورافشانی، لرزش، صدای تشویق، پیام تبریک (موقع ثبت) ----
-function playApplause() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const rate = ctx.sampleRate, dur = 3.4, len = Math.floor(rate * dur);
-    const buf = ctx.createBuffer(1, len, rate), d = buf.getChannelData(0);
-    for (let k = 0; k < 260; k++) {
-      const t0 = (Math.pow(Math.random(), 0.8) * 2.7) + Math.random() * 0.15;
-      const start = Math.floor(t0 * rate), L = Math.floor(rate * (0.018 + Math.random() * 0.025));
-      const amp = 0.2 + Math.random() * 0.45;
-      for (let i = 0; i < L && start + i < len; i++) d[start + i] += (Math.random() * 2 - 1) * amp * Math.exp(-i / (L * 0.3));
-    }
-    for (let i = 0; i < len; i++) { const t = i / rate; const env = Math.min(1, t * 3) * Math.exp(-Math.max(0, t - 1.5) * 1.8); d[i] += (Math.random() * 2 - 1) * 0.05 * env; }
-    const src = ctx.createBufferSource(); src.buffer = buf;
-    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.6;
-    const gain = ctx.createGain(); gain.gain.value = 0.85;
-    src.connect(bp); bp.connect(gain); gain.connect(ctx.destination); src.start();
-    setTimeout(() => ctx.close(), dur * 1000 + 300);
-  } catch (e) {}
-}
-function celebrate() {
-  playApplause();
-  const app = $('#app'); app.classList.remove('shake'); void app.offsetWidth; app.classList.add('shake');
-  const ov = document.createElement('div'); ov.className = 'celeb';
-  ov.innerHTML = `<canvas></canvas><div class="celeb-msg">🎉<br>عالی! امروز همه‌ی چالش‌ها را کامل کردی<br><small>پاداش روزانه‌ات ثبت شد، ادامه بده!</small></div>`;
-  document.body.appendChild(ov);
-  const cv = ov.querySelector('canvas'); cv.width = innerWidth; cv.height = innerHeight;
-  const ctx = cv.getContext('2d'), parts = [];
-  const cols = ['#2f7bf6', '#ffd166', '#ef476f', '#06d6a0', '#8e7dff', '#ff9f1c', '#ffffff'];
-  const burst = (x, y, n) => { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 6; parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: cols[i % cols.length], r: 1.5 + Math.random() * 2.5}); } };
-  let bursts = 0;
-  const timer = setInterval(() => { burst(Math.random() * cv.width, Math.random() * cv.height * 0.6, 70); if (++bursts >= 7) clearInterval(timer); }, 300);
-  const t0 = performance.now();
-  const frame = now => {
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    for (const p of parts) { p.vy += 0.12; p.x += p.vx; p.y += p.vy; p.vx *= 0.99; p.life -= 0.013; ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
-    ctx.globalAlpha = 1;
-    if (now - t0 < 4200) requestAnimationFrame(frame);
-    else { ov.classList.add('out'); setTimeout(() => ov.remove(), 600); }
-  };
-  requestAnimationFrame(frame);
-  ov.onclick = () => ov.remove();
-}
-
 async function save() {
   const ck = [...document.querySelectorAll('.ch input:checked')].map(i => i.value);
   const {error} = await sb.rpc('submit_today', {p_ws: S.wid, p_done: ck});
   if (error) return notify('ثبت انجام نشد: ' + error.message, false);
   const a = lvlChallenges(S.M.level), all = a.length && a.every(c => ck.includes(c.id));
   notify(all ? 'عالی! امروز همه چالش‌ها کامل شد 🎉' : 'ثبت شد ✅');
-  if (all) celebrate();
   reload();
 }
 
 /* ---------- لیدربورد: ستون‌های روزهای دوره‌ی جاری ---------- */
-async function boardView(refresh) {
-  if (refresh) document.querySelector('.lg-top .icon')?.classList.add('spin');
+async function boardView() {
   const P = curPeriod();
   const {data, error} = await sb.rpc('get_scores', {p_ws: S.wid, p_from: P ? P.start_date : S.today});
   if (error) return $('#main').innerHTML = `<div class="msg err">${esc(error.message)}</div>`;
@@ -997,35 +718,23 @@ async function boardView(refresh) {
     (by[r.member_id] ??= {id: r.member_id, name: r.name, level: r.level, d: {}});
     if (r.activity_date) by[r.member_id].d[r.activity_date] = r.daily_total;
   });
-  const rows = Object.values(by).map(m => ({...m, total: days.reduce((s, x) => s + (m.d[x] || 0), 0)}))
-    .sort((a, b) => b.total - a.total);
+  const rows = Object.values(by).map(m => {
+    const total = days.reduce((s, x) => s + (m.d[x] || 0), 0);
+    return {...m, total};
+  }).sort((a, b) => b.total - a.total);
   rows.forEach((r, i) => r.rank = i && r.total === rows[i - 1].total ? rows[i - 1].rank : i + 1);
   const heading = P ? `${fd(P.start_date, {day: 'numeric', month: 'long'})} تا ${fd(P.end_date, {day: 'numeric', month: 'long'})}` : '—';
-  const cell = (d, v) => d > S.today ? '<span class="dash">—</span>' : (v !== undefined ? fa(v) : '');
-  $('#main').innerHTML = `<div class="c lg">
-    <div class="lg-top"><div><h3>جدول لیگ ${esc(S.ws?.name || '')}</h3><div class="mu">${heading}</div></div>
-    <button class="icon" onclick="boardView(true)" aria-label="به‌روز رسانی">${svg('<path d="M21 12a9 9 0 1 1-2.6-6.3M21 4v5h-5"/>')}</button></div>
-    <div class="lg-scroll" id="tw"><table class="lgt"><tr><th>رتبه</th><th>نام</th><th>جمع کل</th>
-    ${days.map(d => `<th class="${d === S.today ? 'today' : ''}" ${d === S.today ? 'id="todayTh"' : ''}>${fd(d, {weekday: 'long'})}</th>`).join('')}
-    <th>سطح</th></tr>
-    ${rows.map(r => `<tr class="${r.id === S.uid ? 'me' : ''}"><td>${['🥇', '🥈', '🥉'][r.rank - 1] || fa(r.rank)}</td>
-      <td><span class="lnk" onclick="openProfile('${r.id}')">${esc(r.name)}</span></td>
-      <td><span class="tot ${r.rank === 1 ? 'first' : ''}">${fa(r.total)}</span></td>
-      ${days.map(d => `<td class="${d === S.today ? 'today' : ''}">${cell(d, r.d[d])}</td>`).join('')}
-      <td>${fa(r.level)}</td></tr>`).join('')}
-    </table></div>
-    <div class="lg-track"><i id="lg-thumb"></i></div>
-  </div>`;
-  const tw = $('#tw'), th = $('#lg-thumb');
-  const upd = () => {
-    const w = Math.min(100, tw.clientWidth / tw.scrollWidth * 100), max = tw.scrollWidth - tw.clientWidth;
-    th.style.width = w + '%';
-    const f = max > 0 ? Math.abs(tw.scrollLeft) / max : 0;
-    th.style.insetInlineStart = (f * (100 - w)) + '%';
-  };
-  tw.addEventListener('scroll', upd); upd();
-  const t = $('#todayTh'); if (t) t.scrollIntoView({inline: 'center', block: 'nearest'});
-  upd();
+  $('#main').innerHTML = `<div class="c">
+  <div class="row nob" style="padding:0"><div><h3 style="margin:0">جدول لیگ ${esc(S.ws.name)}</h3><div class="mu">${heading}</div></div>
+  <button class="icon" onclick="boardView()" title="به‌روزرسانی" aria-label="به‌روزرسانی">${svg('<path d="M21 12a9 9 0 1 1-2.6-6.3M21 4v5h-5"/>')}</button></div>
+  <div class="w" id="tw" style="margin-top:10px"><table><tr><th>رتبه</th><th>نام</th><th>سطح</th>
+  ${days.map(d => `<th class="${d === S.today ? 'today' : ''}" ${d === S.today ? 'id="todayTh"' : ''}>${fd(d, {weekday: 'long'})}</th>`).join('')}
+  <th>جمع امتیاز</th></tr>
+  ${rows.map(r => `<tr class="${r.id === S.uid ? 'me' : ''}"><td>${['🥇', '🥈', '🥉'][r.rank - 1] || fa(r.rank)}</td>
+  <td><span class="lnk" onclick="openProfile('${r.id}')">${esc(r.name)}</span></td><td>${fa(r.level)}</td>
+  ${days.map(d => `<td class="${d === S.today ? 'today' : ''}">${r.d[d] !== undefined ? fa(r.d[d]) : ''}</td>`).join('')}
+  <td><b>${fa(r.total)}</b></td></tr>`).join('')}</table></div></div>`;
+  const t = $('#todayTh'), w = $('#tw'); if (t && w) w.scrollLeft = t.offsetLeft - w.clientWidth / 2;
 }
 
 /* ---------- تاریخچه و ویرایش روزهای گذشته ---------- */
@@ -1060,7 +769,7 @@ async function startEdit(d) {
 function editCard() {
   const e = S.edit, a = lvlChallenges(S.M.level);
   return `<div class="c" style="border-color:var(--ac)"><h3>ویرایش ${fd(e.date, {weekday: 'long', day: 'numeric', month: 'long'})}</h3>
-  ${a.map(c => `<label class="ch"><input type="checkbox" value="${c.id}" ${e.done.has(c.id) ? 'checked' : ''}>${chIcon(S.cats.find(k => k.id === c.category_id))}<span class="ct">${esc(c.title)}</span><b class="pt">${fa(c.base_points)}+</b></label>`).join('')}
+  ${a.map(c => `<label class="ch"><input type="checkbox" value="${c.id}" ${e.done.has(c.id) ? 'checked' : ''}>${chIcon(S.cats.find(k => k.id === c.category_id))}<span class="ct">${esc(c.title)}</span><b class="pt">+${fa(c.base_points)}</b></label>`).join('')}
   <button class="p big" onclick="sendEdit()">ارسال درخواست ویرایش</button>
   <button class="ghost2" style="width:100%;margin-top:6px" onclick="S.edit=null;histView()">انصراف</button></div>`;
 }
@@ -1078,43 +787,32 @@ async function profileView() {
   if (error || !p) return m.innerHTML = `<div class="c">${error ? esc(error.message) : 'این عضو در این لیگ پیدا نشد.'}</div>`;
   const pr = p.profile || {};
   const pos = pr.location ? pr.location.split(',') : null;
-  const all = (p.history || []).slice().reverse();
-  const row = h => `<div class="row"><span>سطح ${fa(h.level)}</span><span class="mu">${fa(h.score)} از ${fa(h.threshold)} — ${esc(h.result)}</span></div>`;
-  const histHtml = all.length ? `<div class="c"><h3>سابقه مراحل</h3>${all.slice(0, 5).map(row).join('')}
-    <div id="histMore" style="display:none">${all.slice(5).map(row).join('')}</div>
-    ${all.length > 5 ? '<button class="ghost2 small" style="width:100%;margin-top:8px" onclick="toggleHist(this)">نمایش بیشتر</button>' : ''}</div>` : '';
-  const avHtml = mine ? `<div class="avwrap">${av(pr, 104)}<label class="avb ed" title="تغییر عکس">${svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', 'currentColor', 15)}<input type="file" accept="image/*" hidden onchange="uploadAvatar(this)"></label>${pr.avatar ? `<button class="avb del" type="button" onclick="removeAvatar()" aria-label="حذف عکس">${svg('<path d="M18 6L6 18M6 6l12 12"/>', 'currentColor', 15)}</button>` : ''}</div>` : `<div class="avwrap">${av(pr, 104)}</div>`;
-  const head = `<div class="c prof-head">${avHtml}
-    <h2 style="margin:10px 0 2px">${esc(nmOf(pr))}</h2>
+  const hist = (p.history || []).map(h => `<div class="row"><span>سطح ${fa(h.level)}</span><span class="mu">${fa(h.score)} از ${fa(h.threshold)} — ${esc(h.result)}</span></div>`).join('');
+  const head = `<div class="c" style="text-align:center">${av(pr, 96)}
+    <h2 style="margin:8px 0 2px">${esc(nmOf(pr))}</h2>
     <div><span class="chip">سطح ${fa(p.level)}</span>${p.status === 'completed' ? '<span class="tag">مسیر تکمیل شد</span>' : ''}</div>
     ${p.joined_at ? `<div class="mu">عضو از ${fd(p.joined_at.slice(0, 10), {day: 'numeric', month: 'long', year: 'numeric'})}</div>` : ''}
-    ${pr.bio ? `<p class="bio">«${esc(pr.bio)}»</p>` : ''}
+    ${pr.bio ? `<p>${esc(pr.bio)}</p>` : ''}
     ${pos ? `<a class="lnk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${pos[0]}&mlon=${pos[1]}#map=12/${pos[0]}/${pos[1]}">نمایش روی نقشه</a>` : ''}
     <div class="stat" style="justify-content:center;margin-top:8px">
       <div><div class="big2">${fa(p.total)}</div><div class="mu">امتیاز کل</div></div>
       <div><div class="big2">${fa(p.rank)}</div><div class="mu">رتبه در لیگ</div></div>
-      <div><div class="big2 fire">🔥 ${fa(p.best_streak)}</div><div class="mu">بیشترین استریک</div></div></div>
-    </div>`;
-  if (!mine) return m.innerHTML = head + histHtml + `<button onclick="go('board')">بازگشت به لیگ</button>`;
-  const keys = S.fields.map(f => f.field_key).filter(k => k !== 'avatar'), reqMap = {};
+      <div><div class="big2 fire">🔥 ${fa(p.best_streak)}</div><div class="mu">بیشترین استریک</div></div></div></div>
+    ${hist ? `<div class="c"><h3>سابقه مراحل</h3>${hist}</div>` : ''}`;
+  if (!mine) return m.innerHTML = head + `<button onclick="go('board')">بازگشت به لیگ</button>`;
+  const keys = S.fields.map(f => f.field_key), reqMap = {};
   S.fields.forEach(f => reqMap[f.field_key] = f.required);
-  m.innerHTML = head + `<div class="c"><h3>پروفایل شما در لیگ ${esc(S.ws?.name || '')}</h3>
+  m.innerHTML = head + `<div class="c"><h3>ویرایش اطلاعات این لیگ</h3>
     <div class="f">${formHtml(keys, reqMap, pr)}</div>
-    <button class="p big" style="margin-top:12px" onclick="saveProfile()">ذخیره تغییرات</button></div>` + histHtml;
+    <button class="p big" style="margin-top:12px" onclick="saveProfile()">ذخیره تغییرات</button>
+    ${pr.avatar ? `<button class="small danger" style="margin-top:8px" onclick="removeAvatar()">حذف عکس پروفایل</button>` : ''}</div>
+    <div class="c"><h3>رمز ورود</h3><div class="f"><label class="full">رمز جدید ۵ رقمی (اختیاری)<input id="p_pin" type="password" inputmode="numeric" maxlength="5" dir="ltr"></label></div>
+    <button onclick="changePin()">تغییر رمز</button></div>
+    ${S.isMember ? `<div class="c"><p class="mu">با خروج از لیگ، سوابق فعالیت‌ها و امتیازات باقی می‌ماند و با عضویت دوباره، می‌توانید مراحل را ادامه دهید.</p>
+    <button class="danger" onclick="leaveWs()">خروج از این لیگ</button></div>` : ''}`;
 }
-function toggleHist(btn) { const el = $('#histMore'); const open = el.style.display === 'none'; el.style.display = open ? 'block' : 'none'; btn.textContent = open ? 'نمایش کمتر' : 'نمایش بیشتر'; }
-async function uploadAvatar(inp) {
-  const f = inp.files[0]; if (!f) return;
-  try {
-    const avatar = await resizeImg(f, 128);
-    const {error} = await sb.rpc('update_member_profile', {p_ws: S.wid, p_profile: {avatar}});
-    if (error) throw error;
-    notify('عکس ذخیره شد ✅'); reload();
-  } catch (e) { notify('عکس ذخیره نشد: ' + (e.message || e), false); }
-}
-
 async function saveProfile() {
-  const keys = S.fields.map(f => f.field_key).filter(k => k !== 'avatar'), reqMap = {};
+  const keys = S.fields.map(f => f.field_key), reqMap = {};
   S.fields.forEach(f => reqMap[f.field_key] = f.required);
   const {data, errs} = await readForm(keys, reqMap, S.M.profile || {});
   if (errs.length) return notify(errs[0], false);
@@ -1133,6 +831,7 @@ async function changePin() {
   notify(error ? error.message : 'رمز تغییر کرد ✅', !error);
 }
 async function leaveWs() {
+  if (!confirm('از این لیگ خارج می‌شوید؟ سوابق شما باقی می‌ماند.')) return;
   const {error} = await sb.rpc('leave_workspace', {p_ws: S.wid});
   if (error) return notify(error.message, false);
   notify('از لیگ خارج شدید.'); boot();
@@ -1156,12 +855,13 @@ const ADM = [
   {k: 'ch', t: 'چالش‌ها و سطح‌ها', d: 'تعریف چالش و امتیاز', c: '#7c5cc4', i: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'},
   {k: 'cat', t: 'دسته‌ها', d: 'نام، رنگ و آیکون', c: '#d1537f', i: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'},
   {k: 'fld', t: 'فیلدهای پروفایل', d: 'اجباری و قابل مشاهده', c: '#2a9d8f', i: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'},
+  {k: 'blog', t: 'بلاگ', d: 'مقاله و صفحه محتوا', c: '#d98a2b', i: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'},
   {k: 'set', t: 'تنظیمات لیگ', d: 'نام، پاداش، رنگ و لوگو', c: '#6b7a72', i: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'}];
-const admHead = title => `<div class="admhead"><h2>${title}</h2><button class="backarr" type="button" onclick="adminHub()" aria-label="بازگشت">${svg('<path d="M15 6l-6 6 6 6"/>', 'currentColor', 18)}</button></div>`;
+const admHead = title => `<div class="admhead"><button class="ghost2 small" onclick="adminHub()">بازگشت</button><h2>${title}</h2></div>`;
 const admPage = (title, html) => { $('#main').innerHTML = admHead(title) + html; };
 const swHtml = (id, on, onchange = '') => `<label class="sw"><input type="checkbox" id="${id}" ${on ? 'checked' : ''} ${onchange ? `onchange="${onchange}"` : ''}><i></i></label>`;
 const openAdm = k => { S.adminSub = k; adminView(); };
-const adminHub = () => { S.adminSub = null; adminView(); };
+const adminHub = () => { S.adminSub = null; S.blogSub = null; S.blogEdit = null; adminView(); };
 
 async function adminView() {
   if (S.adminSub) return ADMIN_PAGES[S.adminSub]();
@@ -1169,7 +869,7 @@ async function adminView() {
     sb.from('memberships').select('user_id', {count: 'exact', head: true}).eq('workspace_id', S.wid).eq('status', 'pending'),
     sb.from('day_edit_requests').select('id', {count: 'exact', head: true}).eq('workspace_id', S.wid).eq('status', 'pending')]);
   const badge = {req: (pm.count || 0) + (de.count || 0), ch: LEVEL_OK().length};
-  $('#main').innerHTML = `<div class="c"><h3>مدیریت ${esc(S.ws?.name)}</h3><p class="mu">یک بخش را انتخاب کنید.</p></div>
+  $('#main').innerHTML = `<div class="c"><h3>مدیریت ${esc(S.ws.name)}</h3><p class="mu">یک بخش را انتخاب کنید.</p></div>
   <div class="tiles">${ADM.map(a => `<button class="tile" onclick="openAdm('${a.k}')">
     <span class="tico" style="background:${a.c}22;color:${a.c}">${svg(a.i, a.c, 26)}</span>
     <b>${a.t}</b><span class="mu">${a.d}</span>
@@ -1195,35 +895,15 @@ async function admReq() {
 }
 
 async function admMem() {
-  const [{data}, {data: inv}] = await Promise.all([
-    sb.from('memberships').select('user_id,role,level,profile,joined_at,status').eq('workspace_id', S.wid).in('status', ['active', 'completed']),
-    sb.from('workspace_invitees').select('*').eq('workspace_id', S.wid).order('created_at', {ascending: false})]);
+  const {data} = await sb.from('memberships').select('user_id,role,level,profile,joined_at,status').eq('workspace_id', S.wid).in('status', ['active', 'completed']);
   const actM = data || [], acts = actM.filter(x => x.status === 'active').length;
-  admPage('اعضا', `<div class="c"><h3>افزودن عضو با شماره موبایل</h3>
-    <div class="grow"><input id="ad_ph" inputmode="numeric" dir="ltr" placeholder="09…"><button class="p small" onclick="addInvitee()">افزودن</button></div>
-    <p class="mu" style="margin-top:6px">اگر این شماره همین حالا عضو لیگ باشد، پیام داده می‌شود. در غیر این صورت به فهرست دعوت‌شده‌ها اضافه می‌شود.</p></div>`
-  + section(`اعضای فعال (${fa(acts)} از ${fa(S.ws.max_members)})`, actM.map(x => `<div class="row">
+  admPage('اعضا', section(`اعضای فعال (${fa(acts)} از ${fa(S.ws.max_members)})`, actM.map(x => `<div class="row">
     <div><b>${esc(nmOf(x.profile))}</b> ${x.role === 'admin' ? '<span class="tag">ادمین</span>' : ''} ${x.status === 'completed' ? '<span class="tag">تکمیل‌شده</span>' : ''}
     <div class="mu">سطح ${fa(x.level)} · عضو از ${fd(x.joined_at.slice(0, 10), {day: 'numeric', month: 'long'})}</div></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap">${x.status === 'active' ? `<button class="small" onclick="setRole('${x.user_id}','${x.role === 'admin' ? 'member' : 'admin'}')">${x.role === 'admin' ? 'عضو کردن' : 'ادمین کردن'}</button>
-    <button class="small danger" onclick="removeMem('${x.user_id}')">اخراج</button>` : ''}</div></div>`))
-  + section(`دعوت‌شده‌ها (${fa((inv || []).length)})`, (inv || []).map(i => `<div class="row">
-    <span dir="ltr"><b>${esc(i.phone)}</b></span>
-    <div style="display:flex;gap:6px;align-items:center"><span class="badge-inv">دعوت شده</span><button class="small danger" onclick="removeInvitee('${i.phone}')">حذف</button></div></div>`)));
+    <button class="small danger" onclick="removeMem('${x.user_id}')">اخراج</button>` : ''}</div></div>`)));
 }
-async function addInvitee() {
-  const ph = normD($('#ad_ph').value);
-  if (!/^09\d{9}$/.test(ph)) return notify('شماره موبایل ایرانی معتبر وارد کنید (۰۹… و ۱۱ رقم)', false);
-  const {data, error} = await sb.rpc('add_invitee', {p_ws: S.wid, p_phone: ph});
-  if (error) return notify(error.message, false);
-  if (data === 'member') notify('این شماره هم‌اکنون عضو لیگ است', false);
-  else notify('به فهرست دعوت‌شده‌ها اضافه شد ✅');
-  admMem();
-}
-async function removeInvitee(ph) {
-  const {error} = await sb.from('workspace_invitees').delete().eq('workspace_id', S.wid).eq('phone', ph);
-  notify(error ? error.message : 'حذف شد', !error); admMem();
-}
+
 async function admInv() {
   const {data} = await sb.from('workspace_invites').select('*').eq('workspace_id', S.wid).order('created_at', {ascending: false});
   const invites = data || [];
@@ -1231,26 +911,10 @@ async function admInv() {
     <div class="f"><label>مدت اعتبار (روز، خالی = بدون انقضا)<input id="iv_d" inputmode="numeric"></label>
     <label>تعداد دفعات (خالی = نامحدود)<input id="iv_m" inputmode="numeric"></label></div>
     <button class="p big" style="margin-top:10px" onclick="makeInvite()">ساخت لینک</button>
-    <div id="iv_out"></div></div>
-    ${section('لینک‌های ساخته‌شده', invites.map(i => `<div class="row" style="flex-direction:column;align-items:stretch">
-      ${linkRow(inviteLink(i.token))}
-      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><span class="mu">${i.revoked ? 'غیرفعال' : 'فعال'} · ${fa(i.uses)} بار</span>
-      ${swHtml('iv_' + i.token.slice(0, 8), !i.revoked, `toggleInvite('${i.token}',${i.revoked})`)}</div></div>`))}`);
-}
-const inviteLink = t => `${location.origin}${location.pathname}?join=${t}`;
-function linkRow(link) {
-  return `<div class="linkrow"><button type="button" class="linkbtn" onclick="copyText('${link}')"><span dir="ltr">${esc(link)}</span></button><button type="button" class="icon small" onclick="copyText('${link}')" aria-label="کپی">${svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>', 'currentColor', 18)}</button></div>`;
-}
-function copyText(t) {
-  const done = () => notify('لینک کپی شد ✅');
-  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t, done));
-  else fallbackCopy(t, done);
-}
-function fallbackCopy(t, cb) {
-  const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); cb(); } catch (e) { notify('کپی نشد؛ لینک را دستی کپی کنید', false); }
-  ta.remove();
+    <input id="iv_out" readonly dir="ltr" style="margin-top:8px;display:none"></div>
+    ${section('لینک‌های ساخته‌شده', invites.map(i => `<div class="row"><div class="mu" dir="ltr" style="font-size:.8em">?join=${esc(i.token).slice(0, 8)}…</div>
+    <div style="display:flex;gap:6px;align-items:center"><span class="mu">${i.revoked ? 'غیرفعال' : 'فعال'} · ${fa(i.uses)} بار</span>
+    ${swHtml('iv_' + i.token.slice(0, 8), !i.revoked, `toggleInvite('${i.token}',${i.revoked})`)}</div></div>`))}`);
 }
 
 async function admCh() {
@@ -1288,13 +952,12 @@ async function admSet() {
   <div class="row"><span>پاداش روزانه</span>${swHtml('ws_bonus', ws.bonus_enabled, 'bonusToggle()')}</div>
   <label class="mu">درصد پاداش<input id="ws_bp" inputmode="numeric" value="${fa(ws.bonus_percent)}" ${ws.bonus_enabled ? '' : 'disabled'}></label>
   <label class="mu" style="margin-top:6px">درصد امتیاز پیروزی<input id="ws_wp" inputmode="numeric" value="${fa(ws.win_percent)}"></label>
-  <h3 style="margin-top:14px">تم رنگی لیگ</h3><p class="mu">یک تم انتخاب کنید؛ همه‌ی رنگ‌های لیگ بر اساس آن تغییر می‌کنند.</p>
-  <div class="themes">${THEMES.map(t => `<button type="button" class="theme ${(S.themeDraft || ws.palette?.key || 'blue') === t.key ? 'sel' : ''}" data-k="${t.key}" onclick="pickTheme('${t.key}')"><span class="sw2" style="background:linear-gradient(135deg,${t.primary},${t.dark})"></span>${t.name}</button>`).join('')}</div>
+  <div class="f" style="margin-top:12px;justify-items:center">${colorPick('ws_c1', palette.primary || '#2f9e6b', 'رنگ اصلی')}${colorPick('ws_c2', palette.dark || '#1f7a52', 'رنگ فرعی')}</div>
   <button class="p big" style="margin-top:10px" onclick="saveWs()">ذخیره تنظیمات</button></div>
   <div class="c"><h3>لوگوی لیگ</h3><div class="row nob" style="justify-content:flex-start">${logo(56)}${fileBtn('wslogo', 'تغییر لوگو', 'setLogo(this)')}</div></div>`);
 }
 
-const ADMIN_PAGES = {req: admReq, mem: admMem, inv: admInv, ch: admCh, cat: admCat, fld: admFld, set: admSet};
+const ADMIN_PAGES = {req: admReq, mem: admMem, inv: admInv, ch: admCh, cat: admCat, fld: admFld, blog: admBlog, set: admSet};
 
 function levelEditorHtml() {
   const top = Math.max(1, topLevel()); let h = '';
@@ -1311,11 +974,11 @@ function challengeRow(c, locked) {
   const dis = locked ? 'disabled' : '';
   return `<div class="c ch-row" data-id="${c.id}" data-locked="${locked ? 1 : 0}" style="margin:6px 0">
     <div class="f">
-      <label class="full">عنوان<input class="cf-t" value="${esc(c.title)}"></label>
+      <label class="full">عنوان<input class="cf-t" value="${esc(c.title)}" ${dis}></label>
       <label>امتیاز<input class="cf-p" inputmode="numeric" value="${fa(c.base_points)}" ${dis}></label>
-      <label>دسته<select class="cf-k"><option value="">بدون دسته</option>${S.cats.map(k => `<option value="${k.id}" ${k.id === c.category_id ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}</select></label>
-      <label class="full">توضیح<textarea class="cf-d" rows="2">${esc(c.description || '')}</textarea></label>
-      <label class="full">لینک توضیح بیشتر (https)<input class="cf-l" dir="ltr" value="${esc(c.link || '')}"></label>
+      <label>دسته<select class="cf-k" ${dis}><option value="">بدون دسته</option>${S.cats.map(k => `<option value="${k.id}" ${k.id === c.category_id ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}</select></label>
+      <label class="full">توضیح<textarea class="cf-d" rows="2" ${dis}>${esc(c.description || '')}</textarea></label>
+      <label class="full">لینک توضیح بیشتر (https)<input class="cf-l" dir="ltr" value="${esc(c.link || '')}" ${dis}></label>
     </div>
     <div class="row nob"><label><input type="checkbox" class="cf-a" style="width:auto" ${c.is_active ? 'checked' : ''} ${dis}> فعال</label>
     ${locked ? '<span class="lock">قفل</span>' : `<button class="small danger" onclick="this.closest('.ch-row').remove()">حذف</button>`}</div></div>`;
@@ -1370,8 +1033,8 @@ async function makeInvite() {
   const d = normD($('#iv_d').value), m = normD($('#iv_m').value);
   const {data, error} = await sb.rpc('create_invite', {p_ws: S.wid, p_days: d ? +d : null, p_max: m ? +m : null});
   if (error) return notify(error.message, false);
-  $('#iv_out').innerHTML = linkRow(inviteLink(data));
-  notify('لینک دعوت ساخته شد ✅');
+  const o = $('#iv_out'); o.style.display = 'block'; o.value = `${location.origin}${location.pathname}?join=${data}`; o.select();
+  notify('لینک دعوت ساخته شد ✅'); reload();
 }
 async function toggleInvite(token, revoked) {
   const {error} = await sb.rpc('set_invite_active', {p_token: token, p_active: !!revoked});
@@ -1382,7 +1045,7 @@ async function saveWs() {
   const bp = bonusOn ? +normD($('#ws_bp').value) : S.ws.bonus_percent;
   const v = {p_name: $('#ws_name').value.trim(), p_visibility: $('#ws_vis').value, p_bonus_enabled: bonusOn,
     p_bonus_percent: bp, p_win_percent: +normD($('#ws_wp').value), p_auto_approve: $('#ws_auto').checked,
-    p_palette: themeObj()};
+    p_palette: {primary: $('#ws_c1').value, dark: $('#ws_c2').value}};
   if (!v.p_name) return notify('نام لیگ را وارد کنید', false);
   if (bonusOn && !(bp >= 0 && bp <= 100)) return notify('درصد پاداش باید بین ۰ و ۱۰۰ باشد', false);
   const {error} = await sb.rpc('update_workspace_settings', {p_ws: S.wid, ...v});
@@ -1391,14 +1054,14 @@ async function saveWs() {
 function bonusToggle() { $('#ws_bp').disabled = !$('#ws_bonus').checked; }
 function fieldToggle(k) { $('#fo_' + k).style.display = $('#fe_' + k).checked ? 'flex' : 'none'; }
 async function saveFields() {
-  const arr = FIELD_KEYS.filter(k => $('#fe_' + k).checked).map(k => ({key: k, required: k === 'name' ? true : $('#fr_' + k).checked, visible: $('#fv_' + k).checked}));
+  const arr = FIELD_KEYS.filter(k => $('#fe_' + k).checked).map(k => ({key: k, required: $('#fr_' + k).checked, visible: $('#fv_' + k).checked}));
   const {error} = await sb.rpc('set_profile_fields', {p_ws: S.wid, p_fields: arr});
   notify(error ? error.message : 'فیلدها ذخیره شد ✅', !error); reload();
 }
 async function setLogo(inp) {
   const f = inp.files[0]; if (!f) return;
   try {
-    const data = await resizeImg(f, 128, 'image/png');
+    const data = await resizeImg(f, 256, 'image/png');
     const {error} = await sb.from('workspaces').update({logo: data}).eq('id', S.wid);
     if (error) throw error;
     notify('لوگوی لیگ تغییر کرد ✅'); reload();
@@ -1423,171 +1086,413 @@ async function delCat(id) {
   notify(error ? error.message : 'دسته حذف شد', !error); reload();
 }
 
+/* ---------- بلاگ ---------- */
+const BL_EMBED = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/[\w-]{11}|www\.youtube\.com\/embed\/[\w-]{11}|player\.vimeo\.com\/video\/\d+|www\.aparat\.com\/video\/video\/embed\/videohash\/\w+\/vt\/frame)$/;
+const BL_RATIOS = [['16/9', '۱۶:۹ افقی'], ['4/3', '۴:۳'], ['1/1', '۱:۱ مربع'], ['9/16', '۹:۱۶ عمودی'], ['21/9', '۲۱:۹ سینمایی']];
+const BL_AL = ['left', 'center', 'right'];
+const BL_COLORS = ['#c0392b', '#e67e22', '#d4a017', '#2f9e6b', '#2980b9', '#8e44ad', '#d1537f', '#6b7a72'];
+const blLink = t => `${location.origin}${location.pathname}?post=${t}`;
 
-// ---- منوی کشویی ----
-const DRW_ICONS = {
-  profile: TABI.profile, achieve: TABI.board, hist: TABI.hist, settings: TABI.admin, chat: TABI.chat,
-  leagues: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'};
-function openDrawer() { renderDrawer(); document.body.classList.add('drw-open'); }
-function closeDrawer() { document.body.classList.remove('drw-open'); }
-function renderDrawer() {
-  const d = $('#drw'); if (!d) return;
-  const p = S.M?.profile || {}, member = S.mode === 'member', arch = S.mode === 'archive';
-  const item = (key, label, action, show = true, cls = '') => show ? `<button class="drw-item ${cls}" onclick="${action}"><span class="drw-ic">${svg(DRW_ICONS[key], 'currentColor', 20)}</span><span>${label}</span></button>` : '';
-  d.innerHTML = `<div class="drw-head"><button class="ghost2 small" onclick="closeDrawer()">بستن</button></div>
-    <div class="drw-me">${av(p, 104)}<h2>${esc(S.M ? nmOf(p) : (S.me?.display_name || ''))}</h2></div>
-    ${item('profile', 'پروفایل', "drawerGo('profile')", member)}
-    ${item('achieve', 'افتخارات', "drawerGo('achieve')", member || arch)}
-    ${item('hist', 'تاریخچه', "drawerGo('hist')", member || arch)}
-    ${item('settings', 'تنظیمات', "drawerGo('settings')", member)}
-    ${item('chat', 'پیام‌ها', "drawerGo('pm')", member)}
-    ${item('leagues', 'لیگ‌ها', "drawerGo('wsList')")}
-    ${item('logout', 'خروج از حساب', 'logout()', true, 'danger')}`;
+// ---- لینک رسانه ----
+function blParseUrl(u, force) {
+  u = String(u || '').trim();
+  if (!/^https?:\/\/\S+$/i.test(u)) return null;
+  if (force === 'img') return {t: 'img', src: u};
+  if (force === 'video') return {t: 'video', src: u};
+  let m;
+  if (m = u.match(/youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)([\w-]{11})|youtu\.be\/([\w-]{11})/)) return {t: 'embed', src: 'https://www.youtube-nocookie.com/embed/' + (m[1] || m[2])};
+  if (m = u.match(/aparat\.com\/(?:v|video\/video\/embed\/videohash)\/(\w+)/)) return {t: 'embed', src: 'https://www.aparat.com/video/video/embed/videohash/' + m[1] + '/vt/frame'};
+  if (m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/)) return {t: 'embed', src: 'https://player.vimeo.com/video/' + m[1]};
+  if (/\.(mp4|webm|ogv|m4v|mov)(?:[?#]|$)/i.test(u)) return {t: 'video', src: u};
+  return {t: 'img', src: u};
 }
-function drawerGo(k) {
-  closeDrawer();
-  if (k === 'wsList') return wsListView();
-  if (k === 'profile') S.viewId = null;
-  if (k === 'pm') S.chatTab = S.chatTab || 'in';
-  go(k);
+// تشخیص «قطعی» برای حالت چسباندن لینک داخل ویرایشگر
+const blStrongUrl = u => /^https?:\/\/\S+$/i.test(u) && (/youtu(?:be|be-nocookie)?\.|aparat\.com|vimeo\.com/i.test(u) || /\.(mp4|webm|ogv|m4v|mov|jpe?g|png|gif|webp|avif|svg)(?:[?#]|$)/i.test(u));
+
+// ---- دادهٔ رسانه: فقط مقادیر اعتبارسنجی‌شده ----
+function blFig(d) {
+  const t = d.t, src = String(d.src || '').trim();
+  if (!['img', 'video', 'embed'].includes(t) || src.length > 2000) return null;
+  if (t === 'embed' ? !BL_EMBED.test(src) : !/^https?:\/\/\S+$/i.test(src)) return null;
+  return {t, src, w: Math.min(100, Math.max(20, Math.round(+d.w) || 100)), al: BL_AL.includes(d.al) ? d.al : 'center',
+    r: BL_RATIOS.some(x => x[0] === d.r) ? d.r : '16/9', cap: String(d.cap || '').trim().slice(0, 200)};
+}
+function blMkFig(d) {
+  const f = blFig(d); if (!f) return null;
+  const el = document.createElement('figure'); el.className = 'bm';
+  el.dataset.t = f.t; el.dataset.src = f.src; el.dataset.w = f.w; el.dataset.al = f.al; el.dataset.r = f.r;
+  if (f.cap) el.dataset.cap = f.cap;
+  return el;
+}
+function blHydrateEl(el, editing) {
+  const f = blFig({t: el.dataset.t, src: el.dataset.src, w: el.dataset.w, al: el.dataset.al, r: el.dataset.r, cap: el.dataset.cap});
+  el.textContent = '';
+  if (!f) { el.remove(); return; }
+  el.style.width = f.w + '%';
+  if (editing) el.contentEditable = 'false';
+  let m;
+  if (f.t === 'img') {
+    m = document.createElement('img'); m.loading = 'lazy'; m.referrerPolicy = 'no-referrer'; m.alt = f.cap; m.src = f.src;
+    m.onerror = () => { const x = document.createElement('div'); x.className = 'bmerr'; x.textContent = 'تصویر بارگذاری نشد؛ لینک را بررسی کنید'; m.replaceWith(x); };
+  } else {
+    const w = document.createElement('div'); w.className = 'bmw'; w.style.aspectRatio = f.r;
+    if (f.t === 'video') { m = document.createElement('video'); m.controls = true; m.preload = 'metadata'; m.playsInline = true; m.src = f.src; }
+    else {
+      m = document.createElement('iframe'); m.src = f.src; m.loading = 'lazy'; m.allowFullscreen = true;
+      m.referrerPolicy = 'strict-origin-when-cross-origin'; m.title = f.cap || 'ویدئو';
+      m.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-popups');
+      m.setAttribute('allow', 'fullscreen; picture-in-picture; autoplay');
+    }
+    w.appendChild(m); m = w;
+  }
+  el.appendChild(m);
+  if (f.cap) { const c = document.createElement('figcaption'); c.textContent = f.cap; el.appendChild(c); }
+}
+const blHydrate = (root, editing) => root.querySelectorAll('figure.bm').forEach(el => blHydrateEl(el, editing));
+
+// ---- پاک‌ساز (لیست سفید). همهٔ محتوا قبل از نمایش و ذخیره از این عبور می‌کند ----
+function blClean(html) {
+  const doc = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html');
+  const out = document.createDocumentFragment();
+  const BLOCK = new Set(['P', 'H1', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'FIGURE', 'DIV', 'HR', 'PRE', 'TABLE']);
+  const KEEP = {B: 'strong', STRONG: 'strong', I: 'em', EM: 'em', U: 'u', S: 's', STRIKE: 's', DEL: 's', P: 'p', H1: 'h2', H2: 'h2', H3: 'h3', H4: 'h3', H5: 'h3', H6: 'h3',
+    UL: 'ul', OL: 'ol', LI: 'li', BLOCKQUOTE: 'blockquote', BR: 'br', HR: 'hr', SUB: 'sub', SUP: 'sup', CODE: 'code'};
+  const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'NOSCRIPT', 'TEMPLATE', 'TEXTAREA', 'SELECT', 'BUTTON', 'INPUT', 'FORM', 'SVG', 'MATH', 'HEAD', 'TITLE', 'META', 'LINK', 'VIDEO', 'AUDIO', 'CANVAS', 'SOURCE']);
+  const ALIGN = ['left', 'center', 'right', 'justify'];
+  const colorOf = v => {
+    v = String(v || '').trim().toLowerCase(); let m, hex = null;
+    if (m = v.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/)) hex = '#' + [m[1], m[2], m[3]].map(x => Math.min(255, +x).toString(16).padStart(2, '0')).join('');
+    else if (/^#[0-9a-f]{6}$/.test(v)) hex = v;
+    if (!hex) return null;
+    const lum = (0.299 * parseInt(hex.slice(1, 3), 16) + 0.587 * parseInt(hex.slice(3, 5), 16) + 0.114 * parseInt(hex.slice(5, 7), 16)) / 255;
+    return lum < 0.14 || lum > 0.92 ? null : hex; // سیاه/سفید حذف می‌شود تا در حالت تیره دیده شود
+  };
+  const walk = (src, dst) => {
+    src.childNodes.forEach(n => {
+      if (n.nodeType === 3) { dst.appendChild(document.createTextNode(n.nodeValue)); return; }
+      if (n.nodeType !== 1) return;
+      const tg = n.nodeName.toUpperCase();
+      if (tg === 'FIGURE') {
+        if (n.classList.contains('bm')) { const f = blMkFig({t: n.dataset.t, src: n.dataset.src, w: n.dataset.w, al: n.dataset.al, r: n.dataset.r, cap: n.dataset.cap}); if (f) dst.appendChild(f); }
+        return;
+      }
+      if (tg === 'IMG') {
+        const s = n.getAttribute('src') || '';
+        const f = /^https?:\/\//i.test(s) ? blMkFig({t: 'img', src: s, w: 100, al: 'center', cap: n.getAttribute('alt') || ''}) : null;
+        if (f) dst.appendChild(f);
+        return;
+      }
+      if (DROP.has(tg)) return;
+      if (tg === 'A') {
+        const h = (n.getAttribute('href') || '').trim();
+        if (/^(https?:|mailto:|tel:)/i.test(h)) {
+          const a = document.createElement('a'); a.href = h; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
+          walk(n, a); dst.appendChild(a);
+        } else walk(n, dst);
+        return;
+      }
+      if (tg === 'SPAN' || tg === 'FONT') {
+        const c = colorOf(n.style.color || n.getAttribute('color'));
+        if (c) { const s = document.createElement('span'); s.style.color = c; walk(n, s); dst.appendChild(s); } else walk(n, dst);
+        return;
+      }
+      let tag = KEEP[tg];
+      if (tg === 'DIV') tag = [...n.children].some(c => BLOCK.has(c.nodeName.toUpperCase())) ? null : 'p';
+      if (!tag) { walk(n, dst); return; }
+      const e = document.createElement(tag);
+      if (['p', 'h2', 'h3', 'li', 'blockquote'].includes(tag)) {
+        const al = String(n.style.textAlign || n.getAttribute('align') || '').replace('-webkit-', '').toLowerCase();
+        if (ALIGN.includes(al)) e.dataset.al = al;
+      }
+      if (tag !== 'br' && tag !== 'hr') walk(n, e);
+      dst.appendChild(e);
+    });
+  };
+  walk(doc.body, out);
+  return out;
+}
+const blHtmlOf = frag => { const d = document.createElement('div'); d.appendChild(frag); return d.innerHTML; };
+function blRender(el, html) { el.textContent = ''; el.appendChild(blClean(html || '')); blHydrate(el, false); }
+function blIsEmpty(html) { const d = document.createElement('div'); d.innerHTML = html; return !d.querySelector('figure.bm') && !d.textContent.trim(); }
+
+// ---- ویرایشگر ----
+let blRng = null, blFigEdit = null, blPrevT = null;
+document.addEventListener('selectionchange', () => {
+  const ed = document.getElementById('bl_ed'); if (!ed) return;
+  const s = getSelection();
+  if (s.rangeCount && ed.contains(s.anchorNode)) blRng = s.getRangeAt(0).cloneRange();
+});
+function blRestore() {
+  const ed = $('#bl_ed'); ed.focus();
+  if (blRng && ed.contains(blRng.commonAncestorContainer)) { const s = getSelection(); s.removeAllRanges(); s.addRange(blRng); }
+}
+const blGetHtml = () => blHtmlOf(blClean($('#bl_ed').innerHTML));
+function blEmptyCheck() { const ed = $('#bl_ed'); if (ed) ed.classList.toggle('is-empty', !ed.querySelector('figure.bm') && !ed.textContent.trim()); }
+function blEnsureTail() {
+  const ed = $('#bl_ed'), l = ed.lastElementChild;
+  if (!l || l.nodeName === 'FIGURE') ed.insertAdjacentHTML('beforeend', '<p><br></p>');
+}
+function blFmt(cmd, arg) {
+  const ed = $('#bl_ed'); ed.focus();
+  document.execCommand('styleWithCSS', false, cmd === 'foreColor');
+  document.execCommand(cmd, false, arg || null);
+  blEmptyCheck();
+}
+function blBlock(tag) {
+  const ed = $('#bl_ed'); ed.focus();
+  const cur = String(document.queryCommandValue('formatBlock') || '').toLowerCase().replace(/[<>]/g, '');
+  document.execCommand('formatBlock', false, cur === tag ? 'p' : tag);
+}
+function blEditorInit(html) {
+  const ed = $('#bl_ed');
+  if (html) { ed.appendChild(blClean(html)); blHydrate(ed, true); }
+  if (!ed.firstChild) ed.innerHTML = '<p><br></p>';
+  blEnsureTail(); blEmptyCheck();
+  document.execCommand('defaultParagraphSeparator', false, 'p');
+  ed.addEventListener('input', () => { blEmptyCheck(); });
+  ed.addEventListener('click', e => { const f = e.target.closest && e.target.closest('figure.bm'); if (f) { e.preventDefault(); blMediaDlg(f); } });
+  ed.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) e.preventDefault(); });
+  ed.addEventListener('paste', e => {
+    e.preventDefault();
+    const cd = e.clipboardData, h = cd.getData('text/html'), t = (cd.getData('text/plain') || '').trim();
+    if (t && !h && blStrongUrl(t)) { blRng = getSelection().rangeCount ? getSelection().getRangeAt(0).cloneRange() : blRng; return blMediaDlg(null, t); }
+    if (h) { document.execCommand('insertHTML', false, blHtmlOf(blClean(h))); }
+    else document.execCommand('insertText', false, cd.getData('text/plain'));
+    ed.querySelectorAll('figure.bm').forEach(f => { if (!f.firstChild) blHydrateEl(f, true); });
+    blEnsureTail(); blEmptyCheck();
+  });
+}
+const blTools = () => {
+  const b = (ic, t, js, cls = '') => `<button type="button" class="tb ${cls}" title="${t}" aria-label="${t}" onmousedown="event.preventDefault()" onclick="${js}">${ic}</button>`;
+  const sep = '<span class="tb sep"></span>', ln = p => svg(p, 'currentColor', 18);
+  return [
+    b('<b>B</b>', 'درشت', "blFmt('bold')"), b('<i>I</i>', 'کج', "blFmt('italic')"), b('<u>U</u>', 'زیرخط', "blFmt('underline')"), b('<s>S</s>', 'خط‌خورده', "blFmt('strikeThrough')"), sep,
+    b('H۲', 'عنوان بزرگ', "blBlock('h2')"), b('H۳', 'عنوان کوچک', "blBlock('h3')"), b('❝', 'نقل‌قول', "blBlock('blockquote')"), sep,
+    b(ln('<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'), 'فهرست نقطه‌ای', "blFmt('insertUnorderedList')"),
+    b('۱.', 'فهرست شماره‌دار', "blFmt('insertOrderedList')"), sep,
+    b(ln('<path d="M21 6H3M21 12H9M21 18H5"/>'), 'راست‌چین', "blFmt('justifyRight')"),
+    b(ln('<path d="M19 6H5M17 12H7M19 18H5"/>'), 'وسط‌چین', "blFmt('justifyCenter')"),
+    b(ln('<path d="M3 6h18M3 12h12M3 18h16"/>'), 'چپ‌چین', "blFmt('justifyLeft')"), sep,
+    b('🔗', 'افزودن لینک', 'blLinkDlg()'), b('<span style="color:#c0392b;font-weight:700">A</span>', 'رنگ متن', 'blColorDlg()'),
+    b('—', 'خط جداکننده', "blFmt('insertHorizontalRule')"), sep,
+    b('↶', 'بازگشت', "blFmt('undo')"), b('↷', 'تکرار', "blFmt('redo')"), b('Tx', 'پاک کردن قالب', "blFmt('removeFormat')"), sep,
+    b('🖼 تصویر / ویدئو', 'درج تصویر یا ویدئو از لینک', 'blMediaDlg()', 'acc')].join('');
+};
+
+// ---- پنجره‌ها: لینک، رنگ، رسانه ----
+function blLinkDlg() {
+  openModal(`<h3>افزودن لینک</h3><p class="mu">ابتدا متن موردنظر را انتخاب کنید؛ اگر چیزی انتخاب نشده باشد، خود لینک درج می‌شود.</p>
+    <input id="lk_u" dir="ltr" placeholder="https://example.com">
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="p" style="flex:1" onclick="blLinkApply()">اعمال</button>
+    <button onclick="blLinkRemove()">حذف لینک</button><button class="ghost2" onclick="closeModal()">انصراف</button></div>`);
+}
+function blLinkApply() {
+  let u = $('#lk_u').value.trim();
+  if (!/^(https?:|mailto:|tel:)/i.test(u)) u = /^[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(u) ? 'https://' + u : '';
+  if (!u) return notify('لینک معتبر نیست', false);
+  closeModal(); blRestore();
+  if (getSelection().isCollapsed) document.execCommand('insertHTML', false, `<a href="${esc(u)}">${esc(u)}</a>`);
+  else document.execCommand('createLink', false, u);
+}
+function blLinkRemove() { closeModal(); blRestore(); document.execCommand('unlink'); }
+function blColorDlg() {
+  openModal(`<h3>رنگ متن</h3><p class="mu">ابتدا متن موردنظر را انتخاب کنید.</p>
+    <div class="swatches">${BL_COLORS.map(c => `<button type="button" style="background:${c}" aria-label="${c}" onclick="blColorApply('${c}')"></button>`).join('')}</div>
+    <button class="ghost2" style="width:100%" onclick="closeModal()">بستن</button>`);
+}
+function blColorApply(c) { closeModal(); blRestore(); blFmt('foreColor', c); }
+
+function blMediaDlg(fig, prefill) {
+  blFigEdit = fig || null;
+  const d = fig ? {src: fig.dataset.src, t: fig.dataset.t, w: fig.dataset.w, al: fig.dataset.al, r: fig.dataset.r, cap: fig.dataset.cap || ''}
+    : {src: prefill || '', t: '', w: 100, al: 'center', r: '16/9', cap: ''};
+  openModal(`<h3>${fig ? 'ویرایش تصویر / ویدئو' : 'درج تصویر یا ویدئو'}</h3><div class="f">
+    <label class="full">لینک تصویر یا ویدئو<input id="md_u" dir="ltr" placeholder="https://…" value="${esc(d.src)}" oninput="blMediaPrev()"></label>
+    <label>نوع<select id="md_t" onchange="blMediaPrev()"><option value="auto">تشخیص خودکار</option><option value="img">تصویر</option><option value="video">فایل ویدئو (mp4 …)</option></select></label>
+    <label>چینش<select id="md_a" onchange="blMediaPrev()"><option value="right">راست</option><option value="center">وسط</option><option value="left">چپ</option></select></label>
+    <label class="full">عرض نمایش: <b id="md_wv"></b><input id="md_w" type="range" min="20" max="100" step="5" oninput="blMediaPrev()"></label>
+    <label class="full">نسبت قاب ویدئو<select id="md_r" onchange="blMediaPrev()">${BL_RATIOS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
+    <label class="full">توضیح زیر رسانه (اختیاری)<input id="md_c" maxlength="200" value="${esc(d.cap)}" oninput="blMediaPrev()"></label></div>
+    <div id="md_prev" class="mdprev"></div>
+    <p class="mu">لینک یوتیوب، آپارات، ویمئو، تصویر مستقیم یا فایل ویدئو پشتیبانی می‌شود. فایل روی سرور ما ذخیره نمی‌شود.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p" style="flex:1" onclick="blMediaApply()">${fig ? 'اعمال تغییرات' : 'درج'}</button>
+    ${fig ? '<button class="danger" onclick="blMediaDel()">حذف</button>' : ''}${prefill ? '<button onclick="blMediaAsText()">فقط لینک متنی</button>' : ''}
+    <button class="ghost2" onclick="closeModal()">انصراف</button></div>`);
+  $('#md_t').value = d.t === 'video' ? 'video' : 'auto';
+  $('#md_a').value = d.al || 'center'; $('#md_w').value = d.w || 100; $('#md_r').value = d.r || '16/9';
+  blMediaPrev(true);
+}
+function blMediaPrev(now) {
+  $('#md_wv').textContent = fa($('#md_w').value) + '٪';
+  clearTimeout(blPrevT);
+  const go = () => {
+    const box = $('#md_prev'); if (!box) return;
+    const f = blMediaRead(); box.textContent = '';
+    if (!f) { box.innerHTML = '<div class="mu" style="text-align:center;padding:12px">پیش‌نمایش اینجا نمایش داده می‌شود</div>'; return; }
+    box.appendChild(f); blHydrateEl(f, false);
+  };
+  now ? go() : blPrevT = setTimeout(go, 300);
+}
+function blMediaRead() {
+  const p = blParseUrl($('#md_u').value, $('#md_t').value); if (!p) return null;
+  return blMkFig({...p, w: $('#md_w').value, al: $('#md_a').value, r: $('#md_r').value, cap: $('#md_c').value});
+}
+function blMediaApply() {
+  const f = blMediaRead();
+  if (!f) return notify('لینک معتبر نیست؛ باید با http یا https شروع شود', false);
+  closeModal();
+  const ed = $('#bl_ed');
+  if (blFigEdit && ed.contains(blFigEdit)) blFigEdit.replaceWith(f);
+  else {
+    blRestore();
+    const s = getSelection(); let r = s.rangeCount ? s.getRangeAt(0) : null;
+    if (!r || !ed.contains(r.commonAncestorContainer)) { r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); }
+    let blk = r.startContainer; while (blk && blk.parentNode !== ed) blk = blk.parentNode;
+    if (blk && blk.parentNode === ed) blk.after(f); else ed.appendChild(f);
+  }
+  blHydrateEl(f, true); blEnsureTail(); blEmptyCheck();
+}
+function blMediaDel() { if (blFigEdit) blFigEdit.remove(); closeModal(); blEnsureTail(); blEmptyCheck(); }
+function blMediaAsText() { const u = $('#md_u').value; closeModal(); blRestore(); document.execCommand('insertText', false, u); }
+
+// ---- صفحه‌های مدیریت بلاگ ----
+const blogPage = (title, html, back = 'blogHub()') => { $('#main').innerHTML = `<div class="admhead"><button class="ghost2 small" onclick="${back}">بازگشت</button><h2>${title}</h2></div>` + html; };
+const blogHub = () => { S.blogSub = null; S.blogEdit = null; adminView(); };
+const openBlog = k => { S.blogSub = k; S.blogEdit = null; adminView(); };
+const blogNew = () => { S.blogEdit = {id: null, status: 'draft', token: null, title: '', content: '', summary: '', cover: '', date: S.today}; S.blogSub = 'new'; adminView(); };
+async function blogOpen(id) {
+  const {data, error} = await sb.rpc('blog_get', {p_id: id});
+  if (error || !data) return notify(error ? error.message : 'بلاگ پیدا نشد', false);
+  S.blogEdit = {id: data.id, status: data.status, token: data.token, title: data.title === 'بدون عنوان' ? '' : data.title, content: data.content || '',
+    summary: data.summary || '', cover: data.cover || '', date: data.display_date};
+  S.blogSub = 'edit'; adminView(); window.scrollTo(0, 0);
+}
+async function admBlog() {
+  const sub = S.blogSub;
+  if (sub === 'pub') return blogListView('published');
+  if (sub === 'draft') return blogListView('draft');
+  if (sub === 'new' || sub === 'edit') return blogEditor();
+  const {data} = await sb.rpc('blog_counts', {p_ws: S.wid}); const c = data || {};
+  const tile = (k, t, d, col, ic, n) => `<button class="tile" onclick="${k}"><span class="tico" style="background:${col}22;color:${col}">${svg(ic, col, 26)}</span><b>${t}</b><span class="mu">${d}</span>${n ? `<span class="bdg">${fa(n)}</span>` : ''}</button>`;
+  admPage('بلاگ', `<div class="tiles">
+    ${tile("openBlog('pub')", 'منتشر شده‌ها', 'صفحه‌های عمومی', '#2f9e6b', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', c.published)}
+    ${tile("openBlog('draft')", 'پیش‌نویس‌ها', 'هنوز منتشر نشده', '#d98a2b', '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', c.draft)}
+    ${tile('blogNew()', 'ایجاد بلاگ', 'نوشتن صفحه جدید', '#7c5cc4', '<path d="M12 5v14M5 12h14"/>', 0)}</div>`);
+}
+async function blogListView(status) {
+  const {data, error} = await sb.rpc('blog_list', {p_ws: S.wid, p_status: status});
+  if (error) return blogPage('بلاگ', `<div class="msg err">${esc(error.message)}</div>`);
+  const pub = status === 'published', arr = data || [];
+  const card = p => {
+    const link = p.token ? blLink(p.token) : '';
+    const cov = p.cover && /^https?:\/\//i.test(p.cover) ? `<img class="bl-cov" src="${esc(p.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+    return `<div class="c bl-card">${cov}<b>${esc(p.title)}</b>
+      <div class="mu">${fd(p.display_date, {day: 'numeric', month: 'long', year: 'numeric'})}${pub ? ` · ${fa(p.views)} بازدید` : ''}</div>
+      ${p.summary ? `<div class="mu">${esc(p.summary)}</div>` : ''}
+      <div class="bl-act"><button class="small" onclick="blogOpen('${p.id}')">ویرایش</button>
+      ${pub ? `<button class="small" onclick="window.open('${link}','_blank')">مشاهده</button><button class="small" onclick="blCopy('${link}')">کپی لینک</button>
+        <button class="small" data-b onclick="blogStatus('${p.id}','draft')">توقف انتشار</button>`
+        : `<button class="p small" onclick="blogStatus('${p.id}','published')">انتشار</button>`}
+      <button class="small danger" onclick="blogDel('${p.id}')">حذف</button></div></div>`;
+  };
+  blogPage(pub ? 'منتشر شده‌ها' : 'پیش‌نویس‌ها', arr.length ? arr.map(card).join('')
+    : `<div class="c mu">${pub ? 'هنوز بلاگی منتشر نشده است.' : 'پیش‌نویسی وجود ندارد.'}</div><button class="p big" onclick="blogNew()">ایجاد بلاگ</button>`);
+}
+async function blogStatus(id, st) {
+  const {error} = await sb.rpc('blog_set_status', {p_id: id, p_status: st});
+  notify(error ? error.message : st === 'published' ? 'منتشر شد ✅' : 'انتشار متوقف شد و به پیش‌نویس‌ها رفت', !error); adminView();
+}
+async function blogDel(id) {
+  if (!confirm('این بلاگ برای همیشه حذف شود؟ لینک عمومی آن هم از کار می‌افتد.')) return;
+  const {error} = await sb.rpc('blog_delete', {p_id: id});
+  notify(error ? error.message : 'بلاگ حذف شد', !error); adminView();
+}
+async function blCopy(t) {
+  try { await navigator.clipboard.writeText(t); notify('لینک کپی شد ✅'); }
+  catch (e) {
+    const i = document.createElement('input'); i.value = t; document.body.appendChild(i); i.select();
+    try { document.execCommand('copy'); notify('لینک کپی شد ✅'); } catch (_) { notify('کپی نشد؛ لینک را دستی کپی کنید', false); }
+    i.remove();
+  }
+}
+const blShare = (t, u) => navigator.share ? navigator.share({title: t, url: u}).catch(() => {}) : blCopy(u);
+
+function blogEditor() {
+  const e = S.blogEdit || (S.blogEdit = {id: null, status: 'draft', token: null, title: '', content: '', summary: '', cover: '', date: S.today});
+  const pubd = e.status === 'published', y = toJal(S.today).y, ey = toJal(e.date).y;
+  const link = pubd && e.token ? blLink(e.token) : '';
+  blogPage(e.id ? 'ویرایش بلاگ' : 'ایجاد بلاگ', `
+  <div class="c"><input id="bl_title" class="bl-title" placeholder="عنوان صفحه" maxlength="200" value="${esc(e.title)}">
+    <div class="row nob" style="margin-top:6px"><span class="mu">تاریخ آخرین به‌روزرسانی</span><button class="small" onclick="blToday()">امروز</button></div>
+    ${jdSel('bl_d', Math.min(y - 5, ey), Math.max(y + 1, ey), y, e.date)}</div>
+  <div class="c"><div class="bl-tools">${blTools()}</div>
+    <div class="bl-edwrap"><div id="bl_ed" class="ed pb" contenteditable="true" dir="rtl" data-ph="متن را اینجا بنویسید…"></div></div></div>
+  <div class="c"><h3>تنظیمات بیشتر</h3>
+    <label class="mu">تصویر شاخص (لینک، اختیاری)<input id="bl_cover" dir="ltr" placeholder="https://…" value="${esc(e.cover)}"></label>
+    <label class="mu" style="display:block;margin-top:8px">خلاصه کوتاه (اختیاری)<textarea id="bl_sum" rows="2" maxlength="300">${esc(e.summary)}</textarea></label></div>
+  ${link ? `<div class="c"><h3>لینک اشتراک‌گذاری</h3><div class="linkbox"><input readonly dir="ltr" value="${esc(link)}" onclick="this.select()">
+    <button class="small" onclick="blCopy('${link}')">کپی</button><button class="small" onclick="blShare(${esc(JSON.stringify(e.title || 'بلاگ'))},'${link}')">ارسال</button>
+    <button class="small" onclick="window.open('${link}','_blank')">مشاهده</button></div><p class="mu">هرکس این لینک را داشته باشد، بدون ورود می‌تواند صفحه را ببیند.</p></div>` : ''}
+  <div class="bl-act" style="margin:10px 0">
+    ${pubd ? `<button class="p big" onclick="blogSave('keep')">ذخیره تغییرات</button><button class="big" data-b onclick="blogSave('draft')">توقف انتشار</button>`
+      : `<button class="big" data-b onclick="blogSave('draft')">ذخیره پیش‌نویس</button><button class="p big" onclick="blogSave('publish')">انتشار</button>`}
+    <button class="ghost2 big" onclick="blPreview()">پیش‌نمایش</button></div>`);
+  blEditorInit(e.content);
+}
+function blToday() {
+  const j = toJal(S.today);
+  if (![...$('#bl_d_y').options].some(o => +o.value === j.y)) return;
+  $('#bl_d_y').value = j.y; $('#bl_d_m').value = j.m; $('#bl_d_d').value = j.d;
+}
+function blPreview() {
+  const date = jdRead('bl_d') || S.today;
+  openModal(`<h3>پیش‌نمایش</h3><h1 class="pub-t">${esc($('#bl_title').value.trim() || 'بدون عنوان')}</h1>
+    <div class="mu">آخرین به‌روزرسانی: ${fd(date, {day: 'numeric', month: 'long', year: 'numeric'})}</div><div id="pv_body" class="pb" style="margin-top:8px"></div>
+    <button class="ghost2" style="width:100%;margin-top:10px" onclick="closeModal()">بستن</button>`);
+  blRender($('#pv_body'), blGetHtml());
+}
+async function blogSave(mode) {
+  const e = S.blogEdit, title = $('#bl_title').value.trim(), html = blGetHtml();
+  if (mode === 'publish' && !title) return notify('برای انتشار، عنوان را وارد کنید', false);
+  if (mode === 'publish' && blIsEmpty(html)) return notify('متن بلاگ خالی است', false);
+  const cover = $('#bl_cover').value.trim() || null;
+  if (cover && !/^https?:\/\/\S+$/i.test(cover)) return notify('لینک تصویر شاخص معتبر نیست', false);
+  const date = jdRead('bl_d'); if (!date) return notify('تاریخ معتبر نیست', false);
+  const prev = e.status;
+  const {data, error} = await sb.rpc('blog_save', {p_ws: S.wid, p_id: e.id, p_title: title, p_content: html, p_summary: $('#bl_sum').value.trim() || null,
+    p_cover: cover, p_date: date, p_publish: mode});
+  if (error) return notify(error.message, false);
+  e.id = data.id; e.status = data.status; e.token = data.token;
+  if (mode === 'publish') { notify('منتشر شد ✅ لینک اشتراک‌گذاری پایین صفحه است'); await blogOpen(e.id); window.scrollTo(0, document.body.scrollHeight); }
+  else if (prev !== data.status) { notify('انتشار متوقف شد و در پیش‌نویس‌ها ذخیره شد'); await blogOpen(e.id); }
+  else notify(mode === 'keep' ? 'تغییرات ذخیره شد ✅' : 'پیش‌نویس ذخیره شد ✅');
 }
 
-// ---- افتخارات ----
-async function achieveView() {
-  const m = $('#main');
-  const {data: p, error} = await sb.rpc('get_member_profile', {p_id: S.uid, p_ws: S.wid});
-  if (error || !p) return m.innerHTML = `<div class="c">${error ? esc(error.message) : 'اطلاعاتی پیدا نشد.'}</div>`;
-  const passed = (p.history || []).filter(h => String(h.result).includes('تکمیل')).length;
-  const items = [];
-  if (p.rank <= 3) items.push({i: ['🥇', '🥈', '🥉'][p.rank - 1], t: `رتبه ${fa(p.rank)} در لیگ`, d: 'بر اساس امتیاز کل شما در این لیگ'});
-  if (passed) items.push({i: '⭐', t: `${fa(passed)} بار حد پیروزی را گرفتید`, d: 'هر بار که به سطح بالاتر رفتید'});
-  if (p.status === 'completed') items.push({i: '🏁', t: 'مسیر این لیگ را تکمیل کردید', d: ''});
-  if (p.best_streak >= 3) items.push({i: '🔥', t: `بیشترین استریک: ${fa(p.best_streak)} روز`, d: ''});
-  m.innerHTML = `<div class="c"><h3>افتخارات شما</h3>${items.length
-    ? items.map(x => `<div class="row" style="justify-content:flex-start"><span style="font-size:28px">${x.i}</span><div><b>${esc(x.t)}</b>${x.d ? `<div class="mu">${esc(x.d)}</div>` : ''}</div></div>`).join('')
-    : '<p class="mu">هنوز افتخاری ندارید. با ثبت فعالیت روزانه افتخار کسب کنید.</p>'}</div>`;
-}
-
-// ---- تنظیمات ----
-function settingsView() {
-  $('#main').innerHTML = `<div class="c"><h3>تغییر رمز ورود</h3>
-    <div class="f"><label class="full">رمز جدید ۵ رقمی<input id="p_pin" type="password" inputmode="numeric" maxlength="5" dir="ltr"></label></div>
-    <button class="p big" style="margin-top:10px" onclick="changePin()">ذخیره رمز جدید</button></div>
-    <div class="c"><h3>حذف حساب کاربری</h3><p class="mu">با حذف حساب کاربری، از این لیگ خارج می‌شوید.</p>
-    <button class="dark big" onclick="confirmDelete()">حذف حساب کاربری</button></div>`;
-}
-function confirmDelete() {
-  openModal(`<h3>حذف حساب کاربری</h3>
-    <p>با حذف حساب کاربری، از لیگ خارج می‌شوید و برای بازگشت به لیگ، باید دوباره مسیر عضویت را طی کنید.</p>
-    <button class="dark big" onclick="closeModal();leaveWs()">حذف کاربری</button>
-    <button class="light big" style="margin-top:8px" onclick="closeModal()">انصراف</button>`);
-}
-
-// ---- پیام‌ها ----
-async function chatView(tab) {
-  if (tab) S.chatTab = tab;
-  S.chatTab = S.chatTab || 'in';
-  const m = $('#main');
-  const seg = `<div class="seg">${[['in', 'دریافتی'], ['out', 'ارسالی'], ['new', 'پیام جدید']].map(([k, l]) =>
-    `<button class="${S.chatTab === k ? 'on' : ''}" onclick="chatView('${k}')">${l}</button>`).join('')}</div>`;
-  const {data: mem} = await sb.rpc('get_scores', {p_ws: S.wid, p_from: S.today});
-  const NAME = {}; (mem || []).forEach(r => NAME[r.member_id] = r.name);
-  if (S.chatTab === 'new') {
-    const {data: ids} = await sb.rpc('league_admin_ids', {p_ws: S.wid});
-    const adminSet = new Set(ids || []);
-    const members = Object.entries(NAME).filter(([id]) => id !== S.uid).sort((a, b) => a[1].localeCompare(b[1], 'fa'));
-    const rows = [`<button type="button" class="rcp sup" data-v="SUPPORT" onclick="pickRcp(this)"><span>پشتیبان چالشکده</span></button>`]
-      .concat(members.map(([id, n]) => `<button type="button" class="rcp mem" data-v="${id}" onclick="pickRcp(this)"><span>${esc(n)}</span>${adminSet.has(id) ? '<span class="adm">ادمین</span>' : ''}</button>`));
-    m.innerHTML = seg + `<div class="c"><h3>پیام جدید</h3>
-      <div class="rcl">${rows.join('')}</div>
-      <input type="hidden" id="msg_to">
-      <label class="mu" style="margin-top:10px">متن پیام<textarea id="msg_body" rows="4" maxlength="1000"></textarea></label>
-      <button class="p big" style="margin-top:10px" onclick="sendMsg()">ارسال پیام</button></div>`;
+// ---- صفحهٔ عمومی بلاگ (بدون ورود) ----
+async function publicPostView(token) {
+  const {data: p, error} = await sb.rpc('get_public_post', {p_token: token});
+  if (error || !p) {
+    $('#app').innerHTML = `<div class="login"><div style="margin:0 auto;width:76px">${logo(76, null)}</div><h2>این صفحه در دسترس نیست</h2>
+      <p class="mu">ممکن است انتشار آن متوقف شده یا حذف شده باشد.</p><a class="lnk" href="${esc(location.pathname)}">ورود به چالشکده</a></div>`;
     return;
   }
-  const col = S.chatTab === 'in' ? 'recipient_id' : 'sender_id';
-  const {data, error} = await sb.from('messages').select('*').eq('workspace_id', S.wid).eq(col, S.uid).not('recipient_id', 'is', null).order('created_at', {ascending: false}).limit(100);
-  if (error) return m.innerHTML = seg + `<div class="c msg err">${esc(error.message)}</div>`;
-  const rows = (data || []).map(x => {
-    const who = S.chatTab === 'in' ? NAME[x.sender_id] : NAME[x.recipient_id];
-    const t = new Date(x.created_at).toLocaleString('fa-IR-u-ca-persian', {timeZone: 'Asia/Tehran', dateStyle: 'medium', timeStyle: 'short'});
-    return `<div class="msgb"><div class="mu">${S.chatTab === 'in' ? 'از ' : 'به '}${esc(who || '—')} · ${t}</div><div>${esc(x.body)}</div></div>`;
-  }).join('');
-  m.innerHTML = seg + `<div class="c">${rows || '<p class="mu">پیامی نیست.</p>'}</div>`;
+  applyPalette(p.palette);
+  document.title = p.title;
+  let md = document.querySelector('meta[name=description]');
+  if (!md) { md = document.createElement('meta'); md.name = 'description'; document.head.appendChild(md); }
+  md.content = p.summary || p.title;
+  const url = location.href.split('#')[0];
+  const cov = p.cover && /^https?:\/\//i.test(p.cover) ? `<img class="pub-cov" src="${esc(p.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+  $('#app').innerHTML = `<div class="pub-h">${logo(38, p.logo)}<span>${esc(p.ws_name)}</span></div>
+    <article class="c">${cov}<h1 class="pub-t">${esc(p.title)}</h1>
+    <div class="mu">آخرین به‌روزرسانی: ${fd(p.display_date, {day: 'numeric', month: 'long', year: 'numeric'})} · ${fa(p.views)} بازدید</div>
+    <div id="pub_body" class="pb" style="margin-top:10px"></div></article>
+    <div class="c bl-act" style="margin:10px 0"><button class="small" id="pub_copy">کپی لینک</button><button class="small" id="pub_share">اشتراک‌گذاری</button></div>
+    <p class="mu" style="text-align:center">این صفحه با <a class="lnk" href="${esc(location.pathname)}">چالشکده</a> ساخته شده است.</p>`;
+  blRender($('#pub_body'), p.content);
+  $('#pub_copy').onclick = () => blCopy(url);
+  $('#pub_share').onclick = () => blShare(p.title, url);
 }
-async function groupChatView(refresh) {
-  const m = $('#main');
-  if (refresh && (S.replyTo || $('#gtxt')?.value)) return;
-  const {data: mem} = await sb.rpc('get_scores', {p_ws: S.wid, p_from: S.today});
-  const NAME = {}; (mem || []).forEach(r => NAME[r.member_id] = r.name);
-  const {data, error} = await sb.from('messages').select('*').eq('workspace_id', S.wid).is('recipient_id', null)
-    .order('created_at', {ascending: true}).limit(200);
-  if (error) return m.innerHTML = `<div class="c msg err">${esc(error.message)}</div>`;
-  const msgs = data || [];
-  const byId = {}; msgs.forEach(x => byId[x.id] = x);
-  S.msgCache = byId; S.NAME = NAME;
-  const pinned = msgs.filter(x => x.pinned).pop();
-  const list = msgs.map(x => {
-    const mine = x.sender_id === S.uid, par = x.reply_to ? byId[x.reply_to] : null;
-    const t = new Date(x.created_at).toLocaleTimeString('fa-IR', {timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit'});
-    return `<div class="bub ${mine ? 'me' : ''}" id="m${x.id}">
-      ${mine ? '' : `<div class="bn">${esc(NAME[x.sender_id] || '—')}</div>`}
-      ${par ? `<div class="quote">${esc(NAME[par.sender_id] || '—')}: ${esc(par.body.slice(0, 60))}</div>` : ''}
-      <div>${esc(x.body)}</div>
-      <div class="bt">${t}<span class="bact"><button type="button" onclick="setReply(${x.id})">پاسخ</button>${S.isAdmin ? `<button type="button" onclick="togglePin(${x.id},${x.pinned})">${x.pinned ? 'برداشتن پین' : 'پین'}</button>` : ''}</span></div>
-      ${S.replyTo === x.id ? `<div class="inl"><input id="rtxt" placeholder="پاسخ خود را بنویسید…" maxlength="1000"><button class="p small" type="button" onclick="sendReply()">ارسال</button><button class="ghost2 small" type="button" onclick="setReply(null)">×</button></div>` : ''}</div>`;
-  }).join('');
-  const pinHtml = pinned ? `<div class="pinbar">📌 ${esc(NAME[pinned.sender_id] || '—')}: ${esc(pinned.body.slice(0, 120))}</div>` : '';
-  m.innerHTML = `<div class="gchat">${pinHtml}<div class="gmsgs" id="gmsgs">${list || '<p class="mu">هنوز پیامی نیست. اولین پیام را بفرستید.</p>'}</div>
-    <div class="gbox"><div class="grow"><input id="gtxt" placeholder="پیام خود را بنویسید…" maxlength="1000"><button class="p small" onclick="sendGroup()">ارسال</button></div></div></div>`;
-  const box = $('#gmsgs'); if (box) box.scrollTop = box.scrollHeight;
-  clearInterval(S.gTimer);
-  S.gTimer = setInterval(() => { if (S.tab === 'chat' && !document.hidden) groupChatView(true); }, 20000);
-}
-function pickRcp(btn) { document.querySelectorAll('.rcp').forEach(b => b.classList.remove('sel')); btn.classList.add('sel'); $('#msg_to').value = btn.dataset.v; }
-async function setReply(id) {
-  S.replyTo = id;
-  await groupChatView();
-  if (id) { $('#rtxt')?.focus(); $('#m' + id)?.scrollIntoView({block: 'center', behavior: 'smooth'}); }
-}
-async function sendReply() {
-  const body = ($('#rtxt')?.value || '').trim(); if (!body) return;
-  const {error} = await sb.from('messages').insert({workspace_id: S.wid, sender_id: S.uid, recipient_id: null, body, reply_to: S.replyTo});
-  if (error) return notify('ارسال نشد: ' + error.message, false);
-  S.replyTo = null; groupChatView();
-}
-async function togglePin(id, cur) {
-  if (!cur) await sb.from('messages').update({pinned: false}).eq('workspace_id', S.wid).eq('pinned', true);
-  const {error} = await sb.from('messages').update({pinned: !cur}).eq('id', id);
-  if (error) return notify(error.message, false);
-  notify(cur ? 'پین برداشته شد' : 'پیام پین شد 📌'); groupChatView();
-}
-async function sendGroup() {
-  const body = $('#gtxt').value.trim(); if (!body) return;
-  const {error} = await sb.from('messages').insert({workspace_id: S.wid, sender_id: S.uid, recipient_id: null, body, reply_to: null});
-  if (error) return notify('ارسال نشد: ' + error.message, false);
-  S.replyTo = null; groupChatView();
-}
-async function sendMsg() {
-  const to = $('#msg_to').value, body = $('#msg_body').value.trim();
-  if (!to) return notify('گیرنده را انتخاب کنید', false);
-  if (!body) return notify('متن پیام خالی است', false);
-  let targets = [];
-  if (to === 'ADMINS') {
-    const {data: ids, error} = await sb.rpc('league_admin_ids', {p_ws: S.wid});
-    if (error) return notify(error.message, false);
-    targets = (ids || []).filter(x => x !== S.uid);
-  } else if (to === 'SUPPORT') {
-    const {data: sid, error} = await sb.rpc('support_user_id');
-    if (error || !sid) return notify('پشتیبان در دسترس نیست', false);
-    targets = [sid];
-  } else targets = [to];
-  if (!targets.length) return notify('گیرنده‌ای برای ارسال پیدا نشد', false);
-  const rows = targets.map(t => ({workspace_id: S.wid, sender_id: S.uid, recipient_id: t, body}));
-  const {error} = await sb.from('messages').insert(rows);
-  if (error) return notify('ارسال نشد: ' + error.message, false);
-  notify('پیام ارسال شد ✅'); chatView('out');
-}
+
 boot().catch(e => showFatal(e.message || String(e)));
 </script></body></html>
