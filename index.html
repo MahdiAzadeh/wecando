@@ -296,50 +296,24 @@ button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 .rcp.sup{color:var(--ac);font-weight:800;background:var(--acs)}
 .rcp.sel{box-shadow:inset 3px 0 0 var(--ac)}
 .rcp .adm{font-size:.68em;padding:1px 7px;border-radius:999px;background:var(--acs);color:var(--ac);font-weight:700;flex:none}
-/* ---- بلاگ ---- */
-.bl-title{font-size:1.55em;font-weight:800;border:0;border-bottom:2px solid var(--bd);border-radius:0;padding:8px 2px;background:none;line-height:1.5}
-.bl-title:focus{outline:0;border-color:var(--ac)}
-.bl-tools{position:sticky;top:0;z-index:4;display:flex;gap:4px;overflow-x:auto;padding:6px 2px 8px;background:var(--card);border-bottom:1px solid var(--bd);margin:-4px -2px 8px;scrollbar-width:none}
-.bl-tools::-webkit-scrollbar{display:none}
-.tb{flex:none;min-width:36px;height:36px;padding:0 8px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);display:grid;place-items:center;font-size:.9em;line-height:1;box-shadow:none}
-.tb:active{background:color-mix(in srgb,var(--ac) 18%,transparent);transform:none}
-.tb.sep{width:1px;min-width:1px;height:24px;padding:0;border:0;background:var(--bd);margin:0 2px;align-self:center}
-.tb.acc{background:var(--ac);color:#fff;border-color:var(--ac);padding:0 12px;font-weight:700;white-space:nowrap}
-.bl-edwrap{position:relative}
-.bled{min-height:280px;outline:0;padding:6px 2px}
-.bled.is-empty::before{content:attr(data-ph);position:absolute;top:6px;inset-inline-start:2px;color:var(--mu);pointer-events:none}
-.pb{line-height:2;font-size:1.02em;overflow-wrap:anywhere}
-.pb h2{font-size:1.35em;margin:18px 0 6px}.pb h3{font-size:1.15em;margin:14px 0 4px}
-.pb p{margin:8px 0}
-.pb blockquote{margin:12px 0;padding:6px 14px;border-inline-start:4px solid var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent);border-radius:8px}
-.pb ul,.pb ol{margin:8px 0;padding-inline-start:26px}
-.pb a{color:var(--ac);text-decoration:underline}
-.pb hr{border:0;border-top:1px solid var(--bd);margin:18px 0}
-.pb code{background:var(--bd);padding:1px 6px;border-radius:6px;font-size:.9em}
-.pb [data-al=center]{text-align:center}.pb [data-al=left]{text-align:left}.pb [data-al=right]{text-align:right}.pb [data-al=justify]{text-align:justify}
-.bm{margin:14px auto;max-width:100%}
-.bm[data-al=right]{margin-left:auto;margin-right:0}
-.bm[data-al=left]{margin-right:auto;margin-left:0}
-.bm img{width:100%;height:auto;display:block;border-radius:12px}
-.bmw{position:relative;width:100%;background:#000;border-radius:12px;overflow:hidden}
-.bmw iframe,.bmw video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.bm figcaption{text-align:center;color:var(--mu);font-size:.85em;margin-top:4px}
-.bmerr{padding:18px;text-align:center;border:1px dashed var(--bd);border-radius:12px;color:var(--mu);font-size:.9em}
-.bled .bm{position:relative;cursor:pointer;outline:2px dashed transparent;outline-offset:3px}
-.bled .bm:hover{outline-color:var(--ac)}
-.bled .bm::after{content:"";position:absolute;inset:0;z-index:2}
-.bled .bm::before{content:"ویرایش";position:absolute;top:6px;inset-inline-end:6px;z-index:3;background:#000a;color:#fff;font-size:.75em;padding:1px 10px;border-radius:10px}
-.mdprev{margin-top:8px;border:1px dashed var(--bd);border-radius:12px;padding:8px;min-height:56px}
-.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
-.swatches button{height:44px;border-radius:12px;padding:0;border:2px solid var(--bd)}
-.bl-card .bl-cov{width:100%;max-height:150px;object-fit:cover;border-radius:12px;margin-bottom:6px;display:block}
-.bl-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.linkbox{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.linkbox input{flex:1;min-width:0}
-.pub-h{display:flex;align-items:center;gap:10px;margin:6px 2px 12px;font-weight:700}
-.pub-t{font-size:1.7em;font-weight:800;line-height:1.6;margin:10px 0 4px}
-.pub-cov{width:100%;border-radius:14px;margin-bottom:8px;display:block}
+.brow{display:flex;gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.brow span{flex:1;min-width:70px}
+.brow select{width:auto;flex:none;padding:6px 8px}
+.brow input{width:70px;flex:none;padding:6px 8px;text-align:center}
+.chips-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chips-row button{padding:6px 10px;border-radius:999px;font-size:.8em;background:var(--card);border:1px solid var(--bd)}
+.chips-row .on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.plt{border-collapse:collapse;width:max-content;min-width:100%;font-size:.8em}
+.plt th,.plt td{padding:6px 8px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap}
+.plt .pl-name{text-align:right}
+.plt .pl-name small{display:block;color:var(--mu)}
+.plt th.past{color:#aab6cc}
+.plt td.ok{color:#1b7f4b;font-weight:800}
+.plt td.bad{color:#c0392b;font-weight:800}
+.plt input[type=checkbox]{width:18px;height:18px}
+.pl-tot td{font-weight:800}
 </style></head><body>
-<div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside><div style="text-align:center;font-size:11px;color:#888;margin:8px">نسخه ۵.۴</div>
+<div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside><div style="text-align:center;font-size:11px;color:#888;margin:8px">نسخه ۵.۲</div>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
 const SUPABASE_URL = "https://ekmiynpjugfqdnwfofgn.supabase.co";
@@ -609,8 +583,6 @@ function captureJoin() {
 }
 async function boot() {
   $('#app').innerHTML = loaderHtml();
-  const pp = new URLSearchParams(location.search).get('post');
-  if (pp) return publicPostView(pp);
   captureJoin();
   const {data: {session}} = await sb.auth.getSession();
   if (!session) {
@@ -840,6 +812,10 @@ async function openWs(id, tab) {
   S.mode = S.isMember ? 'member' : (M ? 'archive' : 'guest');
   S.isAdmin = S.isSuper || (S.isMember && M.role === 'admin');
   S.today = todayIn(w.tz);
+  const lbr = await sb.from('level_bonus').select('level,mode,value').eq('workspace_id', id);
+  S.lb = {}; (lbr.data || []).forEach(x => S.lb[x.level] = {mode: x.mode, value: x.value});
+  S.todayIds = null;
+  if (S.isMember) { const r = await sb.rpc('day_ids_for_me', {p_ws: id, p_date: S.today}); S.todayIds = r.data || []; }
   S.ch = (ch.data || []).filter(c => !c.deleted_at);
   S.cats = cats.data || []; S.weeks = wk.data || []; S.fields = fl.data || [];
   const subToday = (sub.data || []).filter(r => r.activity_date === S.today);
@@ -867,8 +843,12 @@ function curPeriod() {
 }
 const lvlChallenges = L => S.ch.filter(c => c.level === L && c.is_active);
 const lvlSum = L => lvlChallenges(L).reduce((s, c) => s + c.base_points, 0);
-const lvlBonus = L => S.ws.bonus_enabled ? Math.floor(lvlSum(L) * S.ws.bonus_percent / 100) : 0;
-const lvlWin = L => Math.round((lvlSum(L) + lvlBonus(L)) * 7 * S.ws.win_percent / 100);
+const lvlBonusVal = (L, total) => { if (!S.ws.bonus_enabled) return 0; const b = S.lb?.[L]; if (b?.mode === 'fixed') return b.value; return Math.floor(total * (b ? b.value : S.ws.bonus_percent) / 100); };
+const lvlBonus = L => lvlBonusVal(L, lvlSum(L));
+const lvlWin = (L, sum) => { sum = sum ?? lvlSum(L); return Math.round((sum + lvlBonusVal(L, sum)) * 7 * S.ws.win_percent / 100); };
+// چالش‌های همان روز برای عضو (اگر برنامه‌ای نباشد، همه‌ی چالش‌های فعال مرحله)
+const dayCh = () => lvlChallenges(S.M.level).filter(c => !S.todayIds || S.todayIds.includes(c.id));
+const daySum = () => dayCh().reduce((s, c) => s + c.base_points, 0);
 const topLevel = () => S.ch.reduce((m, c) => Math.max(m, c.level), 0);
 
 const DRAWER_PAGES = ['hist', 'profile', 'settings', 'achieve', 'pm'];
@@ -893,12 +873,12 @@ function render() {
   $('#main').innerHTML = loaderHtml();
   ({submit: submitView, board: boardView, hist: histView, profile: profileView, admin: adminView, chat: groupChatView, pm: chatView, achieve: achieveView, settings: settingsView})[S.tab]();
 }
-function go(k) { clearInterval(S.gTimer); S.tab = k; if (k !== 'profile') S.viewId = null; if (k === 'admin') { S.adminSub = null; S.blogSub = null; S.blogEdit = null; } S.edit = null; render(); }
+function go(k) { clearInterval(S.gTimer); S.tab = k; if (k !== 'profile') S.viewId = null; if (k === 'admin') S.adminSub = null; S.edit = null; render(); }
 function openProfile(id) { S.viewId = id; go('profile'); }
 
 /* ---------- ثبت امروز ---------- */
 function submitView() {
-  const L = S.M.level, a = lvlChallenges(L), P = curPeriod();
+  const L = S.M.level, a = dayCh(), P = curPeriod();
   const inPeriod = P && P.start_date <= S.today && S.today <= P.end_date;
   const notStarted = S.M.active_from && S.M.active_from > S.today;
   const catOf = c => S.cats.find(k => k.id === c.category_id);
@@ -916,9 +896,9 @@ function submitView() {
   tot(); summary();
 }
 function tot() {
-  const L = S.M.level, a = lvlChallenges(L), ck = [...document.querySelectorAll('.ch input:checked')].map(i => i.value);
+  const L = S.M.level, a = dayCh(), ck = [...document.querySelectorAll('.ch input:checked')].map(i => i.value);
   const done = a.filter(c => ck.includes(c.id)), base = done.reduce((s, c) => s + c.base_points, 0);
-  const all = a.length && done.length === a.length, bonus = all && S.ws.bonus_enabled ? lvlBonus(L) : 0;
+  const all = a.length && done.length === a.length, bonus = all ? lvlBonusVal(L, base) : 0;
   $('#tot').innerHTML = `<span class="chip">امتیاز پایه ${fa(base)}</span><span class="chip">پاداش ${fa(bonus)}</span><b class="sum">مجموع ${fa(base + bonus)}</b>`;
   const same = ck.length === S.done.size && ck.every(x => S.done.has(x)); const sbtn = $('#saveBtn'); if (sbtn) sbtn.disabled = same;
 
@@ -927,7 +907,7 @@ async function summary() {
   const P = curPeriod(); if (!P) return;
   const {data} = await sb.from('daily_scores').select('activity_date,daily_total').eq('workspace_id', S.wid).eq('member_id', S.uid)
     .gte('activity_date', P.start_date).lte('activity_date', P.end_date);
-  const score = (data || []).reduce((s, r) => s + r.daily_total, 0), th = lvlWin(S.M.level);
+  const score = (data || []).reduce((s, r) => s + r.daily_total, 0), th = lvlWin(S.M.level, daySum());
   const el = $('#sum'); if (!el) return;
   el.innerHTML = `<div class="c stat"><div class="ring" style="--p:${th ? Math.min(100, Math.round(score / th * 100)) : 0}"><b>${fa(th ? Math.min(100, Math.round(score / th * 100)) : 0)}٪</b></div><div>
   <div class="big2">${fa(score)} <small>امتیاز از ${fa(th)} امتیاز لازم برای پیروزی</small></div>
@@ -937,7 +917,7 @@ async function summary() {
 // ---- انیمیشن امتیاز: ستاره از عدد امتیاز چالش به مجموع امتیاز پرواز می‌کند ----
 function tickFx(inp) {
   const label = inp.closest('label');
-  const c = lvlChallenges(S.M.level).find(x => x.id === inp.value);
+  const c = dayCh().find(x => x.id === inp.value);
   tot();
   if (inp.checked && c && label) flyPoints(label.querySelector('.pt') || label, c.base_points);
 }
@@ -1023,7 +1003,7 @@ async function save() {
   const ck = [...document.querySelectorAll('.ch input:checked')].map(i => i.value);
   const {error} = await sb.rpc('submit_today', {p_ws: S.wid, p_done: ck});
   if (error) return notify('ثبت انجام نشد: ' + error.message, false);
-  const a = lvlChallenges(S.M.level), all = a.length && a.every(c => ck.includes(c.id));
+  const a = dayCh(), all = a.length && a.every(c => ck.includes(c.id));
   notify(all ? 'عالی! امروز همه چالش‌ها کامل شد 🎉' : 'ثبت شد ✅');
   if (all) celebrate();
   reload();
@@ -1098,11 +1078,12 @@ async function histView() {
 }
 async function startEdit(d) {
   const {data} = await sb.from('submissions').select('challenge_id,completed').eq('workspace_id', S.wid).eq('member_id', S.uid).eq('activity_date', d);
-  S.edit = {date: d, done: new Set((data || []).filter(r => r.completed).map(r => r.challenge_id))};
+  const ids0 = (await sb.rpc('day_ids_for_me', {p_ws: S.wid, p_date: d})).data || [];
+  S.edit = {date: d, ids: ids0, done: new Set((data || []).filter(r => r.completed).map(r => r.challenge_id))};
   histView(); window.scrollTo(0, 0);
 }
 function editCard() {
-  const e = S.edit, a = lvlChallenges(S.M.level);
+  const e = S.edit, a = lvlChallenges(S.M.level).filter(c => !e.ids || e.ids.includes(c.id));
   return `<div class="c" style="border-color:var(--ac)"><h3>ویرایش ${fd(e.date, {weekday: 'long', day: 'numeric', month: 'long'})}</h3>
   ${a.map(c => `<label class="ch"><input type="checkbox" value="${c.id}" ${e.done.has(c.id) ? 'checked' : ''}>${chIcon(S.cats.find(k => k.id === c.category_id))}<span class="ct">${esc(c.title)}</span><b class="pt">${fa(c.base_points)}+</b></label>`).join('')}
   <button class="p big" onclick="sendEdit()">ارسال درخواست ویرایش</button>
@@ -1200,13 +1181,12 @@ const ADM = [
   {k: 'ch', t: 'چالش‌ها و سطح‌ها', d: 'تعریف چالش و امتیاز', c: '#7c5cc4', i: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'},
   {k: 'cat', t: 'دسته‌ها', d: 'نام، رنگ و آیکون', c: '#d1537f', i: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'},
   {k: 'fld', t: 'فیلدهای پروفایل', d: 'اجباری و قابل مشاهده', c: '#2a9d8f', i: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'},
-  {k: 'blog', t: 'بلاگ', d: 'مقاله و صفحه محتوا', c: '#d98a2b', i: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'},
   {k: 'set', t: 'تنظیمات لیگ', d: 'نام، پاداش، رنگ و لوگو', c: '#6b7a72', i: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'}];
 const admHead = title => `<div class="admhead"><h2>${title}</h2><button class="backarr" type="button" onclick="adminHub()" aria-label="بازگشت">${svg('<path d="M15 6l-6 6 6 6"/>', 'currentColor', 18)}</button></div>`;
 const admPage = (title, html) => { $('#main').innerHTML = admHead(title) + html; };
 const swHtml = (id, on, onchange = '') => `<label class="sw"><input type="checkbox" id="${id}" ${on ? 'checked' : ''} ${onchange ? `onchange="${onchange}"` : ''}><i></i></label>`;
 const openAdm = k => { S.adminSub = k; adminView(); };
-const adminHub = () => { S.adminSub = null; S.blogSub = null; S.blogEdit = null; adminView(); };
+const adminHub = () => { S.adminSub = null; adminView(); };
 
 async function adminView() {
   if (S.adminSub) return ADMIN_PAGES[S.adminSub]();
@@ -1306,6 +1286,8 @@ async function admCh() {
   <button class="ghost2" style="width:100%;margin-top:8px" onclick="addLevel()">افزودن سطح جدید</button>
   <button class="p big" style="margin-top:8px" onclick="saveLevels()">ذخیره چالش‌ها و سطح‌ها</button>
   <p class="mu">هر مرحله در پایان هفته بسته می‌شود و مرحله جدید آغاز می‌شود.</p>`);
+  $('#main').insertAdjacentHTML('beforeend', bonusSection() + '<div id="planBox"></div>');
+  loadPlanner();
 }
 
 async function admCat() {
@@ -1339,7 +1321,7 @@ async function admSet() {
   <div class="c"><h3>لوگوی لیگ</h3><div class="row nob" style="justify-content:flex-start">${logo(56)}${fileBtn('wslogo', 'تغییر لوگو', 'setLogo(this)')}</div></div>`);
 }
 
-const ADMIN_PAGES = {req: admReq, mem: admMem, inv: admInv, ch: admCh, cat: admCat, fld: admFld, blog: admBlog, set: admSet};
+const ADMIN_PAGES = {req: admReq, mem: admMem, inv: admInv, ch: admCh, cat: admCat, fld: admFld, set: admSet};
 
 function levelEditorHtml() {
   const top = Math.max(1, topLevel()); let h = '';
@@ -1634,417 +1616,72 @@ async function sendMsg() {
   if (error) return notify('ارسال نشد: ' + error.message, false);
   notify('پیام ارسال شد ✅'); chatView('out');
 }
-/* ---------- بلاگ ---------- */
-const BL_EMBED = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/[\w-]{11}|www\.youtube\.com\/embed\/[\w-]{11}|player\.vimeo\.com\/video\/\d+|www\.aparat\.com\/video\/video\/embed\/videohash\/\w+\/vt\/frame)$/;
-const BL_RATIOS = [['16/9', '۱۶:۹ افقی'], ['4/3', '۴:۳'], ['1/1', '۱:۱ مربع'], ['9/16', '۹:۱۶ عمودی'], ['21/9', '۲۱:۹ سینمایی']];
-const BL_AL = ['left', 'center', 'right'];
-const BL_COLORS = ['#c0392b', '#e67e22', '#d4a017', '#2f9e6b', '#2980b9', '#8e44ad', '#d1537f', '#6b7a72'];
-const blLink = t => `${location.origin}${location.pathname}?post=${t}`;
 
-// ---- لینک رسانه ----
-function blParseUrl(u, force) {
-  u = String(u || '').trim();
-  if (!/^https?:\/\/\S+$/i.test(u)) return null;
-  if (force === 'img') return {t: 'img', src: u};
-  if (force === 'video') return {t: 'video', src: u};
-  let m;
-  if (m = u.match(/youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)([\w-]{11})|youtu\.be\/([\w-]{11})/)) return {t: 'embed', src: 'https://www.youtube-nocookie.com/embed/' + (m[1] || m[2])};
-  if (m = u.match(/aparat\.com\/(?:v|video\/video\/embed\/videohash)\/(\w+)/)) return {t: 'embed', src: 'https://www.aparat.com/video/video/embed/videohash/' + m[1] + '/vt/frame'};
-  if (m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/)) return {t: 'embed', src: 'https://player.vimeo.com/video/' + m[1]};
-  if (/\.(mp4|webm|ogv|m4v|mov)(?:[?#]|$)/i.test(u)) return {t: 'video', src: u};
-  return {t: 'img', src: u};
-}
-// تشخیص «قطعی» برای حالت چسباندن لینک داخل ویرایشگر
-const blStrongUrl = u => /^https?:\/\/\S+$/i.test(u) && (/youtu(?:be|be-nocookie)?\.|aparat\.com|vimeo\.com/i.test(u) || /\.(mp4|webm|ogv|m4v|mov|jpe?g|png|gif|webp|avif|svg)(?:[?#]|$)/i.test(u));
-
-// ---- دادهٔ رسانه: فقط مقادیر اعتبارسنجی‌شده ----
-function blFig(d) {
-  const t = d.t, src = String(d.src || '').trim();
-  if (!['img', 'video', 'embed'].includes(t) || src.length > 2000) return null;
-  if (t === 'embed' ? !BL_EMBED.test(src) : !/^https?:\/\/\S+$/i.test(src)) return null;
-  return {t, src, w: Math.min(100, Math.max(20, Math.round(+d.w) || 100)), al: BL_AL.includes(d.al) ? d.al : 'center',
-    r: BL_RATIOS.some(x => x[0] === d.r) ? d.r : '16/9', cap: String(d.cap || '').trim().slice(0, 200)};
-}
-function blMkFig(d) {
-  const f = blFig(d); if (!f) return null;
-  const el = document.createElement('figure'); el.className = 'bm';
-  el.dataset.t = f.t; el.dataset.src = f.src; el.dataset.w = f.w; el.dataset.al = f.al; el.dataset.r = f.r;
-  if (f.cap) el.dataset.cap = f.cap;
-  return el;
-}
-function blHydrateEl(el, editing) {
-  const f = blFig({t: el.dataset.t, src: el.dataset.src, w: el.dataset.w, al: el.dataset.al, r: el.dataset.r, cap: el.dataset.cap});
-  el.textContent = '';
-  if (!f) { el.remove(); return; }
-  el.style.width = f.w + '%';
-  if (editing) el.contentEditable = 'false';
-  let m;
-  if (f.t === 'img') {
-    m = document.createElement('img'); m.loading = 'lazy'; m.referrerPolicy = 'no-referrer'; m.alt = f.cap; m.src = f.src;
-    m.onerror = () => { const x = document.createElement('div'); x.className = 'bmerr'; x.textContent = 'تصویر بارگذاری نشد؛ لینک را بررسی کنید'; m.replaceWith(x); };
-  } else {
-    const w = document.createElement('div'); w.className = 'bmw'; w.style.aspectRatio = f.r;
-    if (f.t === 'video') { m = document.createElement('video'); m.controls = true; m.preload = 'metadata'; m.playsInline = true; m.src = f.src; }
-    else {
-      m = document.createElement('iframe'); m.src = f.src; m.loading = 'lazy'; m.allowFullscreen = true;
-      m.referrerPolicy = 'strict-origin-when-cross-origin'; m.title = f.cap || 'ویدئو';
-      m.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-popups');
-      m.setAttribute('allow', 'fullscreen; picture-in-picture; autoplay');
-    }
-    w.appendChild(m); m = w;
+// ---- پاداش هر مرحله ----
+function bonusSection() {
+  const top = Math.max(1, topLevel());
+  let h = '<div class="c"><h3>پاداش هر مرحله</h3><p class="mu">برای هر مرحله، پاداش روزانه را درصدی از امتیاز روز یا یک عدد ثابت تعریف کنید.</p>';
+  for (let g = 1; g <= top; g++) {
+    const b = S.lb?.[g] || {mode: 'percent', value: S.ws.bonus_percent};
+    h += `<div class="brow"><span>مرحله ${fa(g)}</span>
+      <select id="bm_${g}"><option value="percent" ${b.mode !== 'fixed' ? 'selected' : ''}>درصد</option><option value="fixed" ${b.mode === 'fixed' ? 'selected' : ''}>عدد ثابت</option></select>
+      <input id="bv_${g}" inputmode="numeric" value="${fa(b.value)}"><button class="small" type="button" onclick="saveBonus(${g})">ذخیره</button></div>`;
   }
-  el.appendChild(m);
-  if (f.cap) { const c = document.createElement('figcaption'); c.textContent = f.cap; el.appendChild(c); }
+  return h + '</div>';
 }
-const blHydrate = (root, editing) => root.querySelectorAll('figure.bm').forEach(el => blHydrateEl(el, editing));
-
-// ---- پاک‌ساز (لیست سفید). همهٔ محتوا قبل از نمایش و ذخیره از این عبور می‌کند ----
-function blClean(html) {
-  const doc = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html');
-  const out = document.createDocumentFragment();
-  const BLOCK = new Set(['P', 'H1', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'FIGURE', 'DIV', 'HR', 'PRE', 'TABLE']);
-  const KEEP = {B: 'strong', STRONG: 'strong', I: 'em', EM: 'em', U: 'u', S: 's', STRIKE: 's', DEL: 's', P: 'p', H1: 'h2', H2: 'h2', H3: 'h3', H4: 'h3', H5: 'h3', H6: 'h3',
-    UL: 'ul', OL: 'ol', LI: 'li', BLOCKQUOTE: 'blockquote', BR: 'br', HR: 'hr', SUB: 'sub', SUP: 'sup', CODE: 'code'};
-  const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'NOSCRIPT', 'TEMPLATE', 'TEXTAREA', 'SELECT', 'BUTTON', 'INPUT', 'FORM', 'SVG', 'MATH', 'HEAD', 'TITLE', 'META', 'LINK', 'VIDEO', 'AUDIO', 'CANVAS', 'SOURCE']);
-  const ALIGN = ['left', 'center', 'right', 'justify'];
-  const colorOf = v => {
-    v = String(v || '').trim().toLowerCase(); let m, hex = null;
-    if (m = v.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/)) hex = '#' + [m[1], m[2], m[3]].map(x => Math.min(255, +x).toString(16).padStart(2, '0')).join('');
-    else if (/^#[0-9a-f]{6}$/.test(v)) hex = v;
-    if (!hex) return null;
-    const lum = (0.299 * parseInt(hex.slice(1, 3), 16) + 0.587 * parseInt(hex.slice(3, 5), 16) + 0.114 * parseInt(hex.slice(5, 7), 16)) / 255;
-    return lum < 0.14 || lum > 0.92 ? null : hex; // سیاه/سفید حذف می‌شود تا در حالت تیره دیده شود
-  };
-  const walk = (src, dst) => {
-    src.childNodes.forEach(n => {
-      if (n.nodeType === 3) { dst.appendChild(document.createTextNode(n.nodeValue)); return; }
-      if (n.nodeType !== 1) return;
-      const tg = n.nodeName.toUpperCase();
-      if (tg === 'FIGURE') {
-        if (n.classList.contains('bm')) { const f = blMkFig({t: n.dataset.t, src: n.dataset.src, w: n.dataset.w, al: n.dataset.al, r: n.dataset.r, cap: n.dataset.cap}); if (f) dst.appendChild(f); }
-        return;
-      }
-      if (tg === 'IMG') {
-        const s = n.getAttribute('src') || '';
-        const f = /^https?:\/\//i.test(s) ? blMkFig({t: 'img', src: s, w: 100, al: 'center', cap: n.getAttribute('alt') || ''}) : null;
-        if (f) dst.appendChild(f);
-        return;
-      }
-      if (DROP.has(tg)) return;
-      if (tg === 'A') {
-        const h = (n.getAttribute('href') || '').trim();
-        if (/^(https?:|mailto:|tel:)/i.test(h)) {
-          const a = document.createElement('a'); a.href = h; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
-          walk(n, a); dst.appendChild(a);
-        } else walk(n, dst);
-        return;
-      }
-      if (tg === 'SPAN' || tg === 'FONT') {
-        const c = colorOf(n.style.color || n.getAttribute('color'));
-        if (c) { const s = document.createElement('span'); s.style.color = c; walk(n, s); dst.appendChild(s); } else walk(n, dst);
-        return;
-      }
-      let tag = KEEP[tg];
-      if (tg === 'DIV') tag = [...n.children].some(c => BLOCK.has(c.nodeName.toUpperCase())) ? null : 'p';
-      if (!tag) { walk(n, dst); return; }
-      const e = document.createElement(tag);
-      if (['p', 'h2', 'h3', 'li', 'blockquote'].includes(tag)) {
-        const al = String(n.dataset.al || n.style.textAlign || n.getAttribute('align') || '').replace('-webkit-', '').toLowerCase();
-        if (ALIGN.includes(al)) e.dataset.al = al;
-      }
-      if (tag !== 'br' && tag !== 'hr') walk(n, e);
-      dst.appendChild(e);
-    });
-  };
-  walk(doc.body, out);
-  return out;
-}
-const blHtmlOf = frag => { const d = document.createElement('div'); d.appendChild(frag); return d.innerHTML; };
-function blRender(el, html) { el.textContent = ''; el.appendChild(blClean(html || '')); blHydrate(el, false); }
-function blIsEmpty(html) { const d = document.createElement('div'); d.innerHTML = html; return !d.querySelector('figure.bm') && !d.textContent.trim(); }
-
-// ---- ویرایشگر ----
-let blRng = null, blFigEdit = null, blPrevT = null;
-document.addEventListener('selectionchange', () => {
-  const ed = document.getElementById('bl_ed'); if (!ed) return;
-  const s = getSelection();
-  if (s.rangeCount && ed.contains(s.anchorNode)) blRng = s.getRangeAt(0).cloneRange();
-});
-function blRestore() {
-  const ed = $('#bl_ed'); ed.focus();
-  if (blRng && ed.contains(blRng.commonAncestorContainer)) { const s = getSelection(); s.removeAllRanges(); s.addRange(blRng); }
-}
-const blGetHtml = () => blHtmlOf(blClean($('#bl_ed').innerHTML));
-function blEmptyCheck() { const ed = $('#bl_ed'); if (ed) ed.classList.toggle('is-empty', !ed.querySelector('figure.bm') && !ed.textContent.trim()); }
-function blEnsureTail() {
-  const ed = $('#bl_ed'), l = ed.lastElementChild;
-  if (!l || l.nodeName === 'FIGURE') ed.insertAdjacentHTML('beforeend', '<p><br></p>');
-}
-function blFmt(cmd, arg) {
-  const ed = $('#bl_ed'); ed.focus();
-  document.execCommand('styleWithCSS', false, cmd === 'foreColor');
-  document.execCommand(cmd, false, arg || null);
-  blEmptyCheck();
-}
-function blBlock(tag) {
-  const ed = $('#bl_ed'); ed.focus();
-  const cur = String(document.queryCommandValue('formatBlock') || '').toLowerCase().replace(/[<>]/g, '');
-  document.execCommand('formatBlock', false, cur === tag ? 'p' : tag);
-}
-function blEditorInit(html) {
-  const ed = $('#bl_ed');
-  if (html) { ed.appendChild(blClean(html)); blHydrate(ed, true); }
-  if (!ed.firstChild) ed.innerHTML = '<p><br></p>';
-  blEnsureTail(); blEmptyCheck();
-  document.execCommand('defaultParagraphSeparator', false, 'p');
-  ed.addEventListener('input', () => { blEmptyCheck(); });
-  ed.addEventListener('click', e => { const f = e.target.closest && e.target.closest('figure.bm'); if (f) { e.preventDefault(); blMediaDlg(f); } });
-  ed.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) e.preventDefault(); });
-  ed.addEventListener('paste', e => {
-    e.preventDefault();
-    const cd = e.clipboardData, h = cd.getData('text/html'), t = (cd.getData('text/plain') || '').trim();
-    if (t && !h && blStrongUrl(t)) { blRng = getSelection().rangeCount ? getSelection().getRangeAt(0).cloneRange() : blRng; return blMediaDlg(null, t); }
-    if (h) { document.execCommand('insertHTML', false, blHtmlOf(blClean(h))); }
-    else document.execCommand('insertText', false, cd.getData('text/plain'));
-    ed.querySelectorAll('figure.bm').forEach(f => { if (!f.firstChild) blHydrateEl(f, true); });
-    blEnsureTail(); blEmptyCheck();
-  });
-}
-const blTools = () => {
-  const b = (ic, t, js, cls = '') => `<button type="button" class="tb ${cls}" title="${t}" aria-label="${t}" onmousedown="event.preventDefault()" onclick="${js}">${ic}</button>`;
-  const sep = '<span class="tb sep"></span>', ln = p => svg(p, 'currentColor', 18);
-  return [
-    b('<b>B</b>', 'درشت', "blFmt('bold')"), b('<i>I</i>', 'کج', "blFmt('italic')"), b('<u>U</u>', 'زیرخط', "blFmt('underline')"), b('<s>S</s>', 'خط‌خورده', "blFmt('strikeThrough')"), sep,
-    b('H۲', 'عنوان بزرگ', "blBlock('h2')"), b('H۳', 'عنوان کوچک', "blBlock('h3')"), b('❝', 'نقل‌قول', "blBlock('blockquote')"), sep,
-    b(ln('<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'), 'فهرست نقطه‌ای', "blFmt('insertUnorderedList')"),
-    b('۱.', 'فهرست شماره‌دار', "blFmt('insertOrderedList')"), sep,
-    b(ln('<path d="M21 6H3M21 12H9M21 18H5"/>'), 'راست‌چین', "blFmt('justifyRight')"),
-    b(ln('<path d="M19 6H5M17 12H7M19 18H5"/>'), 'وسط‌چین', "blFmt('justifyCenter')"),
-    b(ln('<path d="M3 6h18M3 12h12M3 18h16"/>'), 'چپ‌چین', "blFmt('justifyLeft')"), sep,
-    b('🔗', 'افزودن لینک', 'blLinkDlg()'), b('<span style="color:#c0392b;font-weight:700">A</span>', 'رنگ متن', 'blColorDlg()'),
-    b('—', 'خط جداکننده', "blFmt('insertHorizontalRule')"), sep,
-    b('↶', 'بازگشت', "blFmt('undo')"), b('↷', 'تکرار', "blFmt('redo')"), b('Tx', 'پاک کردن قالب', "blFmt('removeFormat')"), sep,
-    b('🖼 تصویر / ویدئو', 'درج تصویر یا ویدئو از لینک', 'blMediaDlg()', 'acc')].join('');
-};
-
-// ---- پنجره‌ها: لینک، رنگ، رسانه ----
-function blLinkDlg() {
-  openModal(`<h3>افزودن لینک</h3><p class="mu">ابتدا متن موردنظر را انتخاب کنید؛ اگر چیزی انتخاب نشده باشد، خود لینک درج می‌شود.</p>
-    <input id="lk_u" dir="ltr" placeholder="https://example.com">
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="p" style="flex:1" onclick="blLinkApply()">اعمال</button>
-    <button onclick="blLinkRemove()">حذف لینک</button><button class="ghost2" onclick="closeModal()">انصراف</button></div>`);
-}
-function blLinkApply() {
-  let u = $('#lk_u').value.trim();
-  if (!/^(https?:|mailto:|tel:)/i.test(u)) u = /^[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(u) ? 'https://' + u : '';
-  if (!u) return notify('لینک معتبر نیست', false);
-  closeModal(); blRestore();
-  if (getSelection().isCollapsed) document.execCommand('insertHTML', false, `<a href="${esc(u)}">${esc(u)}</a>`);
-  else document.execCommand('createLink', false, u);
-}
-function blLinkRemove() { closeModal(); blRestore(); document.execCommand('unlink'); }
-function blColorDlg() {
-  openModal(`<h3>رنگ متن</h3><p class="mu">ابتدا متن موردنظر را انتخاب کنید.</p>
-    <div class="swatches">${BL_COLORS.map(c => `<button type="button" style="background:${c}" aria-label="${c}" onclick="blColorApply('${c}')"></button>`).join('')}</div>
-    <button class="ghost2" style="width:100%" onclick="closeModal()">بستن</button>`);
-}
-function blColorApply(c) { closeModal(); blRestore(); blFmt('foreColor', c); }
-
-function blMediaDlg(fig, prefill) {
-  blFigEdit = fig || null;
-  const d = fig ? {src: fig.dataset.src, t: fig.dataset.t, w: fig.dataset.w, al: fig.dataset.al, r: fig.dataset.r, cap: fig.dataset.cap || ''}
-    : {src: prefill || '', t: '', w: 100, al: 'center', r: '16/9', cap: ''};
-  openModal(`<h3>${fig ? 'ویرایش تصویر / ویدئو' : 'درج تصویر یا ویدئو'}</h3><div class="f">
-    <label class="full">لینک تصویر یا ویدئو<input id="md_u" dir="ltr" placeholder="https://…" value="${esc(d.src)}" oninput="blMediaPrev()"></label>
-    <label>نوع<select id="md_t" onchange="blMediaPrev()"><option value="auto">تشخیص خودکار</option><option value="img">تصویر</option><option value="video">فایل ویدئو (mp4 …)</option></select></label>
-    <label>چینش<select id="md_a" onchange="blMediaPrev()"><option value="right">راست</option><option value="center">وسط</option><option value="left">چپ</option></select></label>
-    <label class="full">عرض نمایش: <b id="md_wv"></b><input id="md_w" type="range" min="20" max="100" step="5" oninput="blMediaPrev()"></label>
-    <label class="full">نسبت قاب ویدئو<select id="md_r" onchange="blMediaPrev()">${BL_RATIOS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
-    <label class="full">توضیح زیر رسانه (اختیاری)<input id="md_c" maxlength="200" value="${esc(d.cap)}" oninput="blMediaPrev()"></label></div>
-    <div id="md_prev" class="mdprev"></div>
-    <p class="mu">لینک یوتیوب، آپارات، ویمئو، تصویر مستقیم یا فایل ویدئو پشتیبانی می‌شود. فایل روی سرور ما ذخیره نمی‌شود.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p" style="flex:1" onclick="blMediaApply()">${fig ? 'اعمال تغییرات' : 'درج'}</button>
-    ${fig ? '<button class="danger" onclick="blMediaDel()">حذف</button>' : ''}${prefill ? '<button onclick="blMediaAsText()">فقط لینک متنی</button>' : ''}
-    <button class="ghost2" onclick="closeModal()">انصراف</button></div>`);
-  $('#md_t').value = d.t === 'video' ? 'video' : 'auto';
-  $('#md_a').value = d.al || 'center'; $('#md_w').value = d.w || 100; $('#md_r').value = d.r || '16/9';
-  blMediaPrev(true);
-}
-function blMediaPrev(now) {
-  $('#md_wv').textContent = fa($('#md_w').value) + '٪';
-  clearTimeout(blPrevT);
-  const go = () => {
-    const box = $('#md_prev'); if (!box) return;
-    const f = blMediaRead(); box.textContent = '';
-    if (!f) { box.innerHTML = '<div class="mu" style="text-align:center;padding:12px">پیش‌نمایش اینجا نمایش داده می‌شود</div>'; return; }
-    box.appendChild(f); blHydrateEl(f, false);
-  };
-  now ? go() : blPrevT = setTimeout(go, 300);
-}
-function blMediaRead() {
-  const p = blParseUrl($('#md_u').value, $('#md_t').value); if (!p) return null;
-  return blMkFig({...p, w: $('#md_w').value, al: $('#md_a').value, r: $('#md_r').value, cap: $('#md_c').value});
-}
-function blMediaApply() {
-  const f = blMediaRead();
-  if (!f) return notify('لینک معتبر نیست؛ باید با http یا https شروع شود', false);
-  closeModal();
-  const ed = $('#bl_ed');
-  if (blFigEdit && ed.contains(blFigEdit)) blFigEdit.replaceWith(f);
-  else {
-    blRestore();
-    const s = getSelection(); let r = s.rangeCount ? s.getRangeAt(0) : null;
-    if (!r || !ed.contains(r.commonAncestorContainer)) { r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); }
-    let blk = r.startContainer; while (blk && blk.parentNode !== ed) blk = blk.parentNode;
-    if (blk && blk.parentNode === ed) blk.after(f); else ed.appendChild(f);
-  }
-  blHydrateEl(f, true);
-  if (!f.nextElementSibling || f.nextElementSibling.nodeName !== 'P') f.insertAdjacentHTML('afterend', '<p><br></p>');
-  const nx = f.nextElementSibling; // مکان‌نما بعد از رسانه برود تا درج بعدی زیر آن قرار بگیرد
-  const nr = document.createRange(); nr.setStart(nx, 0); nr.collapse(true);
-  const sl = getSelection(); sl.removeAllRanges(); sl.addRange(nr); blRng = nr.cloneRange();
-  blEnsureTail(); blEmptyCheck();
-}
-function blMediaDel() { if (blFigEdit) blFigEdit.remove(); closeModal(); blEnsureTail(); blEmptyCheck(); }
-function blMediaAsText() { const u = $('#md_u').value; closeModal(); blRestore(); document.execCommand('insertText', false, u); }
-
-// ---- صفحه‌های مدیریت بلاگ ----
-const blogPage = (title, html, back = 'blogHub()') => { $('#main').innerHTML = `<div class="admhead"><h2>${title}</h2><button class="backarr" type="button" onclick="${back}" aria-label="بازگشت">${svg('<path d="M15 6l-6 6 6 6"/>', 'currentColor', 18)}</button></div>` + html; };
-const blogHub = () => { S.blogSub = null; S.blogEdit = null; adminView(); };
-const openBlog = k => { S.blogSub = k; S.blogEdit = null; adminView(); };
-const blogNew = () => { S.blogEdit = {id: null, status: 'draft', token: null, title: '', content: '', summary: '', cover: '', date: S.today}; S.blogSub = 'new'; adminView(); };
-async function blogOpen(id) {
-  const {data, error} = await sb.rpc('blog_get', {p_id: id});
-  if (error || !data) return notify(error ? error.message : 'بلاگ پیدا نشد', false);
-  S.blogEdit = {id: data.id, status: data.status, token: data.token, title: data.title === 'بدون عنوان' ? '' : data.title, content: data.content || '',
-    summary: data.summary || '', cover: data.cover || '', date: data.display_date};
-  S.blogSub = 'edit'; adminView(); window.scrollTo(0, 0);
-}
-async function admBlog() {
-  const sub = S.blogSub;
-  if (sub === 'pub') return blogListView('published');
-  if (sub === 'draft') return blogListView('draft');
-  if (sub === 'new' || sub === 'edit') return blogEditor();
-  const {data} = await sb.rpc('blog_counts', {p_ws: S.wid}); const c = data || {};
-  const tile = (k, t, d, col, ic, n) => `<button class="tile" onclick="${k}"><span class="tico" style="background:${col}22;color:${col}">${svg(ic, col, 26)}</span><b>${t}</b><span class="mu">${d}</span>${n ? `<span class="bdg">${fa(n)}</span>` : ''}</button>`;
-  admPage('بلاگ', `<div class="tiles">
-    ${tile("openBlog('pub')", 'منتشر شده‌ها', 'صفحه‌های عمومی', '#2f9e6b', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', c.published)}
-    ${tile("openBlog('draft')", 'پیش‌نویس‌ها', 'هنوز منتشر نشده', '#d98a2b', '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', c.draft)}
-    ${tile('blogNew()', 'ایجاد بلاگ', 'نوشتن صفحه جدید', '#7c5cc4', '<path d="M12 5v14M5 12h14"/>', 0)}</div>`);
-}
-async function blogListView(status) {
-  const {data, error} = await sb.rpc('blog_list', {p_ws: S.wid, p_status: status});
-  if (error) return blogPage('بلاگ', `<div class="msg err">${esc(error.message)}</div>`);
-  const pub = status === 'published', arr = data || [];
-  const card = p => {
-    const link = p.token ? blLink(p.token) : '';
-    const cov = p.cover && /^https?:\/\//i.test(p.cover) ? `<img class="bl-cov" src="${esc(p.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
-    return `<div class="c bl-card">${cov}<b>${esc(p.title)}</b>
-      <div class="mu">${fd(p.display_date, {day: 'numeric', month: 'long', year: 'numeric'})}${pub ? ` · ${fa(p.views)} بازدید` : ''}</div>
-      ${p.summary ? `<div class="mu">${esc(p.summary)}</div>` : ''}
-      <div class="bl-act"><button class="small" onclick="blogOpen('${p.id}')">ویرایش</button>
-      ${pub ? `<button class="small" onclick="window.open('${link}','_blank')">مشاهده</button><button class="small" onclick="blCopy('${link}')">کپی لینک</button>
-        <button class="small" data-b onclick="blogStatus('${p.id}','draft')">توقف انتشار</button>`
-        : `<button class="p small" onclick="blogStatus('${p.id}','published')">انتشار</button>`}
-      <button class="small danger" onclick="blogDel('${p.id}')">حذف</button></div></div>`;
-  };
-  blogPage(pub ? 'منتشر شده‌ها' : 'پیش‌نویس‌ها', arr.length ? arr.map(card).join('')
-    : `<div class="c mu">${pub ? 'هنوز بلاگی منتشر نشده است.' : 'پیش‌نویسی وجود ندارد.'}</div><button class="p big" onclick="blogNew()">ایجاد بلاگ</button>`);
-}
-async function blogStatus(id, st) {
-  const {error} = await sb.rpc('blog_set_status', {p_id: id, p_status: st});
-  notify(error ? error.message : st === 'published' ? 'منتشر شد ✅' : 'انتشار متوقف شد و به پیش‌نویس‌ها رفت', !error); adminView();
-}
-async function blogDel(id) {
-  if (!confirm('این بلاگ برای همیشه حذف شود؟ لینک عمومی آن هم از کار می‌افتد.')) return;
-  const {error} = await sb.rpc('blog_delete', {p_id: id});
-  notify(error ? error.message : 'بلاگ حذف شد', !error); adminView();
-}
-async function blCopy(t) {
-  try { await navigator.clipboard.writeText(t); notify('لینک کپی شد ✅'); }
-  catch (e) {
-    const i = document.createElement('input'); i.value = t; document.body.appendChild(i); i.select();
-    try { document.execCommand('copy'); notify('لینک کپی شد ✅'); } catch (_) { notify('کپی نشد؛ لینک را دستی کپی کنید', false); }
-    i.remove();
-  }
-}
-const blShare = (t, u) => navigator.share ? navigator.share({title: t, url: u}).catch(() => {}) : blCopy(u);
-
-function blogEditor() {
-  const e = S.blogEdit || (S.blogEdit = {id: null, status: 'draft', token: null, title: '', content: '', summary: '', cover: '', date: S.today});
-  const pubd = e.status === 'published', y = toJal(S.today).y, ey = toJal(e.date).y;
-  const link = pubd && e.token ? blLink(e.token) : '';
-  blogPage(e.id ? 'ویرایش بلاگ' : 'ایجاد بلاگ', `
-  <div class="c"><input id="bl_title" class="bl-title" placeholder="عنوان صفحه" maxlength="200" value="${esc(e.title)}">
-    <div class="row nob" style="margin-top:6px"><span class="mu">تاریخ آخرین به‌روزرسانی</span><button class="small" onclick="blToday()">امروز</button></div>
-    ${jdSel('bl_d', Math.min(y - 5, ey), Math.max(y + 1, ey), y, e.date)}</div>
-  <div class="c"><div class="bl-tools">${blTools()}</div>
-    <div class="bl-edwrap"><div id="bl_ed" class="bled pb" contenteditable="true" dir="rtl" data-ph="متن را اینجا بنویسید…"></div></div></div>
-  <div class="c"><h3>تنظیمات بیشتر</h3>
-    <label class="mu">تصویر شاخص (لینک، اختیاری)<input id="bl_cover" dir="ltr" placeholder="https://…" value="${esc(e.cover)}"></label>
-    <label class="mu" style="display:block;margin-top:8px">خلاصه کوتاه (اختیاری)<textarea id="bl_sum" rows="2" maxlength="300">${esc(e.summary)}</textarea></label></div>
-  ${link ? `<div class="c"><h3>لینک اشتراک‌گذاری</h3><div class="linkbox"><input readonly dir="ltr" value="${esc(link)}" onclick="this.select()">
-    <button class="small" onclick="blCopy('${link}')">کپی</button><button class="small" onclick="blShare(${esc(JSON.stringify(e.title || 'بلاگ'))},'${link}')">ارسال</button>
-    <button class="small" onclick="window.open('${link}','_blank')">مشاهده</button></div><p class="mu">هرکس این لینک را داشته باشد، بدون ورود می‌تواند صفحه را ببیند.</p></div>` : ''}
-  <div class="bl-act" style="margin:10px 0">
-    ${pubd ? `<button class="p big" onclick="blogSave('keep')">ذخیره تغییرات</button><button class="big" data-b onclick="blogSave('draft')">توقف انتشار</button>`
-      : `<button class="big" data-b onclick="blogSave('draft')">ذخیره پیش‌نویس</button><button class="p big" onclick="blogSave('publish')">انتشار</button>`}
-    <button class="ghost2 big" onclick="blPreview()">پیش‌نمایش</button></div>`);
-  blEditorInit(e.content);
-}
-function blToday() {
-  const j = toJal(S.today);
-  if (![...$('#bl_d_y').options].some(o => +o.value === j.y)) return;
-  $('#bl_d_y').value = j.y; $('#bl_d_m').value = j.m; $('#bl_d_d').value = j.d;
-}
-function blPreview() {
-  const date = jdRead('bl_d') || S.today;
-  openModal(`<h3>پیش‌نمایش</h3><h1 class="pub-t">${esc($('#bl_title').value.trim() || 'بدون عنوان')}</h1>
-    <div class="mu">آخرین به‌روزرسانی: ${fd(date, {day: 'numeric', month: 'long', year: 'numeric'})}</div><div id="pv_body" class="pb" style="margin-top:8px"></div>
-    <button class="ghost2" style="width:100%;margin-top:10px" onclick="closeModal()">بستن</button>`);
-  blRender($('#pv_body'), blGetHtml());
-}
-async function blogSave(mode) {
-  const e = S.blogEdit, title = $('#bl_title').value.trim(), html = blGetHtml();
-  if (mode === 'publish' && !title) return notify('برای انتشار، عنوان را وارد کنید', false);
-  if (mode === 'publish' && blIsEmpty(html)) return notify('متن بلاگ خالی است', false);
-  const cover = $('#bl_cover').value.trim() || null;
-  if (cover && !/^https?:\/\/\S+$/i.test(cover)) return notify('لینک تصویر شاخص معتبر نیست', false);
-  const date = jdRead('bl_d'); if (!date) return notify('تاریخ معتبر نیست', false);
-  const prev = e.status;
-  const {data, error} = await sb.rpc('blog_save', {p_ws: S.wid, p_id: e.id, p_title: title, p_content: html, p_summary: $('#bl_sum').value.trim() || null,
-    p_cover: cover, p_date: date, p_publish: mode});
+async function saveBonus(g) {
+  const mode = $('#bm_' + g).value, value = +normD($('#bv_' + g).value);
+  const {error} = await sb.rpc('set_level_bonus', {p_ws: S.wid, p_level: g, p_mode: mode, p_value: value});
   if (error) return notify(error.message, false);
-  e.id = data.id; e.status = data.status; e.token = data.token;
-  if (mode === 'publish') { notify('منتشر شد ✅ لینک اشتراک‌گذاری پایین صفحه است'); await blogOpen(e.id); window.scrollTo(0, document.body.scrollHeight); }
-  else if (prev !== data.status) { notify('انتشار متوقف شد و در پیش‌نویس‌ها ذخیره شد'); await blogOpen(e.id); }
-  else notify(mode === 'keep' ? 'تغییرات ذخیره شد ✅' : 'پیش‌نویس ذخیره شد ✅');
+  notify('پاداش مرحله ذخیره شد ✅'); reload();
 }
 
-// ---- صفحهٔ عمومی بلاگ (بدون ورود) ----
-async function publicPostView(token) {
-  const {data: p, error} = await sb.rpc('get_public_post', {p_token: token});
-  if (error || !p) {
-    $('#app').innerHTML = `<div class="login"><div style="margin:0 auto;width:76px">${logo(76, null)}</div><h2>این صفحه در دسترس نیست</h2>
-      <p class="mu">ممکن است انتشار آن متوقف شده یا حذف شده باشد.</p><a class="lnk" href="${esc(location.pathname)}">ورود به چالشکده</a></div>`;
-    return;
-  }
-  applyPalette(p.palette);
-  document.title = p.title;
-  let md = document.querySelector('meta[name=description]');
-  if (!md) { md = document.createElement('meta'); md.name = 'description'; document.head.appendChild(md); }
-  md.content = p.summary || p.title;
-  const url = location.href.split('#')[0];
-  const cov = p.cover && /^https?:\/\//i.test(p.cover) ? `<img class="pub-cov" src="${esc(p.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
-  $('#app').innerHTML = `<div class="pub-h">${logo(38, p.logo)}<span>${esc(p.ws_name)}</span></div>
-    <article class="c">${cov}<h1 class="pub-t">${esc(p.title)}</h1>
-    <div class="mu">آخرین به‌روزرسانی: ${fd(p.display_date, {day: 'numeric', month: 'long', year: 'numeric'})} · ${fa(p.views)} بازدید</div>
-    <div id="pub_body" class="pb" style="margin-top:10px"></div></article>
-    <div class="c bl-act" style="margin:10px 0"><button class="small" id="pub_copy">کپی لینک</button><button class="small" id="pub_share">اشتراک‌گذاری</button></div>
-    <p class="mu" style="text-align:center">این صفحه با <a class="lnk" href="${esc(location.pathname)}">چالشکده</a> ساخته شده است.</p>`;
-  blRender($('#pub_body'), p.content);
-  $('#pub_copy').onclick = () => blCopy(url);
-  $('#pub_share').onclick = () => blShare(p.title, url);
+// ---- برنامه‌ی روزهای هفته ----
+let PL = {level: 1, start: null, ids: {}, allEq: false};
+function openWeeks() { return (S.weeks || []).filter(w => w.status !== 'closed' && w.end_date >= S.today); }
+async function loadPlanner() {
+  const weeks = openWeeks();
+  if (!$('#planBox')) return;
+  if (!weeks.length) { $('#planBox').innerHTML = '<div class="c"><p class="mu">هفته‌ی بازی برای برنامه‌ریزی پیدا نشد.</p></div>'; return; }
+  if (!PL.start || !weeks.some(w => w.start_date === PL.start)) PL.start = weeks[0].start_date;
+  if (!PL.level || PL.level > Math.max(1, topLevel())) PL.level = 1;
+  await drawPlanner();
+}
+function setPL(level, start) { if (level) PL.level = level; if (start) PL.start = start; drawPlanner(); }
+async function drawPlanner() {
+  const box = $('#planBox'), weeks = openWeeks(), top = Math.max(1, topLevel());
+  const {data, error} = await sb.rpc('week_plan', {p_ws: S.wid, p_level: PL.level, p_start: PL.start});
+  if (error) return box.innerHTML = `<div class="c msg err">${esc(error.message)}</div>`;
+  PL.ids = {}; (data || []).forEach(r => (PL.ids[r.activity_date] ??= new Set()).add(r.challenge_id));
+  const days = [...Array(7)].map((_, i) => addDays(PL.start, i));
+  const chs = S.ch.filter(c => c.level === PL.level && c.is_active);
+  box.innerHTML = `<div class="c"><h3>برنامه‌ی روزهای هفته</h3>
+    <div class="chips-row">${[...Array(top)].map((_, i) => i + 1).map(g => `<button type="button" class="${g === PL.level ? 'on' : ''}" onclick="setPL(${g},null)">مرحله ${fa(g)}</button>`).join('')}</div>
+    <select id="plWeek" onchange="setPL(null,this.value)">${weeks.map(w => `<option value="${w.start_date}" ${w.start_date === PL.start ? 'selected' : ''}>${fd(w.start_date, {day: 'numeric', month: 'long'})} تا ${fd(w.end_date, {day: 'numeric', month: 'long'})}</option>`).join('')}</select>
+    <p class="mu" style="margin:6px 0">فقط روزهای آینده قابل تغییرند. جمع امتیاز همه‌ی روزها باید برابر باشد.</p>
+    <div class="lg-scroll"><table class="plt"><tr><th>چالش</th>${days.map(d => `<th class="${d <= S.today ? 'past' : ''}">${fd(d, {weekday: 'long'})}</th>`).join('')}</tr>
+    ${chs.map(c => `<tr><td class="pl-name">${esc(c.title)}<small>${fa(c.base_points)}+</small></td>${days.map(d => `<td><input type="checkbox" class="plc" data-d="${d}" data-c="${c.id}" data-p="${c.base_points}" ${PL.ids[d]?.has(c.id) ? 'checked' : ''} ${d <= S.today ? 'disabled' : ''} onchange="planTotals()"></td>`).join('')}</tr>`).join('')}
+    <tr class="pl-tot"><td>جمع امتیاز</td>${days.map(d => `<td id="pt_${d}">—</td>`).join('')}</tr></table></div>
+    <button class="p big" style="margin-top:10px" type="button" onclick="savePlan()">ذخیره برنامه‌ی هفته</button></div>`;
+  planTotals();
+}
+function planTotals() {
+  const days = [...Array(7)].map((_, i) => addDays(PL.start, i));
+  const sums = {}; days.forEach(d => sums[d] = 0);
+  document.querySelectorAll('.plc').forEach(i => { if (i.checked) sums[i.dataset.d] += +i.dataset.p; });
+  const first = sums[days[0]];
+  PL.allEq = first > 0 && days.every(d => sums[d] === first);
+  days.forEach(d => { const el = $('#pt_' + d); if (el) { el.textContent = fa(sums[d]); el.className = PL.allEq ? 'ok' : (sums[d] !== first ? 'bad' : ''); } });
+}
+async function savePlan() {
+  planTotals();
+  if (!PL.allEq) return notify('جمع امتیاز همه‌ی روزهای هفته باید برابر و بیشتر از صفر باشد', false);
+  const plan = {};
+  [...Array(7)].map((_, i) => addDays(PL.start, i)).filter(d => d > S.today)
+    .forEach(d => plan[d] = [...document.querySelectorAll(`.plc[data-d="${d}"]:checked`)].map(i => i.dataset.c));
+  const {error} = await sb.rpc('save_week_plan', {p_ws: S.wid, p_level: PL.level, p_start: PL.start, p_plan: plan});
+  if (error) return notify(error.message, false);
+  notify('برنامه‌ی هفته ذخیره شد ✅'); reload();
 }
 
 boot().catch(e => showFatal(e.message || String(e)));

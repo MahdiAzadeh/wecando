@@ -1,5 +1,5 @@
 // نسخه کش را هر بار که فایل‌ها تغییر می‌کنند بالا ببرید
-const CACHE = 'challeshkade-v8';
+const CACHE = 'challeshkade-v6';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './logo.png'];
 
 self.addEventListener('install', e => {
