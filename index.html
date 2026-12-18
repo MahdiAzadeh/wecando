@@ -812,8 +812,8 @@ async function openWs(id, tab) {
   S.mode = S.isMember ? 'member' : (M ? 'archive' : 'guest');
   S.isAdmin = S.isSuper || (S.isMember && M.role === 'admin');
   S.today = todayIn(w.tz);
-  const lbr = await sb.from('level_bonus').select('level,mode,value').eq('workspace_id', id);
-  S.lb = {}; (lbr.data || []).forEach(x => S.lb[x.level] = {mode: x.mode, value: x.value});
+  const lbr = await sb.from('level_bonus').select('level,week_start,mode,value').eq('workspace_id', id);
+  S.lb = {}; (lbr.data || []).forEach(x => S.lb[x.week_start + '|' + x.level] = {mode: x.mode, value: x.value});
   S.todayIds = null;
   if (S.isMember) { const r = await sb.rpc('day_ids_for_me', {p_ws: id, p_date: S.today}); S.todayIds = r.data || []; }
   S.ch = (ch.data || []).filter(c => !c.deleted_at);
@@ -843,7 +843,7 @@ function curPeriod() {
 }
 const lvlChallenges = L => S.ch.filter(c => c.level === L && c.is_active);
 const lvlSum = L => lvlChallenges(L).reduce((s, c) => s + c.base_points, 0);
-const lvlBonusVal = (L, total) => { if (!S.ws.bonus_enabled) return 0; const b = S.lb?.[L]; if (b?.mode === 'fixed') return b.value; return Math.floor(total * (b ? b.value : S.ws.bonus_percent) / 100); };
+const lvlBonusVal = (L, total) => { const P = curPeriod(); const b = P ? S.lb?.[P.start_date + '|' + L] : null; if (!b) return 0; return b.mode === 'fixed' ? b.value : Math.floor(total * b.value / 100); };
 const lvlBonus = L => lvlBonusVal(L, lvlSum(L));
 const lvlWin = (L, sum) => { sum = sum ?? lvlSum(L); return Math.round((sum + lvlBonusVal(L, sum)) * 7 * S.ws.win_percent / 100); };
 // چالش‌های همان روز برای عضو (اگر برنامه‌ای نباشد، همه‌ی چالش‌های فعال مرحله)
@@ -1286,7 +1286,7 @@ async function admCh() {
   <button class="ghost2" style="width:100%;margin-top:8px" onclick="addLevel()">افزودن سطح جدید</button>
   <button class="p big" style="margin-top:8px" onclick="saveLevels()">ذخیره چالش‌ها و سطح‌ها</button>
   <p class="mu">هر مرحله در پایان هفته بسته می‌شود و مرحله جدید آغاز می‌شود.</p>`);
-  $('#main').insertAdjacentHTML('beforeend', bonusSection() + '<div id="planBox"></div>');
+  $('#main').insertAdjacentHTML('beforeend', '<div id="planBox"></div>');
   loadPlanner();
 }
 
@@ -1312,9 +1312,10 @@ async function admSet() {
   <label class="mu">نام لیگ<input id="ws_name" value="${esc(ws.name)}"></label>
   <label class="mu" style="margin-top:6px">نوع لیگ<select id="ws_vis"><option value="public" ${ws.visibility === 'public' ? 'selected' : ''}>عمومی</option><option value="private" ${ws.visibility === 'private' ? 'selected' : ''}>خصوصی</option></select></label>
   <div class="row"><span>عضویت بدون تایید ادمین</span>${swHtml('ws_auto', ws.auto_approve)}</div>
-  <div class="row"><span>پاداش روزانه</span>${swHtml('ws_bonus', ws.bonus_enabled, 'bonusToggle()')}</div>
-  <label class="mu">درصد پاداش<input id="ws_bp" inputmode="numeric" value="${fa(ws.bonus_percent)}" ${ws.bonus_enabled ? '' : 'disabled'}></label>
   <label class="mu" style="margin-top:6px">درصد امتیاز پیروزی<input id="ws_wp" inputmode="numeric" value="${fa(ws.win_percent)}"></label>
+  <div class="mu" style="margin-top:10px">تاریخ شروع لیگ (شمسی)</div>${jdSel('ws_start', 1405, 1410, 1405, S.weeks?.[0]?.start_date)}
+  <p class="mu" style="margin:6px 0">تا وقتی هیچ ثبتی در لیگ نباشد قابل تغییر است. شروع لیگ همیشه شنبه است.</p>
+  <button class="small" type="button" onclick="saveLeagueStart()">ذخیره تاریخ شروع</button>
   <h3 style="margin-top:14px">تم رنگی لیگ</h3><p class="mu">یک تم انتخاب کنید؛ همه‌ی رنگ‌های لیگ بر اساس آن تغییر می‌کنند.</p>
   <div class="themes">${THEMES.map(t => `<button type="button" class="theme ${(S.themeDraft || ws.palette?.key || 'blue') === t.key ? 'sel' : ''}" data-k="${t.key}" onclick="pickTheme('${t.key}')"><span class="sw2" style="background:linear-gradient(135deg,${t.primary},${t.dark})"></span>${t.name}</button>`).join('')}</div>
   <button class="p big" style="margin-top:10px" onclick="saveWs()">ذخیره تنظیمات</button></div>
@@ -1405,17 +1406,19 @@ async function toggleInvite(token, revoked) {
   notify(error ? error.message : 'لینک به‌روز شد ✅', !error); reload();
 }
 async function saveWs() {
-  const bonusOn = $('#ws_bonus').checked;
-  const bp = bonusOn ? +normD($('#ws_bp').value) : S.ws.bonus_percent;
-  const v = {p_name: $('#ws_name').value.trim(), p_visibility: $('#ws_vis').value, p_bonus_enabled: bonusOn,
-    p_bonus_percent: bp, p_win_percent: +normD($('#ws_wp').value), p_auto_approve: $('#ws_auto').checked,
+  const v = {p_name: $('#ws_name').value.trim(), p_visibility: $('#ws_vis').value, p_bonus_enabled: S.ws.bonus_enabled,
+    p_bonus_percent: S.ws.bonus_percent, p_win_percent: +normD($('#ws_wp').value), p_auto_approve: $('#ws_auto').checked,
     p_palette: themeObj()};
   if (!v.p_name) return notify('نام لیگ را وارد کنید', false);
-  if (bonusOn && !(bp >= 0 && bp <= 100)) return notify('درصد پاداش باید بین ۰ و ۱۰۰ باشد', false);
   const {error} = await sb.rpc('update_workspace_settings', {p_ws: S.wid, ...v});
   notify(error ? error.message : 'تنظیمات ذخیره شد ✅', !error); reload();
 }
-function bonusToggle() { $('#ws_bp').disabled = !$('#ws_bonus').checked; }
+async function saveLeagueStart() {
+  const start = jdRead('ws_start');
+  if (!start) return notify('تاریخ شروع را درست انتخاب کنید', false);
+  const {error} = await sb.rpc('set_league_start', {p_ws: S.wid, p_start: start});
+  notify(error ? error.message : 'تاریخ شروع لیگ ذخیره شد ✅', !error); reload();
+}
 function fieldToggle(k) { $('#fo_' + k).style.display = $('#fe_' + k).checked ? 'flex' : 'none'; }
 async function saveFields() {
   const arr = FIELD_KEYS.filter(k => $('#fe_' + k).checked).map(k => ({key: k, required: k === 'name' ? true : $('#fr_' + k).checked, visible: $('#fv_' + k).checked}));
@@ -1662,6 +1665,9 @@ async function drawPlanner() {
     <div class="lg-scroll"><table class="plt"><tr><th>چالش</th>${days.map(d => `<th class="${d <= S.today ? 'past' : ''}">${fd(d, {weekday: 'long'})}</th>`).join('')}</tr>
     ${chs.map(c => `<tr><td class="pl-name">${esc(c.title)}<small>${fa(c.base_points)}+</small></td>${days.map(d => `<td><input type="checkbox" class="plc" data-d="${d}" data-c="${c.id}" data-p="${c.base_points}" ${PL.ids[d]?.has(c.id) ? 'checked' : ''} ${d <= S.today ? 'disabled' : ''} onchange="planTotals()"></td>`).join('')}</tr>`).join('')}
     <tr class="pl-tot"><td>جمع امتیاز</td>${days.map(d => `<td id="pt_${d}">—</td>`).join('')}</tr></table></div>
+    <div class="brow" style="margin-top:12px"><span>پاداش این مرحله در این هفته</span>
+      <select id="bmode"><option value="none" ${(S.lb?.[PL.start + '|' + PL.level]?.mode || 'none') === 'none' ? 'selected' : ''}>بدون پاداش</option><option value="percent" ${S.lb?.[PL.start + '|' + PL.level]?.mode === 'percent' ? 'selected' : ''}>درصد</option><option value="fixed" ${S.lb?.[PL.start + '|' + PL.level]?.mode === 'fixed' ? 'selected' : ''}>عدد ثابت</option></select>
+      <input id="bval" inputmode="numeric" value="${fa(S.lb?.[PL.start + '|' + PL.level]?.value ?? 0)}"><button class="small" type="button" onclick="saveWeekBonus()">ذخیره</button></div>
     <button class="p big" style="margin-top:10px" type="button" onclick="savePlan()">ذخیره برنامه‌ی هفته</button></div>`;
   planTotals();
 }
@@ -1672,6 +1678,12 @@ function planTotals() {
   const first = sums[days[0]];
   PL.allEq = first > 0 && days.every(d => sums[d] === first);
   days.forEach(d => { const el = $('#pt_' + d); if (el) { el.textContent = fa(sums[d]); el.className = PL.allEq ? 'ok' : (sums[d] !== first ? 'bad' : ''); } });
+}
+async function saveWeekBonus() {
+  const mode = $('#bmode').value, value = +normD($('#bval').value || '0');
+  const {error} = await sb.rpc('set_level_bonus', {p_ws: S.wid, p_level: PL.level, p_week_start: PL.start, p_mode: mode, p_value: value});
+  if (error) return notify(error.message, false);
+  notify('پاداش این هفته ذخیره شد ✅'); reload();
 }
 async function savePlan() {
   planTotals();
