@@ -336,7 +336,7 @@ button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 @keyframes cdShimmer{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 .cd-note{position:relative;font-size:.8em;opacity:.85;margin:0}
 </style></head><body>
-<div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside><div style="text-align:center;font-size:11px;color:#888;margin:8px">نسخه ۵.۲</div>
+<div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside><div style="text-align:center;font-size:11px;color:#888;margin:8px">نسخه ۶.۰</div>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
 const SUPABASE_URL = "https://ekmiynpjugfqdnwfofgn.supabase.co";
@@ -382,7 +382,6 @@ function jdSel(p, minY, maxY, defY, greg) {
 const jdRead = p => toGreg(+$('#' + p + '_y').value, +$('#' + p + '_m').value, +$('#' + p + '_d').value);
 
 const loaderHtml = () => `<div class="loader"><div class="lg-mark">${logo(76, null)}</div><div class="ld-dots"><i></i><i></i><i></i></div><div class="mu">در حال آماده‌سازی…</div></div>`;
-const DEF_LOGO = '<svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bf6"/><stop offset="1" stop-color="#34c77b"/></linearGradient></defs><circle cx="40" cy="13" r="6" fill="url(#lg)"/><path d="M32 25 L42 27 L48 40 L57 45" fill="none" stroke="url(#lg)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 28 L19 38 L11 54" fill="none" stroke="#2f7bf6" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const S = {tab: 'submit', edit: null, viewId: null, ws: null, wid: null, M: null, mode: 'guest', isMember: false, isAdmin: false,
   isSuper: false, ch: [], cats: [], fields: [], weeks: [], done: new Set(), saved: false, today: null, platformLogo: null, mships: [], iconDraft: {}};
 let legacy = false;
@@ -617,7 +616,7 @@ async function boot() {
   const [g, p, mm] = await Promise.all([
     sb.from('game_settings').select('logo').single(),
     sb.from('profiles').select('*').eq('id', S.uid).single(),
-    sb.from('memberships').select('*').eq('user_id', S.uid)]);
+    sb.from('memberships').select('workspace_id,user_id,role,status,level').eq('user_id', S.uid)]);
   S.platformLogo = (!g.error && g.data.logo) || './logo.png';
   if (p.error || !p.data || p.data.status !== 'active') { await sb.auth.signOut(); return authView('login'); }
   S.me = p.data; S.isSuper = !!p.data.is_super;
@@ -917,7 +916,6 @@ function submitView() {
   <p id="tot"></p>
   ${inPeriod && !notStarted ? `<button class="p big" id="saveBtn" disabled onclick="save()">${S.saved ? 'به‌روز رسانی فعالیت امروز' : 'ثبت فعالیت امروز'}</button>` : ''}
   <p class="mu">برای ثبت یا ویرایش امتیاز روزهای گذشته برو به قسمت تاریخچه</p></div>`;
-  S.wasAll = a.length > 0 && a.every(c => S.done.has(c.id));
   tot(); summary();
 }
 function tot() {
@@ -1065,7 +1063,7 @@ async function save() {
   const a = dayCh(), all = a.length && a.every(c => ck.includes(c.id));
   notify(all ? 'عالی! امروز همه چالش‌ها کامل شد 🎉' : 'ثبت شد ✅');
   if (all) celebrate();
-  reload();
+  softReload();
 }
 
 /* ---------- لیدربورد: ستون‌های روزهای دوره‌ی جاری ---------- */
@@ -1187,16 +1185,42 @@ async function profileView() {
     <button class="p big" style="margin-top:12px" onclick="saveProfile()">ذخیره تغییرات</button></div>` + histHtml;
 }
 function toggleHist(btn) { const el = $('#histMore'); const open = el.style.display === 'none'; el.style.display = open ? 'block' : 'none'; btn.textContent = open ? 'نمایش کمتر' : 'نمایش بیشتر'; }
+async function softReload() {
+  const [mm, sub] = await Promise.all([
+    sb.from('memberships').select('*').eq('workspace_id', S.wid).eq('user_id', S.uid).maybeSingle(),
+    sb.from('submissions').select('challenge_id,completed,activity_date').eq('workspace_id', S.wid).eq('member_id', S.uid).eq('activity_date', S.today)]);
+  if (mm.data) S.M = mm.data;
+  const subToday = sub.data || [];
+  S.done = new Set(subToday.filter(r => r.completed).map(r => r.challenge_id));
+  S.saved = subToday.length > 0;
+  if (S.isMember) { const r = await sb.rpc('day_ids_for_me', {p_ws: S.wid, p_date: S.today}); S.todayIds = r.data || []; }
+  render();
+}
+const avatarPath = url => { const m = /\/avatars\/(.+)$/.exec(url || ''); return m ? decodeURIComponent(m[1]).split('?')[0] : null; };
+async function removeAvatarFile(url) { const p = avatarPath(url); if (p) await sb.storage.from('avatars').remove([p]); }
 async function uploadAvatar(inp) {
   const f = inp.files[0]; if (!f) return;
   try {
-    const avatar = await resizeImg(f, 128);
-    const {error} = await sb.rpc('update_member_profile', {p_ws: S.wid, p_profile: {avatar}});
-    if (error) throw error;
-    notify('عکس ذخیره شد ✅'); reload();
+    const dataUrl = await resizeImg(f, 96, 'image/jpeg');
+    const blob = await (await fetch(dataUrl)).blob();
+    const path = `${S.uid}/${Date.now()}.jpg`;
+    const up = await sb.storage.from('avatars').upload(path, blob, {contentType: 'image/jpeg', upsert: false});
+    if (up.error) throw up.error;
+    const url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+    const old = S.M?.profile?.avatar;
+    const {error} = await sb.rpc('update_member_profile', {p_ws: S.wid, p_profile: {avatar: url}});
+    if (error) { await sb.storage.from('avatars').remove([path]); throw error; }
+    await removeAvatarFile(old);
+    notify('عکس ذخیره شد ✅'); softReload();
   } catch (e) { notify('عکس ذخیره نشد: ' + (e.message || e), false); }
 }
-
+async function removeAvatar() {
+  const old = S.M?.profile?.avatar;
+  const {error} = await sb.rpc('update_member_profile', {p_ws: S.wid, p_profile: {avatar: null}});
+  if (error) return notify(error.message, false);
+  await removeAvatarFile(old);
+  notify('عکس حذف شد'); softReload();
+}
 async function saveProfile() {
   const keys = S.fields.map(f => f.field_key).filter(k => k !== 'avatar'), reqMap = {};
   S.fields.forEach(f => reqMap[f.field_key] = f.required);
@@ -1204,11 +1228,7 @@ async function saveProfile() {
   if (errs.length) return notify(errs[0], false);
   const {error} = await sb.rpc('update_member_profile', {p_ws: S.wid, p_profile: data});
   if (error) return notify('ذخیره نشد: ' + error.message, false);
-  notify('ذخیره شد ✅'); reload();
-}
-async function removeAvatar() {
-  const {error} = await sb.rpc('update_member_profile', {p_ws: S.wid, p_profile: {avatar: null}});
-  notify(error ? error.message : 'عکس حذف شد', !error); reload();
+  notify('ذخیره شد ✅'); softReload();
 }
 async function changePin() {
   const pin = normD($('#p_pin').value);
@@ -1438,31 +1458,31 @@ async function saveLevels() {
 }
 async function decideMember(uid, ok) {
   const {error} = await sb.rpc('approve_membership', {p_ws: S.wid, p_user: uid, p_ok: ok});
-  notify(error ? error.message : ok ? 'عضو تایید شد ✅' : 'درخواست رد شد', !error); reload();
+  notify(error ? error.message : ok ? 'عضو تایید شد ✅' : 'درخواست رد شد', !error); adminView();
 }
 async function setRole(uid, role) {
   const {error} = await sb.rpc('set_member_role', {p_ws: S.wid, p_user: uid, p_role: role});
-  notify(error ? error.message : 'نقش تغییر کرد ✅', !error); reload();
+  notify(error ? error.message : 'نقش تغییر کرد ✅', !error); adminView();
 }
 async function removeMem(uid) {
   if (!confirm('این عضو اخراج شود؟ سوابقش باقی می‌ماند.')) return;
   const {error} = await sb.rpc('remove_member', {p_ws: S.wid, p_user: uid});
-  notify(error ? error.message : 'عضو اخراج شد', !error); reload();
+  notify(error ? error.message : 'عضو اخراج شد', !error); adminView();
 }
 async function decideEdit(id, ok) {
   const {error} = await sb.rpc('approve_day_edit', {p_id: id, p_ok: ok});
-  notify(error ? error.message : ok ? 'ویرایش اعمال شد ✅' : 'درخواست رد شد', !error); reload();
+  notify(error ? error.message : ok ? 'ویرایش اعمال شد ✅' : 'درخواست رد شد', !error); adminView();
 }
 async function makeInvite() {
   const d = normD($('#iv_d').value), m = normD($('#iv_m').value);
   const {data, error} = await sb.rpc('create_invite', {p_ws: S.wid, p_days: d ? +d : null, p_max: m ? +m : null});
   if (error) return notify(error.message, false);
   $('#iv_out').innerHTML = linkRow(inviteLink(data));
-  notify('لینک دعوت ساخته شد ✅');
+  notify('لینک دعوت ساخته شد ✅'); adminView();
 }
 async function toggleInvite(token, revoked) {
   const {error} = await sb.rpc('set_invite_active', {p_token: token, p_active: !!revoked});
-  notify(error ? error.message : 'لینک به‌روز شد ✅', !error); reload();
+  notify(error ? error.message : 'لینک به‌روز شد ✅', !error); adminView();
 }
 async function saveWs() {
   const v = {p_name: $('#ws_name').value.trim(), p_visibility: $('#ws_vis').value, p_bonus_enabled: S.ws.bonus_enabled,
@@ -1608,8 +1628,12 @@ async function chatView(tab) {
 async function groupChatView(refresh) {
   const m = $('#main');
   if (refresh && (S.replyTo || $('#gtxt')?.value)) return;
-  const {data: mem} = await sb.rpc('get_scores', {p_ws: S.wid, p_from: S.today});
-  const NAME = {}; (mem || []).forEach(r => NAME[r.member_id] = r.name);
+  let NAME = S.NAME;
+  if (!refresh || !NAME || S.NAMEWS !== S.wid) {
+    const {data: mem} = await sb.rpc('get_scores', {p_ws: S.wid, p_from: S.today});
+    NAME = {}; (mem || []).forEach(r => NAME[r.member_id] = r.name);
+    S.NAME = NAME; S.NAMEWS = S.wid;
+  }
   const {data, error} = await sb.from('messages').select('*').eq('workspace_id', S.wid).is('recipient_id', null)
     .order('created_at', {ascending: true}).limit(200);
   if (error) return m.innerHTML = `<div class="c msg err">${esc(error.message)}</div>`;
@@ -1680,17 +1704,6 @@ async function sendMsg() {
 }
 
 // ---- پاداش هر مرحله ----
-function bonusSection() {
-  const top = Math.max(1, topLevel());
-  let h = '<div class="c"><h3>پاداش هر مرحله</h3><p class="mu">برای هر مرحله، پاداش روزانه را درصدی از امتیاز روز یا یک عدد ثابت تعریف کنید.</p>';
-  for (let g = 1; g <= top; g++) {
-    const b = S.lb?.[g] || {mode: 'percent', value: S.ws.bonus_percent};
-    h += `<div class="brow"><span>مرحله ${fa(g)}</span>
-      <select id="bm_${g}"><option value="percent" ${b.mode !== 'fixed' ? 'selected' : ''}>درصد</option><option value="fixed" ${b.mode === 'fixed' ? 'selected' : ''}>عدد ثابت</option></select>
-      <input id="bv_${g}" inputmode="numeric" value="${fa(b.value)}"><button class="small" type="button" onclick="saveBonus(${g})">ذخیره</button></div>`;
-  }
-  return h + '</div>';
-}
 async function saveBonus(g) {
   const mode = $('#bm_' + g).value, value = +normD($('#bv_' + g).value);
   const {error} = await sb.rpc('set_level_bonus', {p_ws: S.wid, p_level: g, p_mode: mode, p_value: value});
