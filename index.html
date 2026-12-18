@@ -312,6 +312,29 @@ button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 .plt td.bad{color:#c0392b;font-weight:800}
 .plt input[type=checkbox]{width:18px;height:18px}
 .pl-tot td{font-weight:800}
+.cd-card{position:relative;overflow:hidden;border-radius:26px;padding:22px 18px;color:#fff;text-align:center;margin:8px 0;
+  background:linear-gradient(120deg,#2f7bf6,#17305f,#2f7bf6);background-size:200% 200%;animation:cdShift 8s ease infinite;box-shadow:0 14px 34px rgba(23,48,95,.35)}
+@keyframes cdShift{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.cd-blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);animation:cdFloat 6s ease-in-out infinite;pointer-events:none}
+.cd-blob.b1{width:140px;height:140px;top:-40px;inset-inline-start:-30px}
+.cd-blob.b2{width:90px;height:90px;bottom:-25px;inset-inline-end:-10px;animation-delay:-3s}
+@keyframes cdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.cd-head{position:relative;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.95em;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:999px}
+.cd-dot{width:8px;height:8px;border-radius:50%;background:#7cffb2;animation:cdPulse 1.2s infinite}
+@keyframes cdPulse{0%{box-shadow:0 0 0 0 rgba(124,255,178,.7)}70%{box-shadow:0 0 0 8px rgba(124,255,178,0)}100%{box-shadow:0 0 0 0 rgba(124,255,178,0)}}
+.cd-date{position:relative;margin:10px 0 14px;opacity:.9;font-size:.9em}
+.cd-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;perspective:600px}
+.cd-tile{background:rgba(255,255,255,.14);border-radius:16px;padding:12px 4px;backdrop-filter:blur(4px)}
+.cd-tile b{display:block;font-size:1.6em;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.cd-tile small{font-size:.72em;opacity:.85}
+.cd-tile.tick{animation:cdFlip .5s ease}
+@keyframes cdFlip{0%{transform:rotateX(-90deg);opacity:.2}100%{transform:rotateX(0);opacity:1}}
+.cd-tile:nth-child(4).tick{animation:cdFlip .5s ease,cdBeat .5s ease}
+@keyframes cdBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.cd-bar{position:relative;height:6px;border-radius:6px;background:rgba(255,255,255,.2);margin:16px 0 10px;overflow:hidden}
+.cd-bar i{display:block;height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:cdShimmer 1.8s linear infinite}
+@keyframes cdShimmer{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.cd-note{position:relative;font-size:.8em;opacity:.85;margin:0}
 </style></head><body>
 <div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside><div style="text-align:center;font-size:11px;color:#888;margin:8px">نسخه ۵.۲</div>
 <script>
@@ -853,6 +876,7 @@ const topLevel = () => S.ch.reduce((m, c) => Math.max(m, c.level), 0);
 
 const DRAWER_PAGES = ['hist', 'profile', 'settings', 'achieve', 'pm'];
 function render() {
+  clearInterval(S.cdTimer);
   const tabs = [];
   if (S.mode === 'member') tabs.push(['submit', 'ثبت امروز'], ['board', 'لیگ'], ['chat', 'چت']);
   else if (S.mode === 'archive') tabs.push(['hist', 'سوابق']);
@@ -873,11 +897,12 @@ function render() {
   $('#main').innerHTML = loaderHtml();
   ({submit: submitView, board: boardView, hist: histView, profile: profileView, admin: adminView, chat: groupChatView, pm: chatView, achieve: achieveView, settings: settingsView})[S.tab]();
 }
-function go(k) { clearInterval(S.gTimer); S.tab = k; if (k !== 'profile') S.viewId = null; if (k === 'admin') S.adminSub = null; S.edit = null; render(); }
+function go(k) { clearInterval(S.gTimer); clearInterval(S.cdTimer); S.tab = k; if (k !== 'profile') S.viewId = null; if (k === 'admin') S.adminSub = null; S.edit = null; render(); }
 function openProfile(id) { S.viewId = id; go('profile'); }
 
 /* ---------- ثبت امروز ---------- */
 function submitView() {
+  if (S.weeks?.[0] && S.weeks[0].start_date > S.today) return countdownView();
   const L = S.M.level, a = dayCh(), P = curPeriod();
   const inPeriod = P && P.start_date <= S.today && S.today <= P.end_date;
   const notStarted = S.M.active_from && S.M.active_from > S.today;
@@ -912,6 +937,40 @@ async function summary() {
   el.innerHTML = `<div class="c stat"><div class="ring" style="--p:${th ? Math.min(100, Math.round(score / th * 100)) : 0}"><b>${fa(th ? Math.min(100, Math.round(score / th * 100)) : 0)}٪</b></div><div>
   <div class="big2">${fa(score)} <small>امتیاز از ${fa(th)} امتیاز لازم برای پیروزی</small></div>
   <div class="mu">🔥 استریک فعلی: <b>${fa(S.M.current_streak)}</b> روز</div></div></div>`;
+}
+
+// ---- تابلوی شمارش معکوس تا شروع لیگ ----
+const cdPad = n => { const t = fa(n); return t.length < 2 ? '۰' + t : t; };
+function countdownView() {
+  const start = S.weeks[0].start_date;
+  const target = new Date(start + 'T00:00:00+03:30').getTime();
+  $('#main').innerHTML = `<div class="cd-card">
+    <span class="cd-blob b1"></span><span class="cd-blob b2"></span>
+    <div class="cd-head"><span class="cd-dot"></span>تا شروع لیگ</div>
+    <div class="cd-date">${fd(start, {weekday: 'long', day: 'numeric', month: 'long'})}</div>
+    <div class="cd-grid">${[['d', 'روز'], ['h', 'ساعت'], ['m', 'دقیقه'], ['s', 'ثانیه']].map(([k, l]) => `<div class="cd-tile" id="cd_${k}"><b>۰۰</b><small>${l}</small></div>`).join('')}</div>
+    <div class="cd-bar"><i></i></div>
+    <p class="cd-note">آماده باشید! از روز شروع، چالش‌های اولین روز همین‌جا ظاهر می‌شوند.</p>
+  </div>`;
+  const set = (k, text) => {
+    const el = $('#cd_' + k); if (!el) return false;
+    const b = el.querySelector('b');
+    if (b.textContent !== text) { b.textContent = text; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+    return true;
+  };
+  const tick = () => {
+    if (!$('#cd_d')) { clearInterval(S.cdTimer); return; }
+    const diff = target - Date.now();
+    if (diff <= 0) { clearInterval(S.cdTimer); return reload(); }
+    const sec = Math.floor(diff / 1000);
+    set('d', fa(Math.floor(sec / 86400)));
+    set('h', cdPad(Math.floor(sec % 86400 / 3600)));
+    set('m', cdPad(Math.floor(sec % 3600 / 60)));
+    set('s', cdPad(sec % 60));
+  };
+  tick();
+  clearInterval(S.cdTimer);
+  S.cdTimer = setInterval(tick, 1000);
 }
 
 // ---- انیمیشن امتیاز: ستاره از عدد امتیاز چالش به مجموع امتیاز پرواز می‌کند ----
