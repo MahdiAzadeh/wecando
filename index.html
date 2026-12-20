@@ -377,8 +377,11 @@ button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 .pub-h{display:flex;align-items:center;gap:10px;margin:6px 2px 12px;font-weight:700}
 .pub-t{font-size:1.7em;font-weight:800;line-height:1.6;margin:10px 0 4px}
 .pub-cov{width:100%;border-radius:14px;margin-bottom:8px;display:block}
+.drw-ver{text-align:center;font-size:11px;color:var(--mu);margin-top:16px}
+button.p.send{width:46px;height:46px;padding:0;border-radius:50%;flex:none;display:grid;place-items:center}
+button.p.send.sm{width:38px;height:38px}
 </style></head><body>
-<div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside><div style="text-align:center;font-size:11px;color:#888;margin:8px">نسخه ۶.۱</div>
+<div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
 const SUPABASE_URL = "https://ekmiynpjugfqdnwfofgn.supabase.co";
@@ -472,6 +475,7 @@ const TABI = {
   hist: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
   admin: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
+const SENDI = `<span style="display:inline-flex;transform:scaleX(-1)">${svg('<path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>', 'currentColor', 20)}</span>`;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__installEv = e; });
 function installBtn() { return window.__installEv ? '<button class="ghost2 small" onclick="installApp()">📲 نصب برنامه</button>' : ''; }
 async function installApp() { const e = window.__installEv; if (!e) return; e.prompt(); await e.userChoice; window.__installEv = null; boot(); }
@@ -932,8 +936,8 @@ function render() {
   const firstName = p.name || S.me?.display_name || '';
   $('#app').innerHTML = `<div class="top">${logo(30)}<span>${esc(S.ws?.name || '')}</span>
     <button class="prof-btn" onclick="openDrawer()" aria-label="منو">${svg(TABI.profile, 'currentColor', 22)}</button></div>
-  <div class="hero"><div><h1>سلام ${esc(firstName)} 👋</h1></div>
-  <div class="hero-side">${fd(S.today, {weekday: 'long', day: 'numeric', month: 'long'})}${S.mode === 'member' ? `<br>سطح ${fa(S.M.level)}` : ''}</div></div>
+  ${S.tab === 'submit' ? `<div class="hero"><div><h1>سلام ${esc(firstName)} 👋</h1></div>
+  <div class="hero-side">${fd(S.today, {weekday: 'long', day: 'numeric', month: 'long'})}${S.mode === 'member' ? `<br>سطح ${fa(S.M.level)}` : ''}</div></div>` : ''}
   ${banner}<div id="main"></div>
   <nav class="tabs">${tabs.map(([k, v]) => `<button class="${S.tab === k ? 'on' : ''}" onclick="go('${k}')">${svg(TABI[k])}<span>${v}</span></button>`).join('')}</nav>`;
   renderDrawer();
@@ -1149,7 +1153,7 @@ async function boardView(refresh) {
     th.style.insetInlineStart = (f * (100 - w)) + '%';
   };
   tw.addEventListener('scroll', upd); upd();
-  const t = $('#todayTh'); if (t) t.scrollIntoView({inline: 'center', block: 'nearest'});
+  tw.scrollLeft = 0; // RTL: صفر یعنی ابتدای جدول (سمت راست)
   upd();
 }
 
@@ -1597,7 +1601,8 @@ function renderDrawer() {
     ${item('settings', 'تنظیمات', "drawerGo('settings')", member)}
     ${item('chat', 'پیام‌ها', "drawerGo('pm')", member)}
     ${item('leagues', 'لیگ‌ها', "drawerGo('wsList')")}
-    ${item('logout', 'خروج از حساب', 'logout()', true, 'danger')}`;
+    ${item('logout', 'خروج از حساب', 'logout()', true, 'danger')}
+    <div class="drw-ver">نسخه ۶.۲</div>`;
 }
 function drawerGo(k) {
   closeDrawer();
@@ -1694,11 +1699,11 @@ async function groupChatView(refresh) {
       ${par ? `<div class="quote">${esc(NAME[par.sender_id] || '—')}: ${esc(par.body.slice(0, 60))}</div>` : ''}
       <div>${esc(x.body)}</div>
       <div class="bt">${t}<span class="bact"><button type="button" onclick="setReply(${x.id})">پاسخ</button>${S.isAdmin ? `<button type="button" onclick="togglePin(${x.id},${x.pinned})">${x.pinned ? 'برداشتن پین' : 'پین'}</button>` : ''}</span></div>
-      ${S.replyTo === x.id ? `<div class="inl"><input id="rtxt" placeholder="پاسخ خود را بنویسید…" maxlength="1000"><button class="p small" type="button" onclick="sendReply()">ارسال</button><button class="ghost2 small" type="button" onclick="setReply(null)">×</button></div>` : ''}</div>`;
+      ${S.replyTo === x.id ? `<div class="inl"><input id="rtxt" placeholder="پاسخ خود را بنویسید…" maxlength="1000"><button class="p icon send sm" type="button" onclick="sendReply()" aria-label="ارسال">${SENDI}</button><button class="ghost2 small" type="button" onclick="setReply(null)">×</button></div>` : ''}</div>`;
   }).join('');
   const pinHtml = pinned ? `<div class="pinbar">📌 ${esc(NAME[pinned.sender_id] || '—')}: ${esc(pinned.body.slice(0, 120))}</div>` : '';
   m.innerHTML = `<div class="gchat">${pinHtml}<div class="gmsgs" id="gmsgs">${list || '<p class="mu">هنوز پیامی نیست. اولین پیام را بفرستید.</p>'}</div>
-    <div class="gbox"><div class="grow"><input id="gtxt" placeholder="پیام خود را بنویسید…" maxlength="1000"><button class="p small" onclick="sendGroup()">ارسال</button></div></div></div>`;
+    <div class="gbox"><div class="grow"><input id="gtxt" placeholder="پیام خود را بنویسید…" maxlength="1000"><button class="p icon send" onclick="sendGroup()" aria-label="ارسال">${SENDI}</button></div></div></div>`;
   const box = $('#gmsgs'); if (box) box.scrollTop = box.scrollHeight;
   clearInterval(S.gTimer);
   S.gTimer = setInterval(() => { if (S.tab === 'chat' && !document.hidden) groupChatView(true); }, 20000);
