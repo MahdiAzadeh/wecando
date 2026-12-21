@@ -377,6 +377,34 @@ button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 .pub-h{display:flex;align-items:center;gap:10px;margin:6px 2px 12px;font-weight:700}
 .pub-t{font-size:1.7em;font-weight:800;line-height:1.6;margin:10px 0 4px}
 .pub-cov{width:100%;border-radius:14px;margin-bottom:8px;display:block}
+/* ---- مجله: دسته‌بندی، کارت مطلب، ستاره، نظر ---- */
+.bl-off{opacity:.62}
+.bl-catimg{width:52px;height:52px;border-radius:14px;object-fit:cover;background:var(--bd);flex:none;display:block}
+.bl-catimg.big{width:84px;height:84px;border-radius:18px}
+.bl-picks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.bl-pick{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1.5px solid var(--bd);border-radius:999px;cursor:pointer;background:var(--card);font-size:.92em}
+.bl-pick input{position:absolute;opacity:0;width:0;height:0}
+.bl-pick:has(input:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac);font-weight:700}
+.bl-pick:has(input:checked)::before{content:"✓"}
+.mcat .mimg{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;margin-bottom:8px;background:var(--bd);display:block}
+.mrow{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:10px;margin:10px 0;background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:0 4px 14px rgba(20,40,75,.06);color:var(--tx)}
+.mthumb{width:78px;height:78px;border-radius:15px;object-fit:cover;background:var(--bd);flex:none;display:block}
+.mbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.mtitle{font-weight:700;line-height:1.7}
+.mrow.new .mtitle{color:var(--tx)}
+.mnew{font-style:normal;font-size:.72em;font-weight:700;background:#e0533d;color:#fff;border-radius:999px;padding:1px 9px;margin-inline-start:8px;vertical-align:middle}
+.msum{color:var(--mu);font-size:.85em;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mmeta{color:var(--mu);font-size:.78em}
+.stars{display:flex;gap:4px;margin:6px 0}
+.star{padding:2px;border:0;background:none;box-shadow:none;line-height:0;border-radius:10px}
+.star:active{transform:scale(.88)}
+.cm{padding:10px 0;border-bottom:1px solid var(--bd)}
+.cm:last-child{border-bottom:0}
+.cmb{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0;line-height:1.9}
+.tabs button.has-new{color:#e8833a}
+.tabs button.has-new svg{animation:newpulse 1.8s ease-in-out infinite}
+.tabs button.has-new::before{content:"";position:absolute;top:1px;inset-inline-end:10px;width:9px;height:9px;border-radius:50%;background:#e0533d;border:2px solid var(--card)}
+@keyframes newpulse{50%{transform:scale(1.2)}}
 .drw-ver{text-align:center;font-size:11px;color:var(--mu);margin-top:16px}
 button.p.send{width:46px;height:46px;padding:0;border-radius:50%;flex:none;display:grid;place-items:center}
 button.p.send.sm{width:38px;height:38px}
@@ -469,6 +497,7 @@ const chIcon = cat => {
   return `<span class="ib" style="background:${c}22">${inner}</span>`;
 };
 const TABI = {
+  mag: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
   chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
   submit: '<path d="M5 12l5 5L20 7"/>',
   board: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
@@ -892,6 +921,7 @@ async function openWs(id, tab) {
   S.done = new Set(subToday.filter(r => r.completed).map(r => r.challenge_id));
   S.saved = subToday.length > 0;
   applyPalette(w.palette);
+  S.magUnseen = 0; S.magAt = 0; S.magSub = null; S.magCat = null; S.magPost = null;
   S.tab = tab || (S.mode === 'archive' ? 'hist' : S.isMember ? 'submit' : 'board');
   render();
 }
@@ -925,7 +955,7 @@ const DRAWER_PAGES = ['hist', 'profile', 'settings', 'achieve', 'pm'];
 function render() {
   clearInterval(S.cdTimer);
   const tabs = [];
-  if (S.mode === 'member') tabs.push(['submit', 'ثبت امروز'], ['board', 'لیگ'], ['chat', 'چت']);
+  if (S.mode === 'member') tabs.push(['submit', 'ثبت امروز'], ['board', 'لیگ'], ['chat', 'چت'], ['mag', 'مجله']);
   else if (S.mode === 'archive') tabs.push(['hist', 'سوابق']);
   else tabs.push(['board', 'لیگ']);
   if (S.isAdmin) tabs.push(['admin', 'مدیریت']);
@@ -939,12 +969,14 @@ function render() {
   ${S.tab === 'submit' ? `<div class="hero"><div><h1>سلام ${esc(firstName)} 👋</h1></div>
   <div class="hero-side">${fd(S.today, {weekday: 'long', day: 'numeric', month: 'long'})}${S.mode === 'member' ? `<br>سطح ${fa(S.M.level)}` : ''}</div></div>` : ''}
   ${banner}<div id="main"></div>
-  <nav class="tabs">${tabs.map(([k, v]) => `<button class="${S.tab === k ? 'on' : ''}" onclick="go('${k}')">${svg(TABI[k])}<span>${v}</span></button>`).join('')}</nav>`;
+  <nav class="tabs">${tabs.map(([k, v]) => `<button id="nav-${k}" class="${S.tab === k ? 'on' : ''}${k === 'mag' && S.magUnseen > 0 ? ' has-new' : ''}" onclick="go('${k}')">${svg(TABI[k])}<span>${v}</span></button>`).join('')}</nav>`;
   renderDrawer();
   $('#main').innerHTML = loaderHtml();
-  ({submit: submitView, board: boardView, hist: histView, profile: profileView, admin: adminView, chat: groupChatView, pm: chatView, achieve: achieveView, settings: settingsView})[S.tab]();
+  ({submit: submitView, board: boardView, hist: histView, profile: profileView, admin: adminView, chat: groupChatView, pm: chatView, achieve: achieveView, settings: settingsView, mag: magView})[S.tab]();
+  magNav();
 }
-function go(k) { clearInterval(S.gTimer); clearInterval(S.cdTimer); S.tab = k; if (k !== 'profile') S.viewId = null; if (k === 'admin') { S.adminSub = null; S.blogSub = null; S.blogEdit = null; } S.edit = null; render(); }
+function go(k) { clearInterval(S.gTimer); clearInterval(S.cdTimer); S.tab = k; if (k !== 'profile') S.viewId = null; if (k === 'admin') { S.adminSub = null; S.blogSub = null; S.blogEdit = null; }
+  if (k === 'mag') S.magSub = null; S.edit = null; render(); }
 function openProfile(id) { S.viewId = id; go('profile'); }
 
 /* ---------- ثبت امروز ---------- */
@@ -1308,7 +1340,7 @@ const ADM = [
   {k: 'ch', t: 'چالش‌ها و سطح‌ها', d: 'تعریف چالش و امتیاز', c: '#7c5cc4', i: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'},
   {k: 'cat', t: 'دسته‌ها', d: 'نام، رنگ و آیکون', c: '#d1537f', i: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'},
   {k: 'fld', t: 'فیلدهای پروفایل', d: 'اجباری و قابل مشاهده', c: '#2a9d8f', i: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'},
-  {k: 'blog', t: 'بلاگ', d: 'مقاله و صفحه محتوا', c: '#d98a2b', i: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'},
+  {k: 'blog', t: 'مجله', d: 'مطالب و دسته‌بندی‌ها', c: '#d98a2b', i: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'},
   {k: 'set', t: 'تنظیمات لیگ', d: 'نام، پاداش، رنگ و لوگو', c: '#6b7a72', i: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'}];
 const admHead = title => `<div class="admhead"><h2>${title}</h2><button class="backarr" type="button" onclick="adminHub()" aria-label="بازگشت">${svg('<path d="M15 6l-6 6 6 6"/>', 'currentColor', 18)}</button></div>`;
 const admPage = (title, html) => { $('#main').innerHTML = admHead(title) + html; };
@@ -1602,7 +1634,7 @@ function renderDrawer() {
     ${item('chat', 'پیام‌ها', "drawerGo('pm')", member)}
     ${item('leagues', 'لیگ‌ها', "drawerGo('wsList')")}
     ${item('logout', 'خروج از حساب', 'logout()', true, 'danger')}
-    <div class="drw-ver">نسخه ۶.۲</div>`;
+    <div class="drw-ver">نسخه ۶.۳</div>`;
 }
 function drawerGo(k) {
   closeDrawer();
@@ -1818,7 +1850,7 @@ async function savePlan() {
   notify('برنامه‌ی هفته ذخیره شد ✅'); reload();
 }
 
-/* ---------- بلاگ ---------- */
+/* ---------- مجله (مطالب) ---------- */
 const BL_EMBED = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/[\w-]{11}|www\.youtube\.com\/embed\/[\w-]{11}|player\.vimeo\.com\/video\/\d+|www\.aparat\.com\/video\/video\/embed\/videohash\/\w+\/vt\/frame)$/;
 const BL_RATIOS = [['16/9', '۱۶:۹ افقی'], ['4/3', '۴:۳'], ['1/1', '۱:۱ مربع'], ['9/16', '۹:۱۶ عمودی'], ['21/9', '۲۱:۹ سینمایی']];
 const BL_AL = ['left', 'center', 'right'];
@@ -2092,40 +2124,46 @@ function blMediaApply() {
 function blMediaDel() { if (blFigEdit) blFigEdit.remove(); closeModal(); blEnsureTail(); blEmptyCheck(); }
 function blMediaAsText() { const u = $('#md_u').value; closeModal(); blRestore(); document.execCommand('insertText', false, u); }
 
-// ---- صفحه‌های مدیریت بلاگ ----
-const blogPage = (title, html, back = 'blogHub()') => { $('#main').innerHTML = `<div class="admhead"><h2>${title}</h2><button class="backarr" type="button" onclick="${back}" aria-label="بازگشت">${svg('<path d="M15 6l-6 6 6 6"/>', 'currentColor', 18)}</button></div>` + html; };
+// ---- صفحه‌های مدیریت مجله ----
+const blogPage = (title, html, back = 'blogHub()') => { $('#main').innerHTML = magHead(title, back) + html; };
 const blogHub = () => { S.blogSub = null; S.blogEdit = null; adminView(); };
 const openBlog = k => { S.blogSub = k; S.blogEdit = null; adminView(); };
-const blogNew = () => { S.blogEdit = {id: null, status: 'draft', token: null, title: '', content: '', summary: '', cover: '', date: S.today}; S.blogSub = 'new'; adminView(); };
+const blogNew = () => { S.blogEdit = {id: null, status: 'draft', token: null, title: '', content: '', summary: '', cover: '', date: S.today, cats: [], active: true}; S.blogSub = 'new'; adminView(); };
 async function blogOpen(id) {
   const {data, error} = await sb.rpc('blog_get', {p_id: id});
-  if (error || !data) return notify(error ? error.message : 'بلاگ پیدا نشد', false);
+  if (error || !data) return notify(error ? error.message : 'مطلب پیدا نشد', false);
   S.blogEdit = {id: data.id, status: data.status, token: data.token, title: data.title === 'بدون عنوان' ? '' : data.title, content: data.content || '',
-    summary: data.summary || '', cover: data.cover || '', date: data.display_date};
+    summary: data.summary || '', cover: data.cover || '', date: data.display_date, cats: data.cats || [], active: data.is_active !== false};
   S.blogSub = 'edit'; adminView(); window.scrollTo(0, 0);
 }
 async function admBlog() {
   const sub = S.blogSub;
+  if (sub === 'cats') return blogCatsView();
   if (sub === 'pub') return blogListView('published');
   if (sub === 'draft') return blogListView('draft');
   if (sub === 'new' || sub === 'edit') return blogEditor();
   const {data} = await sb.rpc('blog_counts', {p_ws: S.wid}); const c = data || {};
   const tile = (k, t, d, col, ic, n) => `<button class="tile" onclick="${k}"><span class="tico" style="background:${col}22;color:${col}">${svg(ic, col, 26)}</span><b>${t}</b><span class="mu">${d}</span>${n ? `<span class="bdg">${fa(n)}</span>` : ''}</button>`;
-  admPage('بلاگ', `<div class="tiles">
-    ${tile("openBlog('pub')", 'منتشر شده‌ها', 'صفحه‌های عمومی', '#2f9e6b', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', c.published)}
+  admPage('مجله', `<div class="tiles">
+    ${tile("openBlog('cats')", 'دسته‌بندی مطالب', 'ایجاد و ویرایش دسته‌ها', '#d1537f', '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1"/>', 0)}
+    ${tile("openBlog('pub')", 'منتشر شده‌ها', 'مطالب منتشرشده', '#2f9e6b', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', c.published)}
     ${tile("openBlog('draft')", 'پیش‌نویس‌ها', 'هنوز منتشر نشده', '#d98a2b', '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', c.draft)}
-    ${tile('blogNew()', 'ایجاد بلاگ', 'نوشتن صفحه جدید', '#7c5cc4', '<path d="M12 5v14M5 12h14"/>', 0)}</div>`);
+    ${tile('blogNew()', 'ایجاد مطلب', 'نوشتن مطلب جدید', '#7c5cc4', '<path d="M12 5v14M5 12h14"/>', 0)}</div>`);
 }
 async function blogListView(status) {
   const {data, error} = await sb.rpc('blog_list', {p_ws: S.wid, p_status: status});
-  if (error) return blogPage('بلاگ', `<div class="msg err">${esc(error.message)}</div>`);
+  if (error) return blogPage('مجله', `<div class="msg err">${esc(error.message)}</div>`);
   const pub = status === 'published', arr = data || [];
   const card = p => {
-    const link = p.token ? blLink(p.token) : '';
+    const link = p.token ? blLink(p.token) : '', off = p.is_active === false;
     const cov = p.cover && /^https?:\/\//i.test(p.cover) ? `<img class="bl-cov" src="${esc(p.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
-    return `<div class="c bl-card">${cov}<b>${esc(p.title)}</b>
-      <div class="mu">${fd(p.display_date, {day: 'numeric', month: 'long', year: 'numeric'})}${pub ? ` · ${fa(p.views)} بازدید` : ''}</div>
+    const cats = (p.cats || []).map(t => `<span class="chip">${esc(t)}</span>`).join('');
+    const stats = [pub ? `${fa(p.views)} بازدید` : '', p.rating_count ? `★ ${fa(p.rating_avg)} (${fa(p.rating_count)} رأی)` : '', p.comments ? `${fa(p.comments)} نظر` : ''].filter(Boolean).join(' · ');
+    return `<div class="c bl-card${off ? ' bl-off' : ''}">${cov}<div class="row nob" style="padding:0"><b>${esc(p.title)}</b>${off ? '<span class="tag">غیرفعال</span>' : ''}</div>
+      <div class="mu">${fd(p.display_date, {day: 'numeric', month: 'long', year: 'numeric'})}${stats ? ' · ' + stats : ''}</div>
+      ${cats ? `<div style="margin-top:4px">${cats}</div>` : '<div class="mu">بدون دسته‌بندی؛ در مجله نمایش داده نمی‌شود</div>'}
       ${p.summary ? `<div class="mu">${esc(p.summary)}</div>` : ''}
+      <div class="row nob" style="padding:6px 0 0"><span class="mu">فعال (نمایش داده شود)</span>${swHtml('ba_' + p.id, !off, `blogActive('${p.id}', this.checked)`)}</div>
       <div class="bl-act"><button class="small" onclick="blogOpen('${p.id}')">ویرایش</button>
       ${pub ? `<button class="small" onclick="window.open('${link}','_blank')">مشاهده</button><button class="small" onclick="blCopy('${link}')">کپی لینک</button>
         <button class="small" data-b onclick="blogStatus('${p.id}','draft')">توقف انتشار</button>`
@@ -2133,16 +2171,20 @@ async function blogListView(status) {
       <button class="small danger" onclick="blogDel('${p.id}')">حذف</button></div></div>`;
   };
   blogPage(pub ? 'منتشر شده‌ها' : 'پیش‌نویس‌ها', arr.length ? arr.map(card).join('')
-    : `<div class="c mu">${pub ? 'هنوز بلاگی منتشر نشده است.' : 'پیش‌نویسی وجود ندارد.'}</div><button class="p big" onclick="blogNew()">ایجاد بلاگ</button>`);
+    : `<div class="c mu">${pub ? 'هنوز مطلبی منتشر نشده است.' : 'پیش‌نویسی وجود ندارد.'}</div><button class="p big" onclick="blogNew()">ایجاد مطلب</button>`);
+}
+async function blogActive(id, on) {
+  const {error} = await sb.rpc('blog_set_active', {p_id: id, p_active: !!on});
+  notify(error ? error.message : on ? 'مطلب فعال شد' : 'مطلب غیرفعال شد و نمایش داده نمی‌شود', !error); adminView();
 }
 async function blogStatus(id, st) {
   const {error} = await sb.rpc('blog_set_status', {p_id: id, p_status: st});
   notify(error ? error.message : st === 'published' ? 'منتشر شد ✅' : 'انتشار متوقف شد و به پیش‌نویس‌ها رفت', !error); adminView();
 }
 async function blogDel(id) {
-  if (!confirm('این بلاگ برای همیشه حذف شود؟ لینک عمومی آن هم از کار می‌افتد.')) return;
+  if (!confirm('این مطلب برای همیشه حذف شود؟ لینک عمومی آن هم از کار می‌افتد.')) return;
   const {error} = await sb.rpc('blog_delete', {p_id: id});
-  notify(error ? error.message : 'بلاگ حذف شد', !error); adminView();
+  notify(error ? error.message : 'مطلب حذف شد', !error); adminView();
 }
 async function blCopy(t) {
   try { await navigator.clipboard.writeText(t); notify('لینک کپی شد ✅'); }
@@ -2154,21 +2196,27 @@ async function blCopy(t) {
 }
 const blShare = (t, u) => navigator.share ? navigator.share({title: t, url: u}).catch(() => {}) : blCopy(u);
 
-function blogEditor() {
-  const e = S.blogEdit || (S.blogEdit = {id: null, status: 'draft', token: null, title: '', content: '', summary: '', cover: '', date: S.today});
+async function blogEditor() {
+  const e = S.blogEdit || (S.blogEdit = {id: null, status: 'draft', token: null, title: '', content: '', summary: '', cover: '', date: S.today, cats: [], active: true});
+  const {data: cl} = await sb.rpc('blog_cat_list', {p_ws: S.wid}); const cats = cl || [];
   const pubd = e.status === 'published', y = toJal(S.today).y, ey = toJal(e.date).y;
   const link = pubd && e.token ? blLink(e.token) : '';
-  blogPage(e.id ? 'ویرایش بلاگ' : 'ایجاد بلاگ', `
-  <div class="c"><input id="bl_title" class="bl-title" placeholder="عنوان صفحه" maxlength="200" value="${esc(e.title)}">
+  blogPage(e.id ? 'ویرایش مطلب' : 'ایجاد مطلب', `
+  <div class="c"><input id="bl_title" class="bl-title" placeholder="عنوان مطلب" maxlength="200" value="${esc(e.title)}">
     <div class="row nob" style="margin-top:6px"><span class="mu">تاریخ آخرین به‌روزرسانی</span><button class="small" onclick="blToday()">امروز</button></div>
     ${jdSel('bl_d', Math.min(y - 5, ey), Math.max(y + 1, ey), y, e.date)}</div>
   <div class="c"><div class="bl-tools">${blTools()}</div>
     <div class="bl-edwrap"><div id="bl_ed" class="bled pb" contenteditable="true" dir="rtl" data-ph="متن را اینجا بنویسید…"></div></div></div>
+  <div class="c"><h3>دسته‌بندی</h3>
+    ${cats.length ? `<div class="bl-picks">${cats.map(c => `<label class="bl-pick"><input type="checkbox" class="bl-cat" value="${c.id}" ${(e.cats || []).includes(c.id) ? 'checked' : ''}><span>${esc(c.title)}${c.is_active ? '' : ' (غیرفعال)'}</span></label>`).join('')}</div>
+      <p class="mu" style="margin:4px 0 0">یک مطلب را می‌توانید در چند دسته‌بندی قرار دهید.</p>`
+      : '<p class="mu" style="margin:0">هنوز دسته‌بندی‌ای نساخته‌اید. از بخش «دسته‌بندی مطالب» در مجله بسازید؛ مطلب بدون دسته‌بندی در مجله نمایش داده نمی‌شود.</p>'}
+    <div class="row" style="margin-top:8px"><span>مطلب فعال باشد (نمایش داده شود)</span>${swHtml('bl_act', e.active !== false)}</div></div>
   <div class="c"><h3>تنظیمات بیشتر</h3>
     <label class="mu">تصویر شاخص (لینک، اختیاری)<input id="bl_cover" dir="ltr" placeholder="https://…" value="${esc(e.cover)}"></label>
     <label class="mu" style="display:block;margin-top:8px">خلاصه کوتاه (اختیاری)<textarea id="bl_sum" rows="2" maxlength="300">${esc(e.summary)}</textarea></label></div>
   ${link ? `<div class="c"><h3>لینک اشتراک‌گذاری</h3><div class="linkbox"><input readonly dir="ltr" value="${esc(link)}" onclick="this.select()">
-    <button class="small" onclick="blCopy('${link}')">کپی</button><button class="small" onclick="blShare(${esc(JSON.stringify(e.title || 'بلاگ'))},'${link}')">ارسال</button>
+    <button class="small" onclick="blCopy('${link}')">کپی</button><button class="small" onclick="blShare(${esc(JSON.stringify(e.title || 'مطلب'))},'${link}')">ارسال</button>
     <button class="small" onclick="window.open('${link}','_blank')">مشاهده</button></div><p class="mu">هرکس این لینک را داشته باشد، بدون ورود می‌تواند صفحه را ببیند.</p></div>` : ''}
   <div class="bl-act" style="margin:10px 0">
     ${pubd ? `<button class="p big" onclick="blogSave('keep')">ذخیره تغییرات</button><button class="big" data-b onclick="blogSave('draft')">توقف انتشار</button>`
@@ -2191,21 +2239,23 @@ function blPreview() {
 async function blogSave(mode) {
   const e = S.blogEdit, title = $('#bl_title').value.trim(), html = blGetHtml();
   if (mode === 'publish' && !title) return notify('برای انتشار، عنوان را وارد کنید', false);
-  if (mode === 'publish' && blIsEmpty(html)) return notify('متن بلاگ خالی است', false);
+  if (mode === 'publish' && blIsEmpty(html)) return notify('متن مطلب خالی است', false);
   const cover = $('#bl_cover').value.trim() || null;
   if (cover && !/^https?:\/\/\S+$/i.test(cover)) return notify('لینک تصویر شاخص معتبر نیست', false);
   const date = jdRead('bl_d'); if (!date) return notify('تاریخ معتبر نیست', false);
+  const cats = [...document.querySelectorAll('.bl-cat:checked')].map(i => i.value);
   const prev = e.status;
   const {data, error} = await sb.rpc('blog_save', {p_ws: S.wid, p_id: e.id, p_title: title, p_content: html, p_summary: $('#bl_sum').value.trim() || null,
-    p_cover: cover, p_date: date, p_publish: mode});
+    p_cover: cover, p_date: date, p_publish: mode, p_cats: cats, p_active: $('#bl_act').checked});
   if (error) return notify(error.message, false);
-  e.id = data.id; e.status = data.status; e.token = data.token;
-  if (mode === 'publish') { notify('منتشر شد ✅ لینک اشتراک‌گذاری پایین صفحه است'); await blogOpen(e.id); window.scrollTo(0, document.body.scrollHeight); }
+  e.id = data.id; e.status = data.status; e.token = data.token; e.cats = cats; e.active = data.is_active;
+  const note = cats.length ? '' : ' (بدون دسته‌بندی؛ در مجله نمایش داده نمی‌شود)';
+  if (mode === 'publish') { notify('منتشر شد ✅ لینک اشتراک‌گذاری پایین صفحه است' + note); await blogOpen(e.id); window.scrollTo(0, document.body.scrollHeight); }
   else if (prev !== data.status) { notify('انتشار متوقف شد و در پیش‌نویس‌ها ذخیره شد'); await blogOpen(e.id); }
-  else notify(mode === 'keep' ? 'تغییرات ذخیره شد ✅' : 'پیش‌نویس ذخیره شد ✅');
+  else notify((mode === 'keep' ? 'تغییرات ذخیره شد ✅' : 'پیش‌نویس ذخیره شد ✅') + (mode === 'keep' ? note : ''));
 }
 
-// ---- صفحهٔ عمومی بلاگ (بدون ورود) ----
+// ---- صفحهٔ عمومی مطلب (بدون ورود) ----
 async function publicPostView(token) {
   const {data: p, error} = await sb.rpc('get_public_post', {p_token: token});
   if (error || !p) {
@@ -2220,15 +2270,196 @@ async function publicPostView(token) {
   md.content = p.summary || p.title;
   const url = location.href.split('#')[0];
   const cov = p.cover && /^https?:\/\//i.test(p.cover) ? `<img class="pub-cov" src="${esc(p.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+  const rate = p.rating_count ? `<div style="display:flex;align-items:center;gap:8px;margin-top:6px">${magStars(p.rating_avg, 20)}<span class="mu">${fa(p.rating_avg)} از ۵ (${fa(p.rating_count)} رأی)</span></div>` : '';
   $('#app').innerHTML = `<div class="pub-h">${logo(38, p.logo)}<span>${esc(p.ws_name)}</span></div>
     <article class="c">${cov}<h1 class="pub-t">${esc(p.title)}</h1>
     <div class="mu">آخرین به‌روزرسانی: ${fd(p.display_date, {day: 'numeric', month: 'long', year: 'numeric'})} · ${fa(p.views)} بازدید</div>
-    <div id="pub_body" class="pb" style="margin-top:10px"></div></article>
+    <div id="pub_body" class="pb" style="margin-top:10px"></div>${rate}
+    <p class="mu" style="margin:10px 0 0">برای ثبت امتیاز و نظر، وارد چالشکده شوید و این مطلب را از بخش «مجله» باز کنید.</p></article>
     <div class="c bl-act" style="margin:10px 0"><button class="small" id="pub_copy">کپی لینک</button><button class="small" id="pub_share">اشتراک‌گذاری</button></div>
     <p class="mu" style="text-align:center">این صفحه با <a class="lnk" href="${esc(location.pathname)}">چالشکده</a> ساخته شده است.</p>`;
   blRender($('#pub_body'), p.content);
   $('#pub_copy').onclick = () => blCopy(url);
   $('#pub_share').onclick = () => blShare(p.title, url);
+}
+
+
+/* ---------- ابزارهای مشترک مجله ---------- */
+const magHead = (title, back) => `<div class="admhead"><h2>${title}</h2><button class="backarr" type="button" onclick="${back}" aria-label="بازگشت">${svg('<path d="M15 6l-6 6 6 6"/>', 'currentColor', 18)}</button></div>`;
+const magStar = (on, n = 22) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="${on ? '#f5a623' : 'none'}" stroke="${on ? '#f5a623' : '#9aa6bf'}" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>`;
+const magStars = (avg, n = 18) => [1, 2, 3, 4, 5].map(i => magStar(i <= Math.round(+avg || 0), n)).join('');
+const blFaDate = iso => new Date(iso).toLocaleDateString('fa-IR-u-ca-persian', {timeZone: 'Asia/Tehran', day: 'numeric', month: 'long', year: 'numeric'});
+
+// ---- فشرده‌سازی تصویر دسته‌بندی: برش مربعی از مرکز + کاهش پیاپی اندازه/کیفیت (هدف: حدود ۱۰ کیلوبایت) ----
+async function blSquare(file) {
+  const img = await new Promise((res, rej) => {
+    const r = new FileReader(); r.onerror = rej;
+    r.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => res(im); im.src = r.result; };
+    r.readAsDataURL(file);
+  });
+  const side = Math.min(img.width, img.height), sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+  let url = '';
+  for (const [size, q] of [[256, .72], [224, .62], [192, .52], [160, .45], [128, .38], [96, .32]]) {
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, size, size);
+    cx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+    url = c.toDataURL('image/webp', q);
+    if (!url.startsWith('data:image/webp')) url = c.toDataURL('image/jpeg', q); // مرورگرهایی که webp نمی‌سازند
+    if (url.length <= 14000) break; // حدود ۱۰ کیلوبایت
+  }
+  return url;
+}
+
+/* ---------- مدیریت دسته‌بندی مطالب (ادمین) ---------- */
+async function blogCatsView() {
+  const {data, error} = await sb.rpc('blog_cat_list', {p_ws: S.wid});
+  if (error) return blogPage('دسته‌بندی مطالب', `<div class="msg err">${esc(error.message)}</div>`);
+  S.blogCatList = data || [];
+  const rows = S.blogCatList.map(c => `<div class="c bl-catrow${c.is_active ? '' : ' bl-off'}">
+    <div class="row nob" style="padding:0;gap:12px;justify-content:flex-start">
+      ${c.image ? `<img class="bl-catimg" src="${esc(c.image)}" alt="">` : '<span class="bl-catimg"></span>'}
+      <div style="flex:1;min-width:0"><b>${esc(c.title)}</b><div class="mu">${fa(c.posts)} مطلب${c.is_active ? '' : ' · غیرفعال'}</div></div>
+      ${swHtml('ca_' + c.id, c.is_active, `blogCatToggle('${c.id}', this.checked)`)}</div>
+    <div class="bl-act"><button class="small" onclick="blogCatForm('${c.id}')">ویرایش</button><button class="small danger" onclick="blogCatDel('${c.id}')">حذف</button></div></div>`).join('');
+  blogPage('دسته‌بندی مطالب', `<div class="c"><p class="mu" style="margin:0">دسته‌بندی غیرفعال از مجله پنهان می‌شود و مطالب آن هم دیده نمی‌شوند؛ مگر اینکه مطلب در دسته‌ی فعال دیگری هم باشد.</p></div>`
+    + (rows || '<div class="c mu">هنوز دسته‌بندی‌ای نساخته‌اید.</div>') + `<button class="p big" onclick="blogCatForm()">دسته‌بندی جدید</button>`);
+}
+function blogCatForm(id) {
+  const c = id ? S.blogCatList.find(x => x.id === id) : null; S.catImg = null;
+  openModal(`<h3>${c ? 'ویرایش دسته‌بندی' : 'دسته‌بندی جدید'}</h3>
+    <label class="mu">عنوان دسته‌بندی<input id="cat_t" maxlength="60" value="${esc(c ? c.title : '')}"></label>
+    <div class="mu" style="margin-top:10px">تصویر مربعی</div>
+    <div class="row nob" style="justify-content:flex-start;gap:12px">
+      <img id="cat_prev" class="bl-catimg big" src="${c && c.image ? esc(c.image) : 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="">
+      <div>${fileBtn('cat_f', c ? 'تغییر تصویر' : 'انتخاب تصویر', 'catPick()')}<div class="mu" id="cat_sz" style="margin-top:6px"></div></div></div>
+    <p class="mu">تصویر خودکار مربعی بریده می‌شود و تا حدود ۱۰ کیلوبایت فشرده می‌شود.</p>
+    <div class="row"><span>فعال</span>${swHtml('cat_a', c ? c.is_active : true)}</div>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="p" style="flex:1" onclick="blogCatSave('${id || ''}')">ذخیره</button><button class="ghost2" onclick="closeModal()">انصراف</button></div>`);
+}
+async function catPick() {
+  const f = $('#cat_f').files[0]; if (!f) return;
+  try {
+    S.catImg = await blSquare(f);
+    $('#cat_prev').src = S.catImg;
+    $('#cat_sz').textContent = `حجم بعد از فشرده‌سازی: ${fa(Math.max(1, Math.round(S.catImg.length * 0.75 / 1024)))} کیلوبایت`;
+  } catch (e) { S.catImg = null; notify('تصویر خوانده نشد؛ یک عکس دیگر انتخاب کنید', false); }
+}
+async function blogCatSave(id) {
+  const t = $('#cat_t').value.trim();
+  if (!t) return notify('عنوان دسته‌بندی را وارد کنید', false);
+  if (!id && !S.catImg) return notify('تصویر مربعی دسته‌بندی را انتخاب کنید', false);
+  const {error} = await sb.rpc('blog_cat_save', {p_ws: S.wid, p_id: id || null, p_title: t, p_image: S.catImg || null, p_active: $('#cat_a').checked});
+  if (error) return notify(error.message, false);
+  S.catImg = null; closeModal(); notify('دسته‌بندی ذخیره شد ✅'); adminView();
+}
+async function blogCatToggle(id, on) {
+  const c = S.blogCatList.find(x => x.id === id); if (!c) return;
+  const {error} = await sb.rpc('blog_cat_save', {p_ws: S.wid, p_id: id, p_title: c.title, p_image: null, p_active: on});
+  notify(error ? error.message : on ? 'دسته‌بندی فعال شد' : 'دسته‌بندی غیرفعال شد و از مجله پنهان است', !error); adminView();
+}
+async function blogCatDel(id) {
+  if (!confirm('این دسته‌بندی حذف شود؟ خود مطالب حذف نمی‌شوند و فقط از این دسته خارج می‌شوند.')) return;
+  const {error} = await sb.rpc('blog_cat_delete', {p_id: id});
+  notify(error ? error.message : 'دسته‌بندی حذف شد', !error); adminView();
+}
+
+/* ---------- مجله (اعضا) ---------- */
+function magNavPaint() { const b = document.getElementById('nav-mag'); if (b) b.classList.toggle('has-new', (S.magUnseen || 0) > 0); }
+async function magNav(force) {
+  if (S.mode !== 'member' || !S.wid) return;
+  if (!force && Date.now() - (S.magAt || 0) < 20000) return;
+  S.magAt = Date.now();
+  const {data} = await sb.rpc('mag_unseen_count', {p_ws: S.wid});
+  S.magUnseen = +data || 0; magNavPaint();
+}
+function magView() {
+  if (S.magSub === 'post') return magPostView();
+  if (S.magSub === 'cat') return magCatView();
+  return magHome();
+}
+const magGone = sub => S.tab !== 'mag' || (S.magSub || null) !== sub;
+async function magHome() {
+  const m = $('#main');
+  const {data, error} = await sb.rpc('mag_summary', {p_ws: S.wid});
+  if (magGone(null)) return;
+  if (error) return m.innerHTML = `<div class="c msg err">${esc(error.message)}</div>`;
+  const cats = data.categories || [];
+  S.magUnseen = +data.unseen_total || 0; S.magAt = Date.now(); magNavPaint();
+  m.innerHTML = `<div class="c"><h3 style="margin:0">مجله</h3><p class="mu" style="margin:4px 0 0">مطالب آموزشی و خواندنی لیگ</p></div>`
+    + (cats.length ? `<div class="tiles">${cats.map(c => `<button class="tile mcat" onclick="magCat('${c.id}')">
+        ${c.image ? `<img class="mimg" src="${esc(c.image)}" alt="">` : ''}<b>${esc(c.title)}</b><span class="mu">${fa(c.total)} مطلب</span>${c.unseen ? `<span class="bdg">${fa(c.unseen)}</span>` : ''}</button>`).join('')}</div>`
+      : '<div class="c mu">هنوز مطلبی در مجله منتشر نشده است.</div>');
+}
+function magCat(id) { S.magSub = 'cat'; S.magCat = id; S.magPost = null; window.scrollTo(0, 0); magView(); }
+const magRow = (p, fb) => {
+  const img = p.cover && /^https?:\/\//i.test(p.cover) ? p.cover : '';
+  const th = img ? `<img class="mthumb" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`
+    : fb ? `<img class="mthumb" src="${esc(fb)}" alt="">` : '<span class="mthumb"></span>';
+  return `<button class="mrow${p.unseen ? ' new' : ''}" onclick="magOpen('${p.id}')">${th}<span class="mbody">
+    <span class="mtitle">${esc(p.title)}${p.unseen ? '<i class="mnew">جدید</i>' : ''}</span>${p.summary ? `<span class="msum">${esc(p.summary)}</span>` : ''}
+    <span class="mmeta">${fd(p.display_date, {day: 'numeric', month: 'long', year: 'numeric'})}${p.rating_count ? ` · ★ ${fa(p.rating_avg)}` : ''}</span></span></button>`;
+};
+async function magCatView() {
+  const m = $('#main'); m.innerHTML = loaderHtml();
+  const {data, error} = await sb.rpc('mag_posts', {p_ws: S.wid, p_cat: S.magCat});
+  if (magGone('cat')) return;
+  if (error || !data) return m.innerHTML = magHead('مجله', 'magBack()') + `<div class="c msg err">${esc(error ? error.message : 'دسته‌بندی پیدا نشد')}</div>`;
+  const cat = data.category, posts = data.posts || [];
+  m.innerHTML = magHead(esc(cat.title), 'magBack()') + (posts.length ? posts.map(p => magRow(p, cat.image)).join('') : '<div class="c mu">هنوز مطلبی در این دسته‌بندی نیست.</div>');
+}
+function magOpen(id) { S.magSub = 'post'; S.magPostId = id; window.scrollTo(0, 0); magView(); }
+function magBack() {
+  S.magSub = S.magSub === 'post' && S.magCat ? 'cat' : null;
+  window.scrollTo(0, 0); magView(); magNav(true);
+}
+async function magPostView() {
+  const m = $('#main'); m.innerHTML = loaderHtml();
+  const {data: p, error} = await sb.rpc('mag_post', {p_id: S.magPostId});
+  if (magGone('post')) return;
+  if (error || !p) return m.innerHTML = magHead('مجله', 'magBack()') + `<div class="c msg err">${esc(error ? error.message : 'مطلب پیدا نشد')}</div>`;
+  S.magPost = p; magNav(true);
+  const cov = p.cover && /^https?:\/\//i.test(p.cover) ? `<img class="pub-cov" src="${esc(p.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+  m.innerHTML = magHead('مجله', 'magBack()') + `<article class="c">${cov}<h1 class="pub-t">${esc(p.title)}</h1>
+    <div class="mu">${fd(p.display_date, {day: 'numeric', month: 'long', year: 'numeric'})}</div><div id="mag_body" class="pb" style="margin-top:10px"></div></article>
+    <div class="c" id="mag_rate"></div><div class="c" id="mag_cm"></div>`;
+  blRender($('#mag_body'), p.content); magRatePaint(); magCommentsPaint();
+}
+function magRatePaint() {
+  const p = S.magPost, my = p.my_rating || 0, box = $('#mag_rate'); if (!box) return;
+  box.innerHTML = `<h3>امتیاز شما به این مطلب</h3>
+    <div class="stars" role="group" aria-label="امتیاز">${[1, 2, 3, 4, 5].map(i => `<button type="button" class="star" aria-label="${fa(i)} ستاره" onclick="magRate(${i})">${magStar(i <= my, 36)}</button>`).join('')}</div>
+    <div class="mu">${p.rating_count ? `میانگین ${fa(p.rating_avg)} از ۵ (${fa(p.rating_count)} رأی)` : 'هنوز رأیی ثبت نشده است؛ اولین نفر باشید'}</div>`;
+}
+async function magRate(n) {
+  const {data, error} = await sb.rpc('mag_rate', {p_id: S.magPost.id, p_stars: n});
+  if (error) return notify(error.message, false);
+  Object.assign(S.magPost, {rating_avg: data.rating_avg, rating_count: data.rating_count, my_rating: data.my_rating});
+  magRatePaint(); notify('امتیاز شما ثبت شد ✅');
+}
+function magCommentsPaint() {
+  const p = S.magPost, list = p.comments || [], box = $('#mag_cm'); if (!box) return;
+  const keep = $('#cm_t') ? $('#cm_t').value : '';
+  box.innerHTML = `<h3>نظرات (${fa(list.length)})</h3>
+    <textarea id="cm_t" rows="3" maxlength="1000" placeholder="نظر خود را بنویسید…"></textarea>
+    <button class="p big" style="margin-top:8px" onclick="magSendComment()">ثبت نظر</button>
+    <div style="margin-top:10px">${list.length ? list.map(c => `<div class="cm"><div class="row nob" style="padding:0"><b>${esc(c.author)}</b><span class="mu">${blFaDate(c.created_at)}</span></div>
+      <div class="cmb">${esc(c.body)}</div>${c.mine || p.is_admin ? `<button class="small danger" onclick="magDelComment('${c.id}')">حذف</button>` : ''}</div>`).join('')
+      : '<div class="mu">هنوز نظری ثبت نشده است.</div>'}</div>`;
+  $('#cm_t').value = keep;
+}
+async function magSendComment() {
+  const t = $('#cm_t').value.trim();
+  if (!t) return notify('متن نظر را بنویسید', false);
+  const {data, error} = await sb.rpc('mag_comment', {p_id: S.magPost.id, p_body: t});
+  if (error) return notify(error.message, false);
+  S.magPost.comments = [data, ...(S.magPost.comments || [])]; $('#cm_t').value = '';
+  magCommentsPaint(); notify('نظر شما ثبت شد ✅');
+}
+async function magDelComment(id) {
+  if (!confirm('این نظر حذف شود؟')) return;
+  const {error} = await sb.rpc('blog_comment_delete', {p_id: id});
+  if (error) return notify(error.message, false);
+  S.magPost.comments = (S.magPost.comments || []).filter(c => c.id !== id); magCommentsPaint(); notify('نظر حذف شد');
 }
 
 boot().catch(e => showFatal(e.message || String(e)));
