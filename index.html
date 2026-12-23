@@ -1634,7 +1634,7 @@ function renderDrawer() {
     ${item('chat', 'پیام‌ها', "drawerGo('pm')", member)}
     ${item('leagues', 'لیگ‌ها', "drawerGo('wsList')")}
     ${item('logout', 'خروج از حساب', 'logout()', true, 'danger')}
-    <div class="drw-ver">نسخه ۶.۳</div>`;
+    <div class="drw-ver">نسخه ۶.۴</div>`;
 }
 function drawerGo(k) {
   closeDrawer();
@@ -1851,7 +1851,7 @@ async function savePlan() {
 }
 
 /* ---------- مجله (مطالب) ---------- */
-const BL_EMBED = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/[\w-]{11}|www\.youtube\.com\/embed\/[\w-]{11}|player\.vimeo\.com\/video\/\d+|www\.aparat\.com\/video\/video\/embed\/videohash\/\w+\/vt\/frame)$/;
+const BL_EMBED = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/[\w-]{11}|www\.youtube\.com\/embed\/[\w-]{11}|player\.vimeo\.com\/video\/\d+|tenor\.com\/embed\/\d+|www\.aparat\.com\/video\/video\/embed\/videohash\/\w+\/vt\/frame)$/;
 const BL_RATIOS = [['16/9', '۱۶:۹ افقی'], ['4/3', '۴:۳'], ['1/1', '۱:۱ مربع'], ['9/16', '۹:۱۶ عمودی'], ['21/9', '۲۱:۹ سینمایی']];
 const BL_AL = ['left', 'center', 'right'];
 const BL_COLORS = ['#c0392b', '#e67e22', '#d4a017', '#2f9e6b', '#2980b9', '#8e44ad', '#d1537f', '#6b7a72'];
@@ -1867,11 +1867,15 @@ function blParseUrl(u, force) {
   if (m = u.match(/youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)([\w-]{11})|youtu\.be\/([\w-]{11})/)) return {t: 'embed', src: 'https://www.youtube-nocookie.com/embed/' + (m[1] || m[2])};
   if (m = u.match(/aparat\.com\/(?:v|video\/video\/embed\/videohash)\/(\w+)/)) return {t: 'embed', src: 'https://www.aparat.com/video/video/embed/videohash/' + m[1] + '/vt/frame'};
   if (m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/)) return {t: 'embed', src: 'https://player.vimeo.com/video/' + m[1]};
+  // گیف: صفحه‌ی Giphy ← فایل مستقیم گیف؛ صفحه‌ی Tenor ← قاب پخش؛ gifv ایمگر ← ویدئوی mp4
+  if (m = u.match(/^https?:\/\/(?:www\.)?giphy\.com\/(?:gifs|stickers|embed)\/(?:[^\/?#]*-)?([A-Za-z0-9]+)(?:[\/?#]|$)/i)) return {t: 'img', src: 'https://media.giphy.com/media/' + m[1] + '/giphy.gif'};
+  if (m = u.match(/^https?:\/\/(?:www\.)?tenor\.com\/(?:[a-z]{2}(?:-[A-Za-z]{2})?\/)?view\/[^?#]*-(\d+)(?:[?#]|$)/i)) return {t: 'embed', src: 'https://tenor.com/embed/' + m[1]};
+  if (m = u.match(/^https?:\/\/i\.imgur\.com\/(\w+)\.gifv(?:[?#]|$)/i)) return {t: 'video', src: 'https://i.imgur.com/' + m[1] + '.mp4'};
   if (/\.(mp4|webm|ogv|m4v|mov)(?:[?#]|$)/i.test(u)) return {t: 'video', src: u};
   return {t: 'img', src: u};
 }
 // تشخیص «قطعی» برای حالت چسباندن لینک داخل ویرایشگر
-const blStrongUrl = u => /^https?:\/\/\S+$/i.test(u) && (/youtu(?:be|be-nocookie)?\.|aparat\.com|vimeo\.com/i.test(u) || /\.(mp4|webm|ogv|m4v|mov|jpe?g|png|gif|webp|avif|svg)(?:[?#]|$)/i.test(u));
+const blStrongUrl = u => /^https?:\/\/\S+$/i.test(u) && (/youtu(?:be|be-nocookie)?\.|aparat\.com|vimeo\.com|giphy\.com|tenor\.com|\.gifv/i.test(u) || /\.(mp4|webm|ogv|m4v|mov|jpe?g|png|gif|webp|avif|svg)(?:[?#]|$)/i.test(u));
 
 // ---- دادهٔ رسانه: فقط مقادیر اعتبارسنجی‌شده ----
 function blFig(d) {
@@ -1921,7 +1925,7 @@ function blClean(html) {
   const BLOCK = new Set(['P', 'H1', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'FIGURE', 'DIV', 'HR', 'PRE', 'TABLE']);
   const KEEP = {B: 'strong', STRONG: 'strong', I: 'em', EM: 'em', U: 'u', S: 's', STRIKE: 's', DEL: 's', P: 'p', H1: 'h2', H2: 'h2', H3: 'h3', H4: 'h3', H5: 'h3', H6: 'h3',
     UL: 'ul', OL: 'ol', LI: 'li', BLOCKQUOTE: 'blockquote', BR: 'br', HR: 'hr', SUB: 'sub', SUP: 'sup', CODE: 'code'};
-  const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'NOSCRIPT', 'TEMPLATE', 'TEXTAREA', 'SELECT', 'BUTTON', 'INPUT', 'FORM', 'SVG', 'MATH', 'HEAD', 'TITLE', 'META', 'LINK', 'VIDEO', 'AUDIO', 'CANVAS', 'SOURCE']);
+  const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'NOSCRIPT', 'TEMPLATE', 'TEXTAREA', 'SELECT', 'BUTTON', 'INPUT', 'SVG', 'MATH', 'HEAD', 'TITLE', 'META', 'LINK', 'VIDEO', 'AUDIO', 'CANVAS', 'SOURCE']);
   const ALIGN = ['left', 'center', 'right', 'justify'];
   const colorOf = v => {
     v = String(v || '').trim().toLowerCase(); let m, hex = null;
@@ -1955,10 +1959,28 @@ function blClean(html) {
         } else walk(n, dst);
         return;
       }
+      if ((tg === 'B' || tg === 'STRONG') && /^(normal|400)$/.test(n.style.fontWeight)) { walk(n, dst); return; } // پوشش Google Docs
       if (tg === 'SPAN' || tg === 'FONT') {
-        const c = colorOf(n.style.color || n.getAttribute('color'));
-        if (c) { const s = document.createElement('span'); s.style.color = c; walk(n, s); dst.appendChild(s); } else walk(n, dst);
+        const st = n.style, c = colorOf(st.color || n.getAttribute('color')), td = st.textDecorationLine || st.textDecoration || '';
+        let cur = dst; const w = t => { const e = document.createElement(t); cur.appendChild(e); cur = e; };
+        if (c) { w('span'); cur.style.color = c; }
+        if (/^(bold|[6-9]00)$/.test(st.fontWeight)) w('strong');
+        if (st.fontStyle === 'italic') w('em');
+        if (/underline/.test(td)) w('u');
+        if (/line-through/.test(td)) w('s');
+        walk(n, cur);
         return;
+      }
+      if (tg === 'PRE') { // بلوک کد: هر خط یک سطر
+        const cd = n.querySelector('code'), lines = String((cd || n).textContent).replace(/\n$/, '').split('\n');
+        const e = document.createElement('p');
+        lines.forEach((ln, i) => { if (i) e.appendChild(document.createElement('br')); const c = document.createElement('code'); c.textContent = ln; e.appendChild(c); });
+        dst.appendChild(e); return;
+      }
+      if (tg === 'TR') { // جدول: هر ردیف یک خط با جداکننده
+        const e = document.createElement('p');
+        [...n.children].filter(c => /^(TD|TH)$/i.test(c.nodeName)).forEach((c, i) => { if (i) e.appendChild(document.createTextNode(' | ')); walk(c, e); });
+        dst.appendChild(e); return;
       }
       let tag = KEEP[tg];
       if (tg === 'DIV') tag = [...n.children].some(c => BLOCK.has(c.nodeName.toUpperCase())) ? null : 'p';
@@ -1975,6 +1997,34 @@ function blClean(html) {
   walk(doc.body, out);
   return out;
 }
+function blMdInline(s) {
+  const codes = [];
+  s = esc(s).replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*([^*\n]+)\*\*|__([^_\n]+)__/g, (_, a, b) => '<strong>' + (a || b) + '</strong>')
+    .replace(/(^|[^*])\*([^*\s][^*\n]*)\*(?!\*)/g, '$1<em>$2</em>').replace(/~~([^~\n]+)~~/g, '<s>$1</s>');
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => '<code>' + codes[+i] + '</code>');
+}
+const blLooksMd = t => /^#{1,6}\s|\*\*[^*\n]+\*\*|^\s*[-*+]\s+\S|^\s*\d+[.)]\s+\S|^>\s|^```|^\|.+\|\s*$|\[[^\]]+\]\(https?:\/\//m.test(t);
+function blMd2Html(md) {
+  const lines = md.replace(/\r\n?/g, '\n').split('\n'), out = []; let i = 0, list = null, para = [];
+  const flush = () => { if (para.length) { out.push('<p>' + para.map(blMdInline).join('<br>') + '</p>'); para = []; } };
+  const closeList = () => { if (list) { out.push('</' + list + '>'); list = null; } };
+  while (i < lines.length) {
+    const L = lines[i], t = L.trim(); let m;
+    if (/^```/.test(t)) { flush(); closeList(); const buf = []; i++; while (i < lines.length && !/^```/.test(lines[i].trim())) buf.push(lines[i++]); i++; out.push('<p>' + buf.map(x => '<code>' + esc(x) + '</code>').join('<br>') + '</p>'); continue; }
+    if (!t) { flush(); closeList(); i++; continue; }
+    if (m = t.match(/^(#{1,6})\s+(.*)$/)) { flush(); closeList(); const h = m[1].length <= 2 ? 'h2' : 'h3'; out.push(`<${h}>${blMdInline(m[2])}</${h}>`); i++; continue; }
+    if (/^([-*_])\1{2,}$/.test(t.replace(/\s/g, ''))) { flush(); closeList(); out.push('<hr>'); i++; continue; }
+    if (m = t.match(/^>\s?(.*)$/)) { flush(); closeList(); out.push('<blockquote>' + blMdInline(m[1]) + '</blockquote>'); i++; continue; }
+    if (m = L.match(/^\s*[-*+]\s+(.*)$/)) { flush(); if (list !== 'ul') { closeList(); out.push('<ul>'); list = 'ul'; } out.push('<li>' + blMdInline(m[1]) + '</li>'); i++; continue; }
+    if (m = L.match(/^\s*\d+[.)]\s+(.*)$/)) { flush(); if (list !== 'ol') { closeList(); out.push('<ol>'); list = 'ol'; } out.push('<li>' + blMdInline(m[1]) + '</li>'); i++; continue; }
+    if (/^\|.*\|$/.test(t)) { flush(); closeList(); if (!/^\|?[\s:|-]+\|?$/.test(t)) out.push('<p>' + t.replace(/^\||\|$/g, '').split('|').map(c => blMdInline(c.trim())).join(' | ') + '</p>'); i++; continue; }
+    closeList(); para.push(t); i++;
+  }
+  flush(); closeList(); return out.join('');
+}
+const blTextLen = html => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent.replace(/\s+/g, ' ').trim().length; };
 const blHtmlOf = frag => { const d = document.createElement('div'); d.appendChild(frag); return d.innerHTML; };
 function blRender(el, html) { el.textContent = ''; el.appendChild(blClean(html || '')); blHydrate(el, false); }
 function blIsEmpty(html) { const d = document.createElement('div'); d.innerHTML = html; return !d.querySelector('figure.bm') && !d.textContent.trim(); }
@@ -2018,12 +2068,19 @@ function blEditorInit(html) {
   ed.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) e.preventDefault(); });
   ed.addEventListener('paste', e => {
     e.preventDefault();
-    const cd = e.clipboardData, h = cd.getData('text/html'), t = (cd.getData('text/plain') || '').trim();
+    const cd = e.clipboardData, h = cd.getData('text/html'), tx = cd.getData('text/plain') || '', t = tx.trim();
     if (t && !h && blStrongUrl(t)) { blRng = getSelection().rangeCount ? getSelection().getRangeAt(0).cloneRange() : blRng; return blMediaDlg(null, t); }
-    if (h) { document.execCommand('insertHTML', false, blHtmlOf(blClean(h))); }
-    else document.execCommand('insertText', false, cd.getData('text/plain'));
+    let html = '', src = 0;
+    if (h) {
+      const dd = new DOMParser().parseFromString(h, 'text/html'); dd.querySelectorAll('script,style,button,svg,head').forEach(x => x.remove());
+      src = dd.body.textContent.replace(/\s+/g, ' ').trim().length; html = blHtmlOf(blClean(h));
+    } else if (blLooksMd(tx)) { src = tx.replace(/\s+/g, ' ').trim().length; html = blHtmlOf(blClean(blMd2Html(tx))); }
+    if (html) document.execCommand('insertHTML', false, html); else document.execCommand('insertText', false, tx);
     ed.querySelectorAll('figure.bm').forEach(f => { if (!f.firstChild) blHydrateEl(f, true); });
     blEnsureTail(); blEmptyCheck();
+    const got = html ? blTextLen(html) : t.length;
+    if (got > 200 && html && src && got < src * 0.9) notify(`فقط ${fa(got)} نویسه از ${fa(src)} نویسه‌ی متن کپی‌شده منتقل شد؛ بخشی از آن (مثل فرم یا دکمه) قابل انتقال نبود`, false);
+    else if (got > 200) notify(`${fa(got)} نویسه چسبانده شد ✅`);
   });
 }
 const blTools = () => {
@@ -2078,7 +2135,7 @@ function blMediaDlg(fig, prefill) {
     <label class="full">نسبت قاب ویدئو<select id="md_r" onchange="blMediaPrev()">${BL_RATIOS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
     <label class="full">توضیح زیر رسانه (اختیاری)<input id="md_c" maxlength="200" value="${esc(d.cap)}" oninput="blMediaPrev()"></label></div>
     <div id="md_prev" class="mdprev"></div>
-    <p class="mu">لینک یوتیوب، آپارات، ویمئو، تصویر مستقیم یا فایل ویدئو پشتیبانی می‌شود. فایل روی سرور ما ذخیره نمی‌شود.</p>
+    <p class="mu">لینک یوتیوب، آپارات، ویمئو، گیف (Giphy، Tenor یا فایل .gif مستقیم)، تصویر مستقیم یا فایل ویدئو پشتیبانی می‌شود. فایل روی سرور ما ذخیره نمی‌شود.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p" style="flex:1" onclick="blMediaApply()">${fig ? 'اعمال تغییرات' : 'درج'}</button>
     ${fig ? '<button class="danger" onclick="blMediaDel()">حذف</button>' : ''}${prefill ? '<button onclick="blMediaAsText()">فقط لینک متنی</button>' : ''}
     <button class="ghost2" onclick="closeModal()">انصراف</button></div>`);
