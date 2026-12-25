@@ -439,6 +439,10 @@ body.chat #main{animation:none}
 .emenu{display:flex;flex-direction:column;width:max-content;padding:4px;direction:ltr}
 .cols{display:grid;grid-template-columns:repeat(3,26px);gap:6px;padding:6px;justify-content:center}.cols[hidden]{display:none}.pop .cols button{width:26px;height:26px;padding:0;border-radius:50%}
 .tabs button{position:relative}.cbdg{position:absolute;top:-4px;inset-inline-end:-2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#e0372d;color:#fff;font-size:11px;font-style:normal;line-height:17px;text-align:center}
+.lgt{border-spacing:0 3px}.lgt th{padding:4px 8px}.lgt td{padding:3px 8px;line-height:1.5}.lgt tr td:first-child{border-radius:0 10px 10px 0}.lgt tr td:last-child{border-radius:10px 0 0 10px}.lgt .tot{padding:1px 8px;border-radius:8px}
+#gtxt:empty{direction:rtl;text-align:right}
+#pinw{position:sticky;z-index:5}#pinw .pinbar{display:flex;align-items:center;gap:8px;margin:0 0 6px;background:var(--card);border-inline-start:3px solid var(--ac);box-shadow:0 4px 14px rgba(20,40,75,.14)}
+.pintxt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.pinx{flex:none;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:var(--acs);color:var(--tx)}
 </style></head><body>
 <div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside>
 <script>
@@ -1715,7 +1719,7 @@ function renderDrawer() {
     ${item('chat', 'پیام‌ها', "drawerGo('pm')", member)}
     ${item('leagues', 'لیگ‌ها', "drawerGo('wsList')")}
     ${item('logout', 'خروج از حساب', 'logout()', true, 'danger')}
-    <div class="drw-ver">نسخه ۶.۶</div>`;
+    <div class="drw-ver">نسخه ۶.۷</div>`;
 }
 function drawerGo(k) {
   closeDrawer();
@@ -1841,7 +1845,7 @@ function watchRead() {
 }
 
 async function groupChatView() {
-  closePops(); S.replyTo = null; S.lastHtml = '';
+  closePops(); S.replyTo = null; S.editId = null; S.lastHtml = '';
   $('#main').innerHTML = `<div class="gchat"><div id="pushbar"></div><div id="pinw"></div><div class="gmsgs" id="gmsgs">${loaderHtml()}</div>
   <div class="gbox"><div id="rbarw"></div><div class="comp">
     <button type="button" class="cbtn send" onclick="sendGroup()" aria-label="ارسال">${SENDI}</button>
@@ -1882,13 +1886,15 @@ async function loadChat(first) {
       ${mine ? '' : `<div class="bn">${esc(S.NAME[x.sender_id] || '—')}</div>`}
       ${par ? `<div class="quote" data-go="${par.id}">${esc(S.NAME[par.sender_id] || '—')}: ${esc(plain(par.body).slice(0, 60))}</div>` : ''}
       <div class="btxt ${big ? 'big' : ''}" dir="auto">${big ? big.map(emo).join('') : fmt(x.body)}</div>
-      <div class="rxs">${Object.entries(rx).map(([e, u]) => `<button type="button" class="rx ${u.includes(S.uid) ? 'on' : ''}" data-e="${esc(e)}">${emo(esc(e))}${u.length > 1 ? fa(u.length) : ''}</button>`).join('')}<span class="bt">${x.pinned ? '📌 ' : ''}${t}</span></div></div>`;
+      <div class="rxs">${Object.entries(rx).map(([e, u]) => `<button type="button" class="rx ${u.includes(S.uid) ? 'on' : ''}" data-e="${esc(e)}">${emo(esc(e))}${u.length > 1 ? fa(u.length) : ''}</button>`).join('')}<span class="bt">${x.pinned ? '📌 ' : ''}${x.edited_at ? 'ویرایش‌شده · ' : ''}${t}</span></div></div>`;
   }).join('') || '<p class="mu">هنوز پیامی نیست. اولین پیام را بفرستید.</p>';
   if (html === S.lastHtml) return;
   const stick = !first && atBottom(), newestChanged = S.lastId !== msgs.at(-1)?.id;
   S.lastHtml = html; S.lastId = msgs.at(-1)?.id; box.innerHTML = html;
   const pin = msgs.filter(x => x.pinned).pop();
-  $('#pinw').innerHTML = pin ? `<div class="pinbar" onclick="goMsg(${pin.id})">📌 ${esc(S.NAME[pin.sender_id] || '—')}: ${esc(plain(pin.body).slice(0, 80))}</div>` : '';
+  $('#pinw').innerHTML = pin ? `<div class="pinbar"><div class="pintxt" onclick="goMsg(${pin.id})">📌 ${esc(S.NAME[pin.sender_id] || '—')}: ${esc(plain(pin.body).slice(0, 120))}</div>${S.isAdmin ? `<button type="button" class="pinx" aria-label="برداشتن پین" onclick="togglePin(${pin.id},true)">×</button>` : ''}</div>` : '';
+  const head = document.querySelector('.top')?.offsetHeight || 60;
+  $('#pinw').style.top = head + 'px';
   box.querySelectorAll('.bub').forEach(b => {
     const id = +b.dataset.id;
     b.oncontextmenu = e => { if (e.target.closest('a')) return; e.preventDefault(); msgMenu(id, b); };
@@ -1901,7 +1907,7 @@ async function loadChat(first) {
     };
   });
   fitPad();
-  if (first) { const n = box.querySelector('.newline'); n ? n.scrollIntoView({block: 'start'}) : toBottom(); }
+  if (first) { const n = box.querySelector('.newline'); if (n) n.style.scrollMarginTop = head + $('#pinw').offsetHeight + 4 + 'px'; n ? n.scrollIntoView({block: 'start'}) : toBottom(); }
   else if (stick && newestChanged) toBottom();
   watchRead();
 }
@@ -1929,7 +1935,7 @@ function msgMenu(id, el) {
   const del = x.sender_id === S.uid || S.isAdmin;
   const item = (a, l, c = '') => `<button type="button" class="${c}" data-a="${a}">${l}</button>`;
   const p = popAt(el, `<div class="estrip">${EMO.map(e => `<button type="button" data-e="${e}">${emo(e)}</button>`).join('')}</div>
-    <div class="pmenu">${item('reply', '↩️ پاسخ')}${item('copy', '📋 کپی')}${S.isAdmin ? item('pin', x.pinned ? '📌 برداشتن پین' : '📌 پین') : ''}${del ? item('del', '🗑 حذف', 'danger') : ''}</div>`, 'mpop', true);
+    <div class="pmenu">${item('reply', '↩️ پاسخ')}${item('copy', '📋 کپی')}${x.sender_id === S.uid ? item('edit', '✏️ ویرایش') : ''}${S.isAdmin ? item('pin', x.pinned ? '📌 برداشتن پین' : '📌 پین') : ''}${del ? item('del', '🗑 حذف', 'danger') : ''}</div>`, 'mpop', true);
   // جلوگیری از انتخاب ناخواسته با همان تپی که منو را باز کرد
   const born = Date.now();
   p.onclick = async e => {
@@ -1938,6 +1944,7 @@ function msgMenu(id, el) {
     if (b.dataset.e) return react(id, b.dataset.e);
     const a = b.dataset.a;
     if (a === 'reply') setReply(id);
+    if (a === 'edit') startMsgEdit(id);
     if (a === 'copy') { try { await navigator.clipboard.writeText(plain(x.body)); notify('کپی شد'); } catch { notify('کپی انجام نشد', false); } }
     if (a === 'pin') togglePin(id, x.pinned);
     if (a === 'del') delMsg(id);
@@ -1957,7 +1964,16 @@ async function delMsg(id) {
   if (S.replyTo === id) setReply(null);
   loadChat();
 }
+function startMsgEdit(id) {
+  const x = S.msgCache[id]; if (!x) return;
+  S.replyTo = null; S.editId = id;
+  $('#rbarw').innerHTML = '<div class="rbar"><span>✏️ ویرایش پیام</span><button type="button" class="ghost2 small" onclick="setReply(null)">×</button></div>';
+  const ed = $('#gtxt'); ed.innerHTML = fmt(x.body); ed.focus();
+  getSelection().selectAllChildren(ed); getSelection().collapseToEnd();
+  fitPad();
+}
 function setReply(id) {
+  if (S.editId) { S.editId = null; $('#gtxt').innerHTML = ''; }
   S.replyTo = id; const x = id && S.msgCache[id];
   $('#rbarw').innerHTML = x ? `<div class="rbar"><span>↩️ ${esc(S.NAME[x.sender_id] || '—')}: ${esc(plain(x.body).slice(0, 45))}</span><button type="button" class="ghost2 small" onclick="setReply(null)">×</button></div>` : '';
   if (x) $('#gtxt').focus();
@@ -2028,6 +2044,12 @@ async function sendGroup() {
   const ed = $('#gtxt'), body = toMarks(ed).trim(); if (!body || S.sending) return;
   if (body.length > 2000) return notify('متن پیام خیلی طولانی است', false);
   S.sending = true;
+  if (S.editId) {
+    const {error} = await sb.rpc('edit_message', {p_id: S.editId, p_body: body});
+    S.sending = false;
+    if (error) return notify('ویرایش نشد: ' + error.message, false);
+    setReply(null); closePops(); return loadChat();
+  }
   const {data, error} = await sb.from('messages').insert({workspace_id: S.wid, sender_id: S.uid, recipient_id: null, body, reply_to: S.replyTo}).select('id').single();
   S.sending = false;
   if (error) return notify('ارسال نشد: ' + error.message, false);
