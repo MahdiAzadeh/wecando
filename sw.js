@@ -1,34 +1,34 @@
 // نسخه کش را هر بار که فایل‌ها تغییر می‌کنند بالا ببرید
-const CACHE = 'challeshkade-v11';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './logo.png'];
+const CACHE = 'challeshkade-v12';
+const CDN = 'challeshkade-cdn'; // کتابخانه و فونت با آدرس نسخه‌دار؛ بین نسخه‌ها نگه داشته می‌شود
+const SHELL = ['./', './index.html', './supabase.min.js', './manifest.json', './icon-192.png', './logo.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE)
-      .then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null))))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil(caches.open(CACHE)
+    .then(c => Promise.all(SHELL.map(u => c.add(new Request(u, {cache: 'reload'})).catch(() => null))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== CDN).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  // درخواست‌های Supabase و CDN دست زده نمی‌شوند؛ داده‌ها همیشه از شبکه می‌آیند
-  if (url.origin !== self.location.origin || e.request.method !== 'GET') return;
-  e.respondWith(
-    fetch(e.request)
-      .then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
-        return res;
-      })
-      .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
-  );
+  const own = url.origin === self.location.origin;
+  const cdn = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com'].includes(url.hostname);
+  // درخواست‌های Supabase دست زده نمی‌شوند؛ داده‌ها همیشه از شبکه می‌آیند
+  if (e.request.method !== 'GET' || (!own && !cdn)) return;
+  // اول از کش (سریع)، و برای فایل‌های خود برنامه به‌روزرسانی در پس‌زمینه
+  const key = own && e.request.mode === 'navigate' ? './index.html' : e.request;
+  e.respondWith(caches.open(own ? CACHE : CDN).then(async c => {
+    const hit = await c.match(key);
+    if (hit && !own) return hit;
+    const net = fetch(own ? e.request.url : e.request, own ? {cache: 'no-cache'} : undefined)
+      .then(res => { if (res.ok) c.put(key, res.clone()); return res; });
+    if (hit) { e.waitUntil(net.catch(() => null)); return hit; }
+    return net;
+  }));
 });

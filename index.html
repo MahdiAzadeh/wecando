@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
+<script src="./supabase.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" crossorigin="anonymous" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#f3f7f4;--card:#fff;--tx:#1d2a23;--mu:#6b7a72;--ac:#2f9e6b;--ac2:#1f7a52;--bd:#e3e9e4;--wait:#b7791f;--today:#fff4d6}
 @media(prefers-color-scheme:dark){:root{--bg:#111815;--card:#1b2520;--tx:#e8eee9;--mu:#93a39a;--bd:#2b3731;--wait:#e0a84a;--today:#3a3320}}
@@ -678,7 +678,11 @@ function captureJoin() {
   const t = new URLSearchParams(location.search).get('join');
   if (t) { localStorage.setItem('wcd_join', t); history.replaceState(null, '', location.pathname); }
 }
-async function boot() {
+const cGet = k => { try { return JSON.parse(localStorage.getItem('wcdc_' + k)); } catch { return null; } };
+const cSet = (k, v) => { try { localStorage.setItem('wcdc_' + k, JSON.stringify(v)); } catch {} };
+const cClear = () => Object.keys(localStorage).filter(k => k.startsWith('wcdc_')).forEach(k => localStorage.removeItem(k));
+let navSeq = 0;
+async function boot(useCache = false) {
   $('#app').innerHTML = loaderHtml();
   const pp = new URLSearchParams(location.search).get('post');
   if (pp) return publicPostView(pp);
@@ -690,15 +694,19 @@ async function boot() {
     return authView('login');
   }
   S.uid = session.user.id;
-  const [g, p, mm] = await Promise.all([
-    sb.from('game_settings').select('logo').single(),
-    sb.from('profiles').select('*').eq('id', S.uid).single(),
-    sb.from('memberships').select('workspace_id,user_id,role,status,level').eq('user_id', S.uid)]);
-  S.platformLogo = (!g.error && g.data.logo) || './logo.png';
-  if (p.error || !p.data || p.data.status !== 'active') { await sb.auth.signOut(); return authView('login'); }
-  S.me = p.data; S.isSuper = !!p.data.is_super;
-  if (mm.error) return notify('خطا: ' + mm.error.message, false);
-  S.mships = mm.data || [];
+  const key = 'boot_' + S.uid, hit = useCache ? cGet(key) : null;
+  const apply = d => { S.platformLogo = d.logo || './logo.png'; S.me = d.me; S.isSuper = !!d.me.is_super; S.mships = d.mships; };
+  const fresh = (async () => {
+    const [g, p, mm] = await Promise.all([
+      sb.from('game_settings').select('logo').single(),
+      sb.from('profiles').select('*').eq('id', S.uid).single(),
+      sb.from('memberships').select('workspace_id,user_id,role,status,level').eq('user_id', S.uid)]);
+    if ((p.data && p.data.status !== 'active') || p.error?.code === 'PGRST116') { cClear(); await sb.auth.signOut(); authView('login'); return null; }
+    if (p.error || mm.error) { if (!hit) showFatal((p.error || mm.error).message); return null; }
+    const d = {logo: g.data?.logo, me: p.data, mships: mm.data || []};
+    cSet(key, d); apply(d); return d;
+  })();
+  if (hit) { apply(hit); fresh.catch(() => {}); } else if (!await fresh) return;
   const pendingToken = localStorage.getItem('wcd_join');
   if (pendingToken) return inviteJoinView(pendingToken);
   const act = S.mships.filter(m => m.status === 'active');
@@ -754,13 +762,22 @@ async function register() {
   if (li.error) { notify('ثبت‌نام انجام شد؛ با شماره و رمز وارد شوید.'); return authView('login'); }
   notify('ثبت‌نام انجام شد ✅'); boot();
 }
-async function logout() { closeDrawer(); await sb.auth.signOut(); S.ws = null; S.wid = null; S.mships = []; authView('login'); }
+async function logout() { navSeq++; cClear(); closeDrawer(); await sb.auth.signOut(); S.ws = null; S.wid = null; S.mships = []; authView('login'); }
 
 /* ---------- فهرست لیگ‌ها، عضویت، سوپر ادمین ---------- */
 async function wsListView() {
-  S.ws = null; S.wid = null; S.edit = null;
-  $('#app').innerHTML = loaderHtml();
-  const all = (await sb.from('workspaces').select('id,name,visibility,status,code,max_members').order('name')).data || [];
+  S.ws = null; S.wid = null; S.edit = null; clearInterval(S.gTimer); clearInterval(S.cdTimer);
+  const seq = ++navSeq, key = 'list_' + S.uid, old = cGet(key);
+  $('#app').innerHTML = old || loaderHtml();
+  const [wsR, invR, admR, mmR] = await Promise.all([
+    sb.from('workspaces').select('id,name,visibility,status,code,max_members').order('name'),
+    sb.rpc('my_invitations'),
+    S.isSuper ? sb.from('memberships').select('workspace_id,user_id').eq('role', 'admin').eq('status', 'active') : {data: []},
+    sb.from('memberships').select('workspace_id,user_id,role,status,level').eq('user_id', S.uid)]);
+  if (seq !== navSeq) return;
+  if (wsR.error) return notify('خطا در دریافت فهرست لیگ‌ها', false);
+  const all = wsR.data || [];
+  if (!mmR.error) S.mships = mmR.data || [];
   const W = {}; all.forEach(w => W[w.id] = w);
   const mine = {}; S.mships.forEach(m => mine[m.workspace_id] = m);
   const statusOf = m => m.status === 'active' ? (m.role === 'admin' ? 'ادمین' : 'عضو') : m.status === 'completed' ? 'تکمیل‌شده' : m.status === 'pending' ? 'منتظر تایید ادمین' : 'خارج شده';
@@ -772,13 +789,13 @@ async function wsListView() {
     return `<div class="row"><b>${esc(name)}</b><div style="display:flex;gap:8px;align-items:center"><span class="tag">${label}</span>${btn}</div></div>`;
   }).join('');
   const pub = all.filter(w => w.visibility === 'public' && !mine[w.id] && w.status === 'active');
-  const {data: invs} = await sb.rpc('my_invitations');
+  const invs = invR.data;
   const invHtml = (invs || []).filter(x => !mine[x.workspace_id] || mine[x.workspace_id].status === 'removed' || mine[x.workspace_id].status === 'left')
     .map(x => card(x.name, '<span class="badge-inv">دعوت شده</span>', `<button class="p small" onclick="joinInvitee('${x.workspace_id}')">پذیرش</button>`)).join('');
   const pubHtml = pub.map(w => `<div class="row"><b>${esc(w.name)}</b><button class="p small" onclick="joinForm('${w.id}')">عضویت</button></div>`).join('');
   let superBlock = '';
   if (S.isSuper) {
-    const adm = (await sb.from('memberships').select('workspace_id,user_id').eq('role', 'admin').eq('status', 'active')).data || [];
+    const adm = admR.data || [];
     const ids = [...new Set(adm.map(a => a.user_id))];
     const ph = ids.length ? (await sb.from('profiles').select('id,phone').in('id', ids)).data || [] : [];
     const PH = {}; ph.forEach(p => PH[p.id] = p.phone);
@@ -799,14 +816,17 @@ async function wsListView() {
       ${w.status === 'stopped' ? `<button class="small" onclick="setStatus('${w.id}','active')">فعال‌سازی</button>` : w.status === 'active' ? `<button class="small" onclick="setStatus('${w.id}','stopped')">توقف</button>` : ''}
       <button class="small" onclick="changeMax('${w.id}',${w.max_members})">ظرفیت</button></div></div>`).join('')}</div>`;
   }
-  $('#app').innerHTML = `<div class="top">${logo(30, S.platformLogo)}<span>چالشکده</span><span style="margin-inline-start:auto">${installBtn()}<button class="ghost2 small" onclick="logout()">خروج</button></span></div>
+  if (seq !== navSeq) return;
+  const html = `<div class="top">${logo(30, S.platformLogo)}<span>چالشکده</span><span style="margin-inline-start:auto">${installBtn()}<button class="ghost2 small" onclick="logout()">خروج</button></span></div>
   <div class="hero"><div><h1>سلام ${esc(nmOf(S.me))} 👋</h1></div></div>
   ${invHtml ? `<div class="c"><h3>دعوت شده‌اید</h3>${invHtml}</div>` : ''}
   ${mineHtml ? `<div class="c"><h3>لیگ‌های من</h3>${mineHtml}</div>` : '<div class="c mu">هنوز در هیچ لیگی عضو نیستید.</div>'}
   ${pubHtml ? `<div class="c"><h3>لیگ گردی</h3><p class="mu">لیگ‌هایی که می‌توانید عضوشان شوید</p>${pubHtml}</div>` : ''}
   ${superBlock}`;
+  if (html !== old) { $('#app').innerHTML = html; cSet(key, html); }
 }
 async function joinForm(wsId) {
+  navSeq++;
   const {data, error} = await sb.rpc('join_form_info', {p_ws: wsId});
   if (error || !data) return notify(error?.message || 'این لیگ در دسترس نیست', false);
   const reqMap = {}; data.fields.forEach(f => reqMap[f.key] = f.required);
@@ -817,6 +837,7 @@ async function joinForm(wsId) {
   S.join = {wsId, keys, reqMap, token: null};
 }
 async function inviteJoinView(token) {
+  navSeq++;
   const {data, error} = await sb.rpc('invite_preview', {p_token: token});
   if (error || !data) { localStorage.removeItem('wcd_join'); notify('این لینک دعوت معتبر نیست یا منقضی شده است', false); return boot(); }
   if (S.mships.some(m => m.workspace_id === data.id && m.status === 'active')) { localStorage.removeItem('wcd_join'); return boot(); }
@@ -836,6 +857,7 @@ async function inviteJoinView(token) {
 }
 async function wsListViewSafe() { const mm = await sb.from('memberships').select('workspace_id,role,status,level').eq('user_id', S.uid); S.mships = mm.data || []; wsListView(); }
 async function joinInvitee(wsId) {
+  navSeq++;
   const {data, error} = await sb.rpc('invite_join_info_ws', {p_ws: wsId});
   if (error || !data) return notify(error?.message || 'این دعوت پیدا نشد', false);
   const reqMap = {}; data.fields.forEach(f => reqMap[f.key] = f.required);
@@ -891,41 +913,69 @@ async function setPlatformLogo(inp) {
 }
 
 /* ---------- قاب لیگ ---------- */
-async function openWs(id, tab) {
-  if (!S.ws) $('#app').innerHTML = loaderHtml(); else if ($('#main')) $('#main').innerHTML = loaderHtml();
-  const today0 = todayIn('Asia/Tehran');
-  const [wr, mm, ch, cats, wk, fl, sub] = await Promise.all([
+async function fetchWs(id) {
+  const t = todayIn('Asia/Tehran'), of = tbl => sb.from(tbl).select('*').eq('workspace_id', id);
+  const res = await Promise.all([
     sb.from('workspaces').select('*').eq('id', id).single(),
-    sb.from('memberships').select('*').eq('workspace_id', id).eq('user_id', S.uid).maybeSingle(),
-    sb.from('challenges').select('*').eq('workspace_id', id).order('level').order('id'),
-    sb.from('categories').select('*').eq('workspace_id', id).order('name'),
-    sb.from('calendar_weeks').select('*').eq('workspace_id', id).order('week_number'),
-    sb.from('workspace_profile_fields').select('*').eq('workspace_id', id),
-    sb.from('submissions').select('challenge_id,completed,activity_date').eq('workspace_id', id).eq('member_id', S.uid).gte('activity_date', addDays(today0, -1))]);
-  const w = wr.data;
-  if (wr.error || !w) return notify('این لیگ در دسترس نیست', false);
-  if (ch.error || wk.error) return notify('خطا در دریافت اطلاعات لیگ', false);
-  const M = mm.data || null;
-  S.ws = w; S.wid = id; S.M = M; S.edit = null; S.themeDraft = null;
+    of('memberships').eq('user_id', S.uid).maybeSingle(),
+    of('challenges').order('level').order('id'),
+    of('categories').order('name'),
+    of('calendar_weeks').order('week_number'),
+    of('workspace_profile_fields'),
+    sb.from('submissions').select('challenge_id,completed,activity_date').eq('workspace_id', id).eq('member_id', S.uid).gte('activity_date', addDays(t, -1)),
+    of('level_bonus'),
+    sb.rpc('day_ids_for_me', {p_ws: id, p_date: t}),
+    sb.from('daily_scores').select('activity_date,daily_total').eq('workspace_id', id).eq('member_id', S.uid).gte('activity_date', addDays(t, -8))]);
+  const [wr, mm, ch, cats, wk, fl, sub, lbr, ids, sc] = res;
+  if (wr.error || !wr.data) return {fail: 'این لیگ در دسترس نیست'};
+  if (res.some((r, i) => r.error && i !== 8)) return {fail: 'خطا در دریافت اطلاعات لیگ'};
+  const today = todayIn(wr.data.tz), member = mm.data?.status === 'active';
+  let todayIds = member ? ids.data || [] : null;
+  if (member && today !== t) todayIds = (await sb.rpc('day_ids_for_me', {p_ws: id, p_date: today})).data || [];
+  return {today, w: wr.data, M: mm.data || null, todayIds, ch: ch.data || [], cats: cats.data || [], weeks: wk.data || [], fields: fl.data || [], sub: sub.data || [], lb: lbr.data || [], scores: sc.data || []};
+}
+function applyWs(id, d) {
+  const w = d.w, M = d.M;
+  S.ws = w; S.wid = id; S.M = M; S.today = d.today; S.scores = d.scores; S.todayIds = d.todayIds;
   S.isMember = !!M && M.status === 'active';
   S.mode = S.isMember ? 'member' : (M ? 'archive' : 'guest');
   S.isAdmin = S.isSuper || (S.isMember && M.role === 'admin');
-  S.today = todayIn(w.tz);
-  const lbr = await sb.from('level_bonus').select('level,week_start,mode,value').eq('workspace_id', id);
-  S.lb = {}; (lbr.data || []).forEach(x => S.lb[x.week_start + '|' + x.level] = {mode: x.mode, value: x.value});
-  S.todayIds = null;
-  if (S.isMember) { const r = await sb.rpc('day_ids_for_me', {p_ws: id, p_date: S.today}); S.todayIds = r.data || []; }
-  S.ch = (ch.data || []).filter(c => !c.deleted_at);
-  S.cats = cats.data || []; S.weeks = wk.data || []; S.fields = fl.data || [];
-  const subToday = (sub.data || []).filter(r => r.activity_date === S.today);
+  S.lb = {}; d.lb.forEach(x => S.lb[x.week_start + '|' + x.level] = {mode: x.mode, value: x.value});
+  S.ch = d.ch.filter(c => !c.deleted_at); S.cats = d.cats; S.weeks = d.weeks; S.fields = d.fields;
+  const subToday = d.sub.filter(r => r.activity_date === S.today);
   S.done = new Set(subToday.filter(r => r.completed).map(r => r.challenge_id));
   S.saved = subToday.length > 0;
   applyPalette(w.palette);
-  S.magUnseen = 0; S.magAt = 0; S.magSub = null; S.magCat = null; S.magPost = null;
-  S.tab = tab || (S.mode === 'archive' ? 'hist' : S.isMember ? 'submit' : 'board');
-  render();
 }
-function reload() { return openWs(S.wid, S.tab); }
+async function openWs(id, tab, useCache = true) {
+  const seq = ++navSeq, key = 'ws_' + S.uid + '_' + id;
+  let hit = useCache ? cGet(key) : null;
+  if (hit && hit.today !== todayIn(hit.w.tz)) hit = null;
+  const show = d => {
+    applyWs(id, d); S.edit = null; S.themeDraft = null;
+    S.magUnseen = 0; S.magAt = 0; S.magSub = null; S.magCat = null; S.magPost = null;
+    S.tab = tab || (S.mode === 'archive' ? 'hist' : S.isMember ? 'submit' : 'board');
+    render();
+  };
+  if (hit) { S.stale = true; show(hit); }
+  else if (!S.ws) $('#app').innerHTML = loaderHtml(); else if ($('#main')) $('#main').innerHTML = loaderHtml();
+  let d;
+  try { d = await fetchWs(id); } catch (e) { d = {fail: 'ارتباط با سرور برقرار نشد'}; }
+  if (seq !== navSeq) return;
+  if (d.fail) return notify(d.fail, false);
+  cSet(key, d); S.stale = false;
+  if (!hit) return show(d);
+  if (JSON.stringify(d) === JSON.stringify(hit)) { if (S.tab === 'submit' && $('#tot')) tot(); return; }
+  const boxes = () => [...document.querySelectorAll('#main .ch input')];
+  const touched = S.tab === 'submit' ? boxes().filter(i => i.checked !== S.done.has(i.value)).map(i => [i.value, i.checked]) : [];
+  applyWs(id, d);
+  if (S.tab === 'submit' || S.tab === 'board') {
+    render();
+    touched.forEach(([v, c]) => { const i = boxes().find(x => x.value === v); if (i) i.checked = c; });
+    if (touched.length && $('#tot')) tot();
+  }
+}
+function reload() { return openWs(S.wid, S.tab, false); }
 const THEMES = [
   {key: 'blue', name: 'آبی', primary: '#2f7bf6', dark: '#17305f'},
   {key: 'green', name: 'سبز', primary: '#2f9e6b', dark: '#1f5f42'},
@@ -1003,13 +1053,12 @@ function tot() {
   const done = a.filter(c => ck.includes(c.id)), base = done.reduce((s, c) => s + c.base_points, 0);
   const all = a.length && done.length === a.length, bonus = all ? lvlBonusVal(L, base) : 0;
   $('#tot').innerHTML = `<span class="chip">امتیاز پایه ${fa(base)}</span><span class="chip">پاداش ${fa(bonus)}</span><b class="sum">مجموع ${fa(base + bonus)}</b>`;
-  const same = ck.length === S.done.size && ck.every(x => S.done.has(x)); const sbtn = $('#saveBtn'); if (sbtn) sbtn.disabled = same;
+  const same = ck.length === S.done.size && ck.every(x => S.done.has(x)); const sbtn = $('#saveBtn'); if (sbtn) sbtn.disabled = same || !!S.stale;
 
 }
 async function summary() {
   const P = curPeriod(); if (!P) return;
-  const {data} = await sb.from('daily_scores').select('activity_date,daily_total').eq('workspace_id', S.wid).eq('member_id', S.uid)
-    .gte('activity_date', P.start_date).lte('activity_date', P.end_date);
+  const data = (S.scores || []).filter(r => r.activity_date >= P.start_date && r.activity_date <= P.end_date);
   const score = (data || []).reduce((s, r) => s + r.daily_total, 0), th = lvlWin(S.M.level, daySum());
   const el = $('#sum'); if (!el) return;
   el.innerHTML = `<div class="c stat"><div class="ring" style="--p:${th ? Math.min(100, Math.round(score / th * 100)) : 0}"><b>${fa(th ? Math.min(100, Math.round(score / th * 100)) : 0)}٪</b></div><div>
@@ -1634,7 +1683,7 @@ function renderDrawer() {
     ${item('chat', 'پیام‌ها', "drawerGo('pm')", member)}
     ${item('leagues', 'لیگ‌ها', "drawerGo('wsList')")}
     ${item('logout', 'خروج از حساب', 'logout()', true, 'danger')}
-    <div class="drw-ver">نسخه ۶.۴</div>`;
+    <div class="drw-ver">نسخه ۶.۵</div>`;
 }
 function drawerGo(k) {
   closeDrawer();
@@ -2519,5 +2568,5 @@ async function magDelComment(id) {
   S.magPost.comments = (S.magPost.comments || []).filter(c => c.id !== id); magCommentsPaint(); notify('نظر حذف شد');
 }
 
-boot().catch(e => showFatal(e.message || String(e)));
+boot(true).catch(e => showFatal(e.message || String(e)));
 </script></body></html>
