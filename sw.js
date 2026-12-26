@@ -1,5 +1,5 @@
 // نسخه کش را هر بار که فایل‌ها تغییر می‌کنند بالا ببرید
-const CACHE = 'challeshkade-v16';
+const CACHE = 'challeshkade-v17';
 const CDN = 'challeshkade-cdn'; // کتابخانه و فونت با آدرس نسخه‌دار؛ بین نسخه‌ها نگه داشته می‌شود
 const SHELL = ['./', './index.html', './supabase.min.js', './manifest.json', './icon-192.png', './logo.png'];
 
@@ -35,14 +35,14 @@ self.addEventListener('fetch', e => {
 
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data.json(); } catch {}
-  e.waitUntil(self.registration.showNotification(d.title || 'چالشکده', {body: d.body || 'پیام جدید', icon: './icon-192.png', badge: './icon-192.png', dir: 'rtl', tag: (d.pm ? 'pm-' : '') + (d.ws || 'chat'), renotify: true, data: {ws: d.ws, pm: d.pm}}));
+  e.waitUntil(self.registration.showNotification(d.title || 'چالشکده', {body: d.body || 'پیام جدید', icon: './icon-192.png', badge: './icon-192.png', dir: 'rtl', tag: d.post ? 'post-' + d.post : (d.pm ? 'pm-' : '') + (d.ws || 'chat'), renotify: true, data: {ws: d.ws, pm: d.pm, post: d.post}}));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const ws = e.notification.data?.ws;
   e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(list => {
     const c = list.find(x => x.url.startsWith(self.registration.scope));
-    if (c) { c.postMessage({chatWs: ws, pm: e.notification.data?.pm}); return c.focus(); }
-    return self.clients.openWindow('./?chat=' + encodeURIComponent(ws || '') + (e.notification.data?.pm ? '&pm=1' : ''));
+    if (c) { c.postMessage({chatWs: ws, pm: e.notification.data?.pm, post: e.notification.data?.post}); return c.focus(); }
+    return self.clients.openWindow('./?chat=' + encodeURIComponent(ws || '') + (e.notification.data?.pm ? '&pm=1' : '') + (e.notification.data?.post ? '&npost=' + encodeURIComponent(e.notification.data.post) : ''));
   }));
 });

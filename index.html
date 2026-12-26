@@ -453,6 +453,12 @@ body.chat #main{animation:none}
 .bn{cursor:pointer;width:fit-content}.msgb.new{border-inline-start:3px solid #e0372d;padding-inline-start:8px}
 .upbg{position:fixed;inset:0;z-index:100;background:#0009;display:grid;place-items:center;padding:24px}.upbox{background:var(--card);color:var(--tx);border-radius:22px;padding:22px;text-align:center;max-width:320px;animation:popIn .3s}
 .upbox button{width:64px;height:64px;padding:0;border:0;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;margin:14px auto 0}
+.mname{cursor:pointer;color:var(--ac)}.phone{font-size:1.15em;font-weight:700;color:var(--ac)}
+.pop.contact{display:flex;gap:2px;padding:8px;background:var(--card);border-radius:20px;box-shadow:0 10px 30px #0004}.contact button{display:flex;flex-direction:column;align-items:center;padding:2px 6px;gap:2px}.contact span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}.contact small{font-size:10px;color:var(--mu)}
+.nmem{max-height:190px;overflow:auto;border:1px solid var(--bd);border-radius:12px;padding:6px 10px;margin:6px 0}.nmem label{display:block;padding:3px}.nmem input{width:auto}.nmem[hidden]{display:none}
+.nwhen{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.nwhen .jd{width:100%}.nwhen .jd select{padding:10px 4px}.nwhen input{width:100%}
+.ntc{position:relative;background:var(--card);color:var(--tx);border-radius:22px;padding:16px;width:min(340px,100%);max-height:85vh;overflow:auto;animation:popIn .3s}.ntc img{width:100%;max-height:200px;object-fit:cover;border-radius:14px}.ntc h3{margin:10px 0 4px}
+.ntc .nx{position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;padding:0;border-radius:50%;border:0;background:var(--card);box-shadow:0 2px 8px #0004}
 </style></head><body>
 <div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside>
 <script>
@@ -1066,7 +1072,7 @@ function render() {
   ${banner}<div id="main"></div>
   <nav class="tabs">${tabs.map(([k, v]) => `<button id="nav-${k}" class="${S.tab === k ? 'on' : ''}${k === 'mag' && S.magUnseen > 0 ? ' has-new' : ''}" onclick="go('${k}')">${svg(TABI[k])}<span>${v}</span></button>`).join('')}</nav>`;
   renderDrawer();
-  closePops(); document.body.classList.toggle('chat', S.tab === 'chat'); chatBadge(); setPmBadge(); pmBadge(); if (S.mode === 'member') quietPush();
+  closePops(); document.body.classList.toggle('chat', S.tab === 'chat'); chatBadge(); setPmBadge(); pmBadge(); if (S.mode === 'member') { quietPush(); setTimeout(checkNotices, 700); }
   $('#main').innerHTML = loaderHtml();
   ({submit: submitView, board: boardView, hist: histView, profile: profileView, admin: adminView, chat: groupChatView, pm: chatView, achieve: achieveView, settings: settingsView, mag: magView})[S.tab]();
   magNav();
@@ -1483,7 +1489,7 @@ async function admMem() {
     <div class="grow"><input id="ad_ph" inputmode="numeric" dir="ltr" placeholder="09…"><button class="p small" onclick="addInvitee()">افزودن</button></div>
     <p class="mu" style="margin-top:6px">اگر این شماره همین حالا عضو لیگ باشد، پیام داده می‌شود. در غیر این صورت به فهرست دعوت‌شده‌ها اضافه می‌شود.</p></div>`
   + section(`اعضای فعال (${fa(acts)} از ${fa(S.ws.max_members)})`, actM.map(x => `<div class="row">
-    <div><b>${esc(nmOf(x.profile))}</b> ${x.role === 'admin' ? '<span class="tag">ادمین</span>' : ''} ${x.status === 'completed' ? '<span class="tag">تکمیل‌شده</span>' : ''}
+    <div><b class="mname" role="button" tabindex="0" onclick="admMember('${x.user_id}')">${esc(nmOf(x.profile))}</b> ${x.role === 'admin' ? '<span class="tag">ادمین</span>' : ''} ${x.status === 'completed' ? '<span class="tag">تکمیل‌شده</span>' : ''}
     <div class="mu">سطح ${fa(x.level)} · عضو از ${fd(x.joined_at.slice(0, 10), {day: 'numeric', month: 'long'})}</div></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap">${x.status === 'active' ? `<button class="small" onclick="setRole('${x.user_id}','${x.role === 'admin' ? 'member' : 'admin'}')">${x.role === 'admin' ? 'عضو کردن' : 'ادمین کردن'}</button>
     <button class="small danger" onclick="removeMem('${x.user_id}')">اخراج</button>` : ''}</div></div>`))
@@ -1709,6 +1715,133 @@ async function delCat(id) {
 }
 
 
+/* ---------- پروفایل کامل عضو (فقط ادمین) ---------- */
+async function admMember(uid) {
+  const {data: d, error} = await sb.rpc('admin_member_profile', {p_ws: S.wid, p_user: uid});
+  if (error || !d) return notify(error ? error.message : 'پروفایل پیدا نشد', false);
+  const pr = d.profile || {}, vis = {}; S.fields.forEach(f => vis[f.field_key] = f.visible);
+  const keys = [...new Set([...S.fields.map(f => f.field_key), ...Object.keys(pr)])].filter(k => k !== 'avatar' && FIELDS[k]);
+  const val = k => {
+    const v = pr[k]; if (v === undefined || v === null || v === '') return '<span class="mu">ثبت نشده</span>';
+    if (k === 'birth_date') return fd(v, {day: 'numeric', month: 'long', year: 'numeric'});
+    if (k === 'location') return `<a class="lnk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?q=${encodeURIComponent(v)}">نمایش روی نقشه</a>`;
+    return esc(k === 'height' || k === 'weight' ? fa(v) : v);
+  };
+  const row = (l, v) => `<div class="row"><span class="mu">${l}</span><span style="text-align:end;overflow-wrap:anywhere;max-width:65%">${v}</span></div>`;
+  $('#main').innerHTML = `<button type="button" class="ghost2 small" onclick="admMem()">بازگشت به اعضا</button>
+  <div class="c" style="text-align:center">${av(pr, 96)}<h2>${esc(nmOf(pr))}</h2>
+    ${d.phone ? `<button type="button" class="phone" dir="ltr" onclick="contactPop(this,'${esc(d.phone)}')">${esc(d.phone)}</button>` : '<span class="mu">شماره ثبت نشده</span>'}</div>
+  <div class="c">${row('نقش', d.role === 'admin' ? 'ادمین' : 'عضو')}${row('سطح', fa(d.level))}${d.joined_at ? row('عضو از', fd(d.joined_at.slice(0, 10), {day: 'numeric', month: 'long', year: 'numeric'})) : ''}
+    ${row('امتیاز کل', fa(d.total))}${row('استریک فعلی / بیشترین', fa(d.current_streak || 0) + ' / ' + fa(d.best_streak || 0))}</div>
+  <div class="c"><h3>اطلاعات پروفایل</h3>${keys.map(k => row(FIELDS[k].l + (vis[k] ? '' : ' <span class="tag">پنهان</span>'), val(k))).join('') || '<p class="mu">فیلدی تعریف نشده است.</p>'}</div>`;
+  window.scrollTo(0, 0);
+}
+function contactPop(btn, phone) {
+  const local = normD(phone), intl = '98' + local.replace(/^(\+98|0098|98|0)/, '');
+  const bubble = '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.5 8.5 0 1 1 21 11.5z"/>';
+  const handset = '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>';
+  const items = [['tel:+' + intl, 'تماس', '#2f9e6b', handset], ['sms:+' + intl, 'پیامک', '#e8833a', bubble + '<path d="M8 10h8M8 14h5"/>'],
+    ['bale', 'بله', '#00a693', bubble + '<path d="M8.5 11.5l2.5 2.5 5-5"/>'], ['tg://resolve?phone=' + intl, 'تلگرام', '#2a8fd6', '<path d="M22 3L2 11l7 3 2 7 4-5 5 4z"/><path d="M9 14L22 3"/>'],
+    ['https://wa.me/' + intl, 'واتساپ', '#25a846', bubble + '<path d="M9 8c0 4 3 7 7 7l1-1.500-2.500-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2.500z"/>']];
+  const p = popAt(btn, items.map(([h, l, c, ic], i) => `<button type="button" data-i="${i}" aria-label="${l}" title="${l}"><span style="background:${c}">${svg(ic, '#fff', 22)}</span><small>${l}</small></button>`).join(''), 'contact', true);
+  p.onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const h = items[+b.dataset.i][0]; closePops();
+    if (h === 'bale') {
+      // بله لینک گفتگو با شماره ندارد
+      try { await navigator.clipboard.writeText(local); notify('شماره کپی شد؛ در جستجوی بله جای‌گذاری کنید'); } catch { notify('شماره را در جستجوی بله وارد کنید: ' + local); }
+      return void setTimeout(() => window.open('https://ble.ir/', '_blank'), 900);
+    }
+    if (h.startsWith('https')) window.open(h, '_blank'); else location.href = h;
+  };
+}
+
+/* ---------- اطلاع‌رسانی مطلب مجله ---------- */
+const NPAGES = {any: 'همه‌ی صفحه‌ها', submit: 'ثبت امروز', board: 'لیگ', chat: 'چت', mag: 'مجله'};
+function openNotice(id) { S.noticePost = id; S.blogSub = 'notice'; adminView(); window.scrollTo(0, 0); }
+const tehran = iso => new Date(iso).toLocaleString('fa-IR-u-ca-persian', {timeZone: 'Asia/Tehran', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'});
+async function noticePage() {
+  const pid = S.noticePost;
+  const [post, list, mem] = await Promise.all([
+    sb.rpc('blog_get', {p_id: pid}), sb.rpc('notice_list', {p_post: pid}),
+    sb.from('memberships').select('user_id,profile').eq('workspace_id', S.wid).eq('status', 'active')]);
+  if (S.tab !== 'admin' || S.blogSub !== 'notice' || pid !== S.noticePost) return;
+  if (post.error || list.error || mem.error) return blogPage('اطلاع‌رسانی', `<div class="msg err">${esc((post.error || list.error || mem.error).message)}</div>`);
+  const title = post.data.title, now = new Date(), today = todayIn('Asia/Tehran');
+  const hm = now.toLocaleTimeString('en-GB', {timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit'});
+  const y = toJal(today).y;
+  const when = (p, l, g) => `<div class="mu">${l}</div><div class="nwhen">${jdSel(p, y, y + 1, y, g)}<input type="time" id="${p}_t" value="${hm}"></div>`;
+  const opt = o => Object.entries(o).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  const hist = (list.data || []).map(n => {
+    const ppl = n.people || [], seen = ppl.filter(x => x.viewed).length, shown = ppl.filter(x => x.shown).length;
+    return `<div class="c">
+    <div class="row nob" style="padding:0"><b>${tehran(n.created_at)}</b>${swHtml('nt_' + n.id, n.active, `noticeToggle('${n.id}', this.checked)`)}</div>
+    <div class="mu">${n.active ? 'فعال' : 'غیرفعال'} · ${fa(ppl.length)} مخاطب</div>
+    ${n.use_push ? `<div>🔔 ${n.push_sent_at ? `ارسال شد ${tehran(n.push_sent_at)}${n.push_targets === null ? ' (نتیجه ثبت نشده)' : `: به ${fa(n.push_ok)} از ${fa(n.push_targets)} نفر`}` : 'ارسال نشده'}
+      ${!n.push_sent_at && n.active ? `<button class="small" onclick="sendNotice('${n.id}')">ارسال</button>` : ''}</div>` : ''}
+    ${n.use_popup ? `<div>🪟 ${NPAGES[n.page]} · ${n.mode === 'once' ? 'یک‌بار' : 'تا زمان مشاهده'}<div class="mu">${tehran(n.starts_at)} تا ${tehran(n.ends_at)}</div>
+      <details><summary>نمایش داده شده ${fa(shown)} · روی «مشاهده مطلب» زده ${fa(seen)}</summary>${ppl.map(x => `<div class="row"><span>${esc(x.name || '—')}</span><span class="mu">${x.viewed ? '✅ مشاهده کرد' : x.shown ? '👁 پاپ‌آپ را دید' : 'ندیده'}</span></div>`).join('')}</details></div>` : ''}</div>`;
+  }).join('');
+  blogPage('اطلاع‌رسانی', `<div class="c"><b>${esc(title)}</b>
+    <label class="mu">مخاطب<select id="n_aud" onchange="nAud()"><option value="all">تمام اعضا</option><option value="some">چند عضو انتخابی</option><option value="one">یک عضو</option></select></label>
+    <div id="n_mem" class="nmem" hidden>${(mem.data || []).map(x => `<label><input type="checkbox" value="${x.user_id}" onchange="nPick(this)"> ${esc(nmOf(x.profile))}</label>`).join('')}</div>
+    <div class="row"><span>🔔 نوتیفیکیشن (همین حالا ارسال می‌شود)</span>${swHtml('n_push', true, "$('#n_pbox').hidden=!this.checked")}</div>
+    <div id="n_pbox"><label class="mu">متن نوتیفیکیشن<textarea id="n_text" rows="2" maxlength="180">${esc(post.data.summary || 'مطلب جدید در مجله')}</textarea></label></div>
+    <div class="row"><span>🪟 پاپ‌آپ داخل برنامه</span>${swHtml('n_pop', false, "$('#n_obox').hidden=!this.checked")}</div>
+    <div id="n_obox" hidden><label class="mu">صفحه‌ی نمایش<select id="n_page">${opt(NPAGES)}</select></label>
+      ${when('n_s', 'شروع نمایش', today)}${when('n_e', 'پایان نمایش', addDays(today, 7))}
+      <label class="mu">تکرار<select id="n_mode">${opt({once: 'فقط یک‌بار برای هر کاربر', until_view: 'تا زمانی که مطلب را مشاهده کند'})}</select></label></div>
+    <button class="p big" data-b style="margin-top:12px" onclick="saveNotice()">ثبت و ارسال اطلاعیه</button></div>
+    ${hist ? '<h3>اطلاعیه‌های این مطلب</h3>' + hist : ''}`);
+}
+function nAud() { const v = $('#n_aud').value; $('#n_mem').hidden = v === 'all'; document.querySelectorAll('#n_mem input').forEach(i => i.checked = false); }
+function nPick(c) { if ($('#n_aud').value === 'one' && c.checked) document.querySelectorAll('#n_mem input').forEach(i => { if (i !== c) i.checked = false; }); }
+async function saveNotice() {
+  const aud = $('#n_aud').value, ids = [...document.querySelectorAll('#n_mem input:checked')].map(i => i.value);
+  const push = $('#n_push').checked, pop = $('#n_pop').checked;
+  const at = p => { const g = jdRead(p), t = $('#' + p + '_t').value; return g && t ? new Date(`${g}T${t}:00+03:30`).toISOString() : null; };
+  if (!push && !pop) return notify('حداقل یک روش را انتخاب کنید', false);
+  if (aud !== 'all' && !ids.length) return notify('مخاطب را انتخاب کنید', false);
+  if (pop && (!at('n_s') || !at('n_e') || at('n_e') <= at('n_s'))) return notify('تاریخ و ساعت پایان باید بعد از شروع باشد', false);
+  const {data, error} = await sb.rpc('notice_save', {p_post: S.noticePost, p_audience: aud, p_ids: ids, p_push: push, p_popup: pop,
+    p_page: $('#n_page').value, p_start: pop ? at('n_s') : null, p_end: pop ? at('n_e') : null, p_mode: $('#n_mode').value, p_text: $('#n_text').value.trim()});
+  if (error) return notify(error.message, false);
+  if (push) return sendNotice(data);
+  notify('اطلاعیه ثبت شد ✅'); noticePage();
+}
+async function sendNotice(id) {
+  const {data, error} = await sb.functions.invoke('chat-push', {body: {notice_id: id}});
+  if (error) notify('اطلاعیه ثبت شد ولی ارسال نوتیفیکیشن تأیید نشد؛ وضعیت را در فهرست ببینید', false);
+  else notify(`نوتیفیکیشن به ${fa(data.users)} از ${fa(data.targets)} نفر ارسال شد`);
+  noticePage();
+}
+async function noticeToggle(id, on) {
+  const {error} = await sb.rpc('notice_toggle', {p_id: id, p_on: on});
+  notify(error ? error.message : on ? 'اطلاعیه فعال شد' : 'اطلاعیه غیرفعال شد', !error); noticePage();
+}
+
+// ---- پاپ‌آپ سمت کاربر ----
+const dismissed = new Set();
+async function checkNotices() {
+  const ws = S.wid;
+  if (!ws || S.mode !== 'member' || document.hidden || $('#ntc')) return;
+  const {data, error} = await sb.rpc('my_popups', {p_ws: ws});
+  if (error || ws !== S.wid || $('#ntc') || $('#upd') || $('#modal')) return;
+  const n = (data || []).find(x => !dismissed.has(x.id) && (x.page === 'any' || x.page === S.tab) && !(S.tab === 'mag' && S.magSub === 'post' && S.magPostId === x.post_id));
+  if (!n) return;
+  const d = document.createElement('div'); d.id = 'ntc'; d.className = 'upbg';
+  const img = n.cover && /^https?:\/\//i.test(n.cover) ? `<img src="${esc(n.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+  d.innerHTML = `<div class="ntc" role="dialog"><button type="button" class="nx" aria-label="بستن">×</button>${img}<h3>${esc(n.title)}</h3>${n.summary ? `<p>${esc(n.summary)}</p>` : ''}<button type="button" class="p big">مشاهده مطلب</button></div>`;
+  d.querySelector('.nx').onclick = () => d.remove();
+  d.querySelector('.p').onclick = async () => { d.remove(); await sb.rpc('notice_mark', {p_id: n.id, p_viewed: true}); showPost(n.post_id); };
+  dismissed.add(n.id);
+  document.body.appendChild(d);
+  await sb.rpc('notice_mark', {p_id: n.id, p_viewed: false});
+}
+function showPost(id) { go('mag'); S.magCat = null; magOpen(id); }
+setInterval(checkNotices, 60000);
+document.addEventListener('visibilitychange', checkNotices);
+
 // ---- منوی کشویی ----
 const DRW_ICONS = {
   profile: TABI.profile, achieve: TABI.board, hist: TABI.hist, settings: TABI.admin, chat: TABI.chat,
@@ -1729,7 +1862,7 @@ function renderDrawer() {
     ${item('chat', 'پیام‌های شخصی' + (S.pmWs === S.wid && S.pmCount ? `</span><em class="cnt">${fa(S.pmCount)}</em><span>` : ''), "drawerGo('pm')", member)}
     ${item('leagues', 'لیگ‌ها', "drawerGo('wsList')")}
     ${item('logout', 'خروج از حساب', 'logout()', true, 'danger')}
-    <div class="drw-ver">نسخه ۶.۹</div>`;
+    <div class="drw-ver">نسخه ۷.۰</div>`;
 }
 function setPmBadge() {
   const n = S.pmWs === S.wid ? S.pmCount || 0 : 0, b = $('#mailbtn');
@@ -1824,7 +1957,7 @@ async function chatView(tab) {
 }
 /* ---------- چت گروهی ---------- */
 const EMO = '👍 ❤️ 🔥 😂 😍 👏 🎉 💪 🙏 😮 😢 😡 🤩 🥳 😎 🤔 👌 💯 ✨ 🌹 😊 😁 🤣 😉 😘 🥰 😅 😭 😴 🤯 🤗 🙌 🚀 ⭐ 🏆 ⚡'.split(' ');
-const emo = e => `<img class="emo" loading="lazy" draggable="false" alt="${e}" src="https://fonts.gstatic.com/s/e/notoemoji/latest/${[...e].map(c => c.codePointAt(0).toString(16)).join('_')}/512.webp" onerror="this.replaceWith(this.alt)">`;
+const emo = e => `<span class="emo">${e}</span>`;
 const plain = b => b.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '$1').replace(/\{c:#[0-9a-f]{6}\}|\{\/c\}|\*\*|__|~~/gi, '');
 function fmt(body) {
   const links = [];
@@ -2138,7 +2271,8 @@ async function dropPush() {
   } catch {}
 }
 // باز کردن چت از روی اعلان
-navigator.serviceWorker?.addEventListener('message', e => { if (e.data?.chatWs) { if (e.data.pm) S.chatTab = 'in'; openWs(e.data.chatWs, e.data.pm ? 'pm' : 'chat'); } });
+navigator.serviceWorker?.addEventListener('message', e => { if (e.data?.chatWs && e.data.post) return openWs(e.data.chatWs, 'mag').then(() => showPost(e.data.post));
+  if (e.data?.chatWs) { if (e.data.pm) S.chatTab = 'in'; openWs(e.data.chatWs, e.data.pm ? 'pm' : 'chat'); } });
 
 function pickRcp(btn) { document.querySelectorAll('.rcp').forEach(b => b.classList.remove('sel')); btn.classList.add('sel'); $('#msg_to').value = btn.dataset.v; }
 async function sendMsg() {
@@ -2574,6 +2708,7 @@ async function blogOpen(id) {
 async function admBlog() {
   const sub = S.blogSub;
   if (sub === 'cats') return blogCatsView();
+  if (sub === 'notice') return noticePage();
   if (sub === 'pub') return blogListView('published');
   if (sub === 'draft') return blogListView('draft');
   if (sub === 'new' || sub === 'edit') return blogEditor();
@@ -2601,7 +2736,7 @@ async function blogListView(status) {
       <div class="row nob" style="padding:6px 0 0"><span class="mu">فعال (نمایش داده شود)</span>${swHtml('ba_' + p.id, !off, `blogActive('${p.id}', this.checked)`)}</div>
       <div class="bl-act"><button class="small" onclick="blogOpen('${p.id}')">ویرایش</button>
       ${pub ? `<button class="small" onclick="window.open('${link}','_blank')">مشاهده</button><button class="small" onclick="blCopy('${link}')">کپی لینک</button>
-        <button class="small" data-b onclick="blogStatus('${p.id}','draft')">توقف انتشار</button>`
+        <button class="small" data-b onclick="blogStatus('${p.id}','draft')">توقف انتشار</button><button class="p small" onclick="openNotice('${p.id}')">📣 اطلاع‌رسانی</button>`
         : `<button class="p small" onclick="blogStatus('${p.id}','published')">انتشار</button>`}
       <button class="small danger" onclick="blogDel('${p.id}')">حذف</button></div></div>`;
   };
@@ -2899,8 +3034,9 @@ async function magDelComment(id) {
 
 const chatParam = new URLSearchParams(location.search).get('chat');
 const pmParam = new URLSearchParams(location.search).get('pm');
+const postParam = new URLSearchParams(location.search).get('npost');
 if (chatParam) history.replaceState(null, '', location.pathname);
-const APP_VER = '6.9';
+const APP_VER = '7.0';
 const newer = (a, b) => a.localeCompare(b, undefined, {numeric: true}) > 0;
 async function checkVersion() {
   if ($('#upd') || document.hidden) return;
@@ -2929,5 +3065,5 @@ async function refreshApp(btn) {
 checkVersion();
 setInterval(checkVersion, 600000);
 document.addEventListener('visibilitychange', checkVersion);
-boot(true).then(() => { if (chatParam && S.uid) return openWs(chatParam, pmParam ? 'pm' : 'chat'); }).catch(e => showFatal(e.message || String(e)));
+boot(true).then(() => { if (chatParam && S.uid) return postParam ? openWs(chatParam, 'mag').then(() => showPost(postParam)) : openWs(chatParam, pmParam ? 'pm' : 'chat'); }).catch(e => showFatal(e.message || String(e)));
 </script></body></html>
