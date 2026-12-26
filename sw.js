@@ -1,5 +1,5 @@
 // نسخه کش را هر بار که فایل‌ها تغییر می‌کنند بالا ببرید
-const CACHE = 'challeshkade-v14';
+const CACHE = 'challeshkade-v15';
 const CDN = 'challeshkade-cdn'; // کتابخانه و فونت با آدرس نسخه‌دار؛ بین نسخه‌ها نگه داشته می‌شود
 const SHELL = ['./', './index.html', './supabase.min.js', './manifest.json', './icon-192.png', './logo.png'];
 

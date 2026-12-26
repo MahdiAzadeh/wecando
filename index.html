@@ -443,6 +443,9 @@ body.chat #main{animation:none}
 #gtxt:empty{direction:rtl;text-align:right}
 #pinw{position:sticky;z-index:5}#pinw .pinbar{display:flex;align-items:center;gap:8px;margin:0 0 6px;background:var(--card);border-inline-start:3px solid var(--ac);box-shadow:0 4px 14px rgba(20,40,75,.14)}
 .pintxt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.pinx{flex:none;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:var(--acs);color:var(--tx)}
+.btxt a,.btxt a *,.pintxt a,.pintxt a *,#gtxt a,#gtxt a *{color:#1a6fe0!important;text-decoration:underline;cursor:pointer}
+@media(prefers-color-scheme:dark){.btxt a,.btxt a *,.pintxt a,.pintxt a *,#gtxt a,#gtxt a *{color:#6cb0ff!important}}
+.daysep{display:flex;justify-content:center;margin:10px 0 6px}.daysep span{font-size:.75em;color:var(--mu);background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:1px 12px}
 </style></head><body>
 <div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside>
 <script>
@@ -1719,7 +1722,7 @@ function renderDrawer() {
     ${item('chat', 'پیام‌ها', "drawerGo('pm')", member)}
     ${item('leagues', 'لیگ‌ها', "drawerGo('wsList')")}
     ${item('logout', 'خروج از حساب', 'logout()', true, 'danger')}
-    <div class="drw-ver">نسخه ۶.۷</div>`;
+    <div class="drw-ver">نسخه ۶.۸</div>`;
 }
 function drawerGo(k) {
   closeDrawer();
@@ -1798,11 +1801,25 @@ const emo = e => `<img class="emo" loading="lazy" draggable="false" alt="${e}" s
 const plain = b => b.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '$1').replace(/\{c:#[0-9a-f]{6}\}|\{\/c\}|\*\*|__|~~/gi, '');
 function fmt(body) {
   const links = [];
-  let h = esc(body).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, t, u) => `\u0001${links.push(`<a href="${u}" target="_blank" rel="noopener">${t}</a>`) - 1}\u0001`)
-    .replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>').replace(/__([\s\S]+?)__/g, '<i>$1</i>').replace(/~~([\s\S]+?)~~/g, '<s>$1</s>')
-    .replace(/\{c:(#[0-9a-f]{6})\}([\s\S]+?)\{\/c\}/gi, '<span style="color:$1">$2</span>');
-  return h.replace(/\u0001(\d+)\u0001/g, (_, i) => links[i]);
+  const hold = html => `\u0001${links.push(html) - 1}\u0001`;
+  const link = (u, t) => hold(`<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+  const style = h => {
+    h = h.replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>').replace(/__([\s\S]+?)__/g, '<i>$1</i>').replace(/~~([\s\S]+?)~~/g, '<s>$1</s>');
+    // از داخلی‌ترین رنگ شروع می‌شود تا رنگ‌های تودرتو هم درست شوند
+    let prev;
+    do { prev = h; h = h.replace(/\{c:(#[0-9a-f]{6})\}((?:(?!\{c:)[\s\S])*?)\{\/c\}/gi, '<span style="color:$1">$2</span>'); } while (h !== prev);
+    return h;
+  };
+  let h = esc(body).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, t, u) => link(u, style(t)))
+    // آدرسی که مستقیم تایپ یا پیست شده
+    .replace(/(?:https?:\/\/|www\.)(?:(?!\{\/c\}|\*\*|~~)[^\s<\u0001])+/gi, m => {
+      const u = m.replace(/[.,!?:;،؛؟)]+$/, '');
+      return link(/^www\./i.test(u) ? 'https://' + u : u, u) + m.slice(u.length);
+    });
+  return style(h).replace(/\u0001(\d+)\u0001/g, (_, i) => links[i]);
 }
+const dayOf = t => new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(t));
+const dayLabel = d => fd(d, {weekday: 'long', day: 'numeric', month: 'long', year: toJal(d).y !== toJal(dayOf(Date.now())).y ? 'numeric' : undefined});
 const bigEmoji = b => /^(?:\p{Extended_Pictographic}\uFE0F?){1,3}$/u.test(b.trim()) && b.trim().match(/\p{Extended_Pictographic}\uFE0F?/gu);
 
 async function readState() {
@@ -1878,11 +1895,13 @@ async function loadChat(first) {
   const msgs = (data || []).reverse(), byId = {}; msgs.forEach(x => byId[x.id] = x); S.msgCache = byId;
   const firstNew = first ? msgs.find(x => isUnread(x, S.lastRead))?.id : S.firstNew;
   S.firstNew = firstNew;
+  let lastDay = '';
   const html = msgs.map(x => {
+    const day = dayOf(x.created_at), sep = day !== lastDay ? `<div class="daysep"><span>${dayLabel(day)}</span></div>` : ''; lastDay = day;
     const mine = x.sender_id === S.uid, par = byId[x.reply_to], big = bigEmoji(x.body), rx = {};
     (x.message_reactions || []).forEach(r => (rx[r.emoji] ??= []).push(r.user_id));
     const t = new Date(x.created_at).toLocaleTimeString('fa-IR', {timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit'});
-    return `${x.id === firstNew ? '<div class="newline">پیام‌های خوانده‌نشده</div>' : ''}<div class="bub ${mine ? 'me' : ''}" id="m${x.id}" data-id="${x.id}">
+    return `${sep}${x.id === firstNew ? '<div class="newline">پیام‌های خوانده‌نشده</div>' : ''}<div class="bub ${mine ? 'me' : ''}" id="m${x.id}" data-id="${x.id}">
       ${mine ? '' : `<div class="bn">${esc(S.NAME[x.sender_id] || '—')}</div>`}
       ${par ? `<div class="quote" data-go="${par.id}">${esc(S.NAME[par.sender_id] || '—')}: ${esc(plain(par.body).slice(0, 60))}</div>` : ''}
       <div class="btxt ${big ? 'big' : ''}" dir="auto">${big ? big.map(emo).join('') : fmt(x.body)}</div>
@@ -1892,7 +1911,7 @@ async function loadChat(first) {
   const stick = !first && atBottom(), newestChanged = S.lastId !== msgs.at(-1)?.id;
   S.lastHtml = html; S.lastId = msgs.at(-1)?.id; box.innerHTML = html;
   const pin = msgs.filter(x => x.pinned).pop();
-  $('#pinw').innerHTML = pin ? `<div class="pinbar"><div class="pintxt" onclick="goMsg(${pin.id})">📌 ${esc(S.NAME[pin.sender_id] || '—')}: ${esc(plain(pin.body).slice(0, 120))}</div>${S.isAdmin ? `<button type="button" class="pinx" aria-label="برداشتن پین" onclick="togglePin(${pin.id},true)">×</button>` : ''}</div>` : '';
+  $('#pinw').innerHTML = pin ? `<div class="pinbar"><div class="pintxt" dir="auto" onclick="if(!event.target.closest('a'))goMsg(${pin.id})">📌 ${esc(S.NAME[pin.sender_id] || '—')}: ${fmt(pin.body)}</div>${S.isAdmin ? `<button type="button" class="pinx" aria-label="برداشتن پین" onclick="togglePin(${pin.id},true)">×</button>` : ''}</div>` : '';
   const head = document.querySelector('.top')?.offsetHeight || 60;
   $('#pinw').style.top = head + 'px';
   box.querySelectorAll('.bub').forEach(b => {
@@ -2035,7 +2054,7 @@ function toMarks(n) {
     if (tag === 'I' || tag === 'EM') t = `__${t}__`;
     if (tag === 'S' || tag === 'STRIKE' || tag === 'DEL') t = `~~${t}~~`;
     if (/^#[0-9a-f]{6}$/i.test(col) && n.id !== 'gtxt') t = `{c:${col}}${t}{/c}`;
-    if (tag === 'A') t = `[${t}](${n.getAttribute('href')})`;
+    if (tag === 'A') t = /^(https?:\/\/|www\.)/i.test(n.textContent) ? n.textContent : `[${t}](${n.getAttribute('href')})`;
   }
   if ((tag === 'DIV' || tag === 'P') && n.id !== 'gtxt' && n.previousSibling) t = '\n' + t;
   return t;
