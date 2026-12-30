@@ -11,9 +11,23 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <script src="./supabase.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" crossorigin="anonymous" media="print" onload="this.media='all'">
+<script>
+const THEME_MQ = matchMedia('(prefers-color-scheme: dark)');
+function themePref() { try { return localStorage.getItem('wcd_theme') || 'auto'; } catch (e) { return 'auto'; } }
+function applyTheme(t) {
+  t = t || themePref();
+  const d = t === 'dark' || (t === 'auto' && THEME_MQ.matches);
+  document.documentElement.dataset.theme = d ? 'dark' : 'light';
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.dataset.light = m.dataset.light || m.content; m.content = d ? '#0f1830' : m.dataset.light; });
+  window.dispatchEvent(new Event('themechange'));
+}
+applyTheme();
+window.addEventListener('themechange', () => { if (window.__pal !== undefined) applyPalette(window.__pal); });
+THEME_MQ.addEventListener?.('change', () => applyTheme());
+</script>
 <style>
 :root{--bg:#f3f7f4;--card:#fff;--tx:#1d2a23;--mu:#6b7a72;--ac:#2f9e6b;--ac2:#1f7a52;--bd:#e3e9e4;--wait:#b7791f;--today:#fff4d6}
-@media(prefers-color-scheme:dark){:root{--bg:#111815;--card:#1b2520;--tx:#e8eee9;--mu:#93a39a;--bd:#2b3731;--wait:#e0a84a;--today:#3a3320}}
+:root[data-theme="dark"]{--bg:#111815;--card:#1b2520;--tx:#e8eee9;--mu:#93a39a;--bd:#2b3731;--wait:#e0a84a;--today:#3a3320}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0 auto;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--tx);padding:12px 12px 96px;max-width:680px;line-height:1.7}
 h1{font-size:1.35em;margin:2px 0}h2{font-size:1.2em;margin:6px 0}h3{margin:4px 0 8px;font-size:1.05em}
@@ -96,7 +110,7 @@ th.today,td.today{background:var(--today);font-weight:700}
 .bdg.warn{background:#b7791f}
 .admhead{display:flex;align-items:center;gap:10px;margin:6px 0 8px;flex-wrap:wrap}.admhead h2{margin:0;font-size:1.15em}
 :root{--bg:#f3f7fd;--card:#ffffff;--tx:#14284b;--mu:#7b87a1;--ac:#2f7bf6;--ac2:#17305f;--bd:#e5ecf7;--wait:#c27c12;--today:#fff4d6}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1830;--card:#18243f;--tx:#e8eefc;--mu:#93a0bf;--ac:#4d8dff;--ac2:#2a4a8a;--bd:#263559;--wait:#e0a84a;--today:#3a3320}}
+:root[data-theme="dark"]{--bg:#0f1830;--card:#18243f;--tx:#e8eefc;--mu:#93a0bf;--ac:#4d8dff;--ac2:#2a4a8a;--bd:#263559;--wait:#e0a84a;--today:#3a3320}
 body{background:linear-gradient(180deg,#e4edff 0,var(--bg) 340px);padding:12px 12px 120px;max-width:680px}
 .top{margin:6px 2px 10px}
 .top span{font-size:1.05em;font-weight:800}
@@ -444,7 +458,7 @@ body.chat #main{animation:none}
 #pinw{position:sticky;z-index:5}#pinw .pinbar{display:flex;align-items:center;gap:8px;margin:0 0 6px;background:var(--card);border-inline-start:3px solid var(--ac);box-shadow:0 4px 14px rgba(20,40,75,.14)}
 .pintxt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.pinx{flex:none;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:var(--acs);color:var(--tx)}
 .btxt a,.btxt a *,.pintxt a,.pintxt a *,#gtxt a,#gtxt a *{color:#1a6fe0!important;text-decoration:underline;cursor:pointer}
-@media(prefers-color-scheme:dark){.btxt a,.btxt a *,.pintxt a,.pintxt a *,#gtxt a,#gtxt a *{color:#6cb0ff!important}}
+:root[data-theme="dark"] .btxt a,:root[data-theme="dark"] .btxt a *,:root[data-theme="dark"] .pintxt a,:root[data-theme="dark"] .pintxt a *,:root[data-theme="dark"] #gtxt a,:root[data-theme="dark"] #gtxt a *{color:#6cb0ff!important}
 .daysep{display:flex;justify-content:center;margin:10px 0 6px}.daysep span{font-size:.75em;color:var(--mu);background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:1px 12px}
 .hbtns{margin-inline-start:auto;display:flex;gap:8px;align-items:center}.hbtns .prof-btn{margin:0;overflow:hidden}.prof-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .mail-btn,.hbtns .prof-btn{width:44px;height:44px;padding:0;flex:none;border:0;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--tx);box-shadow:0 2px 10px rgba(20,40,75,.1);position:relative}
@@ -459,6 +473,32 @@ body.chat #main{animation:none}
 .nwhen{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.nwhen .jd{width:100%}.nwhen .jd select{padding:10px 4px}.nwhen input{width:100%}
 .ntc{position:relative;background:var(--card);color:var(--tx);border-radius:22px;padding:16px;width:min(340px,100%);max-height:85vh;overflow:auto;animation:popIn .3s}.ntc img{width:100%;max-height:200px;object-fit:cover;border-radius:14px}.ntc h3{margin:10px 0 4px}
 .ntc .nx{position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;padding:0;border-radius:50%;border:0;background:var(--card);box-shadow:0 2px 8px #0004}
+:root[data-theme="dark"]{color-scheme:dark;--acs:color-mix(in srgb,var(--ac) 24%,#18243f);--field:#111c33;--soft:#142039;--line:#263559}
+:root[data-theme="dark"] body{background:linear-gradient(180deg,#14224a 0,var(--bg) 340px)}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,:root[data-theme="dark"] .jd select,:root[data-theme="dark"] .linkbtn{background:var(--field);color:var(--tx);border-color:var(--line)}
+:root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#7786a8}
+:root[data-theme="dark"] .stat{background:linear-gradient(135deg,var(--acs),var(--card))}
+:root[data-theme="dark"] .ring{background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--line) 0)}
+:root[data-theme="dark"] .row,:root[data-theme="dark"] td,:root[data-theme="dark"] th,:root[data-theme="dark"] .drw-item,:root[data-theme="dark"] .msgb{border-bottom-color:var(--line)}
+:root[data-theme="dark"] .tabs{background:rgba(24,36,63,.88);border-color:var(--line)}
+:root[data-theme="dark"] .lg-scroll,:root[data-theme="dark"] .lg-next{background:var(--soft)}
+:root[data-theme="dark"] .lgt td{background:var(--card)}
+:root[data-theme="dark"] .lgt tr.me td{background:var(--acs)}
+:root[data-theme="dark"] .lg-track{background:var(--line)}
+:root[data-theme="dark"] .ch input[type=checkbox]{border-color:#52648f}
+:root[data-theme="dark"] .ch input[type=checkbox]:checked{border-color:#24b56a}
+:root[data-theme="dark"] .err,:root[data-theme="dark"] .drw-item.danger .drw-ic{background:#4a1f26;color:#ffb4b4}
+:root[data-theme="dark"] .ok{background:#163d2b;color:#9fe6bd}
+:root[data-theme="dark"] .banner{background:#3d3215;color:#ffd98a}
+:root[data-theme="dark"] .badge-inv{background:#2b3a5c;color:#c5d0ea}
+:root[data-theme="dark"] .rcp{color:#c5d0ea}
+:root[data-theme="dark"] button.danger,:root[data-theme="dark"] .avb.del,:root[data-theme="dark"] .pop .pmenu button.danger,:root[data-theme="dark"] .plt td.bad{color:#ff8a8a}
+:root[data-theme="dark"] .plt td.ok{color:#63d99a}
+:root[data-theme="dark"] button.dark{background:#e8eefc;color:#14284b}
+:root[data-theme="dark"] .pop .estrip,:root[data-theme="dark"] .pop .pmenu,:root[data-theme="dark"] .pop .egrid,:root[data-theme="dark"] .pop.emenu,:root[data-theme="dark"] .emenu,:root[data-theme="dark"] .pop.contact,:root[data-theme="dark"] .upbox,:root[data-theme="dark"] .ntc,:root[data-theme="dark"] .mbox{border:1px solid var(--line)}
+.thm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.thm button{padding:10px 4px}.thm button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+:root[data-theme="dark"] button.p{background:var(--ac);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 55%,#000)}
+:root[data-theme="dark"] .thm button.on,:root[data-theme="dark"] .bub.me .quote{color:#fff}
 </style></head><body>
 <div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside>
 <script>
@@ -1035,7 +1075,9 @@ const THEMES = [
   {key: 'rose', name: 'صورتی', primary: '#d1537f', dark: '#6e1f40'}];
 const themeObj = () => { const key = S.themeDraft || S.ws?.palette?.key || 'blue'; const t = THEMES.find(x => x.key === key) || THEMES[0]; return {key: t.key, primary: t.primary, dark: t.dark}; };
 function pickTheme(k) { S.themeDraft = k; document.querySelectorAll('.theme').forEach(b => b.classList.toggle('sel', b.dataset.k === k)); }
-function applyPalette(p) { const th = THEMES.find(t => t.key === p?.key) || THEMES[0]; const r = document.documentElement.style; r.setProperty('--ac', p?.primary || th.primary); r.setProperty('--ac2', p?.dark || th.dark); }
+function applyPalette(p) { const th = THEMES.find(t => t.key === p?.key) || THEMES[0]; const r = document.documentElement.style; window.__pal = p; const c = p?.primary || th.primary;
+  // روی زمینه‌ی تیره رنگ لیگ کمی روشن‌تر می‌شود تا خوانا بماند
+  r.setProperty('--ac', document.documentElement.dataset.theme === 'dark' ? `color-mix(in srgb, ${c} 78%, #fff)` : c); r.setProperty('--ac2', p?.dark || th.dark); }
 // دوره جاری (مرحله‌ی ۷ روزه‌ای که امروز در آن است؛ اگر نیست، نزدیک‌ترین)
 function curPeriod() {
   const open = S.weeks.filter(w => w.status !== 'closed');
@@ -1862,7 +1904,7 @@ function renderDrawer() {
     ${item('chat', 'پیام‌های شخصی' + (S.pmWs === S.wid && S.pmCount ? `</span><em class="cnt">${fa(S.pmCount)}</em><span>` : ''), "drawerGo('pm')", member)}
     ${item('leagues', 'لیگ‌ها', "drawerGo('wsList')")}
     ${item('logout', 'خروج از حساب', 'logout()', true, 'danger')}
-    <div class="drw-ver">نسخه ۷.۰</div>`;
+    <div class="drw-ver">نسخه ۷.۱</div>`;
 }
 function setPmBadge() {
   const n = S.pmWs === S.wid ? S.pmCount || 0 : 0, b = $('#mailbtn');
@@ -1906,8 +1948,16 @@ async function achieveView() {
 }
 
 // ---- تنظیمات ----
+function setTheme(t) {
+  try { localStorage.setItem('wcd_theme', t); } catch (e) {}
+  applyTheme(t);
+  document.querySelectorAll('.thm button').forEach(b => { b.classList.toggle('on', b.dataset.t === t); b.setAttribute('aria-pressed', b.dataset.t === t); });
+}
 function settingsView() {
-  $('#main').innerHTML = `<div class="c"><h3>تغییر رمز ورود</h3>
+  const cur = themePref();
+  $('#main').innerHTML = `<div class="c"><h3>ظاهر برنامه</h3><div class="thm">${[['light', '☀️ روشن'], ['dark', '🌙 تیره'], ['auto', '📱 خودکار']].map(([k, l]) => `<button type="button" data-t="${k}" class="${cur === k ? 'on' : ''}" aria-pressed="${cur === k}" onclick="setTheme('${k}')">${l}</button>`).join('')}</div>
+    <p class="mu" style="margin:8px 0 0">«خودکار» از تنظیم گوشی پیروی می‌کند.</p></div>
+    <div class="c"><h3>تغییر رمز ورود</h3>
     <div class="f"><label class="full">رمز جدید ۵ رقمی<input id="p_pin" type="password" inputmode="numeric" maxlength="5" dir="ltr"></label></div>
     <button class="p big" style="margin-top:10px" onclick="changePin()">ذخیره رمز جدید</button></div>
     <div class="c"><h3>حذف حساب کاربری</h3><p class="mu">با حذف حساب کاربری، از این لیگ خارج می‌شوید.</p>
@@ -3036,7 +3086,7 @@ const chatParam = new URLSearchParams(location.search).get('chat');
 const pmParam = new URLSearchParams(location.search).get('pm');
 const postParam = new URLSearchParams(location.search).get('npost');
 if (chatParam) history.replaceState(null, '', location.pathname);
-const APP_VER = '7.0';
+const APP_VER = '7.1';
 const newer = (a, b) => a.localeCompare(b, undefined, {numeric: true}) > 0;
 async function checkVersion() {
   if ($('#upd') || document.hidden) return;
