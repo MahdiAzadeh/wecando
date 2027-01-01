@@ -499,6 +499,31 @@ body.chat #main{animation:none}
 .thm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.thm button{padding:10px 4px}.thm button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 :root[data-theme="dark"] button.p{background:var(--ac);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 55%,#000)}
 :root[data-theme="dark"] .thm button.on,:root[data-theme="dark"] .bub.me .quote{color:#fff}
+
+.lv{background:var(--card);border:1px solid var(--bd);border-radius:18px;margin:10px 0;scroll-margin-top:12px}
+.lv.open{border-color:var(--ac)}
+.lv-head,.it-head{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;text-align:start;color:var(--tx)}
+.lv-head{padding:14px 12px;flex-wrap:wrap}.lv-arrow{color:var(--mu);transition:transform .2s;transform:rotate(90deg)}
+.lv.open>.lv-head>.lv-arrow,.it.open>.it-head>.lv-arrow{transform:none}
+.lv-meta{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:.85em}
+.lv-sum small{color:var(--mu)}
+.lv-st,.rq{border-radius:999px;padding:1px 9px;font-size:.8em;font-weight:700;white-space:nowrap;border:1px solid currentColor}
+.lv-st.ok,.rq.approved{color:#2f9e6b}.lv-st.bad,.lv-st.dirty,.rq.pending{color:#d0812a}.rq.rejected{color:#d9534f}.rq.cancelled{color:var(--mu)}
+.lv-body{padding:0 12px 14px}.lv-body h4{margin:14px 0 6px;font-size:.95em}
+.lv-goal{display:flex;align-items:flex-end;gap:6px}.lv-goal label{flex:1;font-size:.8em;color:var(--mu);text-align:center;min-width:0}
+.lv-goal input,.lv-goal output{display:block;width:100%;height:44px;text-align:center;font-size:1.15rem;padding:0;color:var(--tx)}
+.lv-goal output{line-height:44px;font-weight:800;background:var(--acs);border-radius:12px}.lv-goal input[readonly]{border-style:dashed}.lv-goal i{font-style:normal;line-height:44px;color:var(--mu)}
+.it{border:1px solid var(--bd);border-radius:14px;margin:6px 0}
+.it-head{padding:9px 10px}.it-dot{width:10px;height:10px;border-radius:50%;flex:none}.it-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.it-t small{color:var(--mu);margin-inline-start:6px;font-size:.75em}.it-p{min-width:28px;text-align:center;background:var(--acs);color:var(--ac);border-radius:8px}
+.it-body{padding:0 10px 10px}.it-act{flex-direction:row!important;align-items:center}.it-act input{width:auto}
+.lv-acts{display:flex;gap:8px}.lv-acts button{flex:1;padding:9px 6px}
+.lv-add{width:100%;border:1.5px dashed var(--bd);background:none;color:var(--tx)}
+.lv .plt .pl-name{white-space:normal;min-width:84px;max-width:110px;line-height:1.5}.lv .plt th,.lv .plt td{padding:6px 3px}
+.cp-h{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.cp{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--bd)}.cp input{width:22px;height:22px;flex:none}.cp span{flex:1}.cp small{display:block;color:var(--mu)}
+.cp-foot{position:sticky;bottom:-16px;background:var(--card);display:flex;gap:8px;padding:12px 0}.cp-foot .p{flex:1}.cp-foot .p:disabled{opacity:.5}
+.tabs button.pend,.tabs button.pend svg{color:#e8833a}
 </style></head><body>
 <div id="app"></div><div id="drw-bg" onclick="closeDrawer()"></div><aside id="drw"></aside>
 <script>
@@ -898,7 +923,7 @@ async function wsListView() {
       <label>نوع<select id="n_vis"><option value="public">عمومی</option><option value="private">خصوصی</option></select></label>
       <label>تعداد مراحل (هفته)<input id="n_periods" inputmode="numeric" value="${fa(12)}"></label>
       <label>ظرفیت اعضا<input id="n_max" inputmode="numeric" value="${fa(30)}"></label>
-      <div class="full"><div class="mu" style="font-size:.85em">شنبه‌ی اولین مرحله (شمسی)</div>${jdSel('n_s', 1405, 1410, 1405)}</div>
+      <div class="full"><div class="mu" style="font-size:.85em">شنبه‌ی اولین هفته (شمسی)</div>${jdSel('n_s', 1405, 1410, 1405)}</div>
       <label class="full">شماره موبایل ادمین لیگ<input id="n_phone" inputmode="numeric" dir="ltr"></label></div>
       <button class="p big" style="margin-top:10px" onclick="createWs()">ساخت لیگ</button></div>
     <div class="c"><h3>همه لیگ‌ها</h3>${all.map(w => `<div class="row"><div><b>${esc(w.name)}</b> <span class="tag">${esc(w.code)}</span>
@@ -986,7 +1011,7 @@ async function createWs() {
 }
 async function setStatus(id, st) {
   const {error} = await sb.rpc('set_workspace_status', {p_ws: id, p_status: st});
-  notify(error ? error.message : (st === 'active' ? 'لیگ فعال شد؛ مرحله جاری از نو شروع شد.' : 'لیگ متوقف شد.'), !error); boot();
+  notify(error ? error.message : (st === 'active' ? 'لیگ فعال شد؛ هفته‌ی جاری از نو شروع شد.' : 'لیگ متوقف شد.'), !error); boot();
 }
 async function changeMax(id, cur) {
   const v = normD(prompt('ظرفیت جدید (فعلی: ' + cur + ')', cur)); if (!v) return;
@@ -1016,14 +1041,15 @@ async function fetchWs(id) {
     sb.from('submissions').select('challenge_id,completed,activity_date').eq('workspace_id', id).eq('member_id', S.uid).gte('activity_date', addDays(t, -1)),
     of('level_bonus'),
     sb.rpc('day_ids_for_me', {p_ws: id, p_date: t}),
-    sb.from('daily_scores').select('activity_date,daily_total').eq('workspace_id', id).eq('member_id', S.uid).gte('activity_date', addDays(t, -8))]);
-  const [wr, mm, ch, cats, wk, fl, sub, lbr, ids, sc] = res;
+    sb.from('daily_scores').select('activity_date,daily_total').eq('workspace_id', id).eq('member_id', S.uid).gte('activity_date', addDays(t, -8)),
+    of('level_settings'), of('level_plan')]);
+  const [wr, mm, ch, cats, wk, fl, sub, lbr, ids, sc, ls, lp] = res;
   if (wr.error || !wr.data) return {fail: 'این لیگ در دسترس نیست'};
   if (res.some((r, i) => r.error && i !== 8)) return {fail: 'خطا در دریافت اطلاعات لیگ'};
   const today = todayIn(wr.data.tz), member = mm.data?.status === 'active';
   let todayIds = member ? ids.data || [] : null;
   if (member && today !== t) todayIds = (await sb.rpc('day_ids_for_me', {p_ws: id, p_date: today})).data || [];
-  return {today, w: wr.data, M: mm.data || null, todayIds, ch: ch.data || [], cats: cats.data || [], weeks: wk.data || [], fields: fl.data || [], sub: sub.data || [], lb: lbr.data || [], scores: sc.data || []};
+  return {today, w: wr.data, M: mm.data || null, todayIds, ch: ch.data || [], cats: cats.data || [], weeks: wk.data || [], fields: fl.data || [], sub: sub.data || [], lb: lbr.data || [], scores: sc.data || [], ls: ls.data || [], lp: lp.data || []};
 }
 function applyWs(id, d) {
   const w = d.w, M = d.M;
@@ -1031,6 +1057,8 @@ function applyWs(id, d) {
   S.isMember = !!M && M.status === 'active';
   S.mode = S.isMember ? 'member' : (M ? 'archive' : 'guest');
   S.isAdmin = S.isSuper || (S.isMember && M.role === 'admin');
+  S.ls = {}; (d.ls || []).forEach(x => S.ls[x.level] = {points: x.points, bonus: x.bonus});
+  S.lp = {}; (d.lp || []).forEach(x => ((S.lp[x.level] ??= {})[x.dow] ??= []).push(x.challenge_id));
   S.lb = {}; d.lb.forEach(x => S.lb[x.week_start + '|' + x.level] = {mode: x.mode, value: x.value});
   S.ch = d.ch.filter(c => !c.deleted_at); S.cats = d.cats; S.weeks = d.weeks; S.fields = d.fields;
   const subToday = d.sub.filter(r => r.activity_date === S.today);
@@ -1086,7 +1114,12 @@ function curPeriod() {
 }
 const lvlChallenges = L => S.ch.filter(c => c.level === L && c.is_active);
 const lvlSum = L => lvlChallenges(L).reduce((s, c) => s + c.base_points, 0);
-const lvlBonusVal = (L, total) => { const P = curPeriod(); const b = P ? S.lb?.[P.start_date + '|' + L] : null; if (!b) return 0; return b.mode === 'fixed' ? b.value : Math.floor(total * b.value / 100); };
+const lvlBonusVal = (L, total) => {
+  const P = curPeriod(), b = P ? S.lb?.[P.start_date + '|' + L] : null;
+  if (b) return b.mode === 'fixed' ? b.value : Math.floor(total * b.value / 100);
+  const a = S.ls?.[1], c = S.ls?.[L];
+  return !a || !c ? 0 : L === 1 ? a.bonus : Math.max(0, a.points + a.bonus - c.points);
+};
 const lvlBonus = L => lvlBonusVal(L, lvlSum(L));
 const lvlWin = (L, sum) => { sum = sum ?? lvlSum(L); return Math.round((sum + lvlBonusVal(L, sum)) * 7 * S.ws.win_percent / 100); };
 // چالش‌های همان روز برای عضو (اگر برنامه‌ای نباشد، همه‌ی چالش‌های فعال مرحله)
@@ -1117,7 +1150,7 @@ function render() {
   closePops(); document.body.classList.toggle('chat', S.tab === 'chat'); chatBadge(); setPmBadge(); pmBadge(); if (S.mode === 'member') { quietPush(); setTimeout(checkNotices, 700); }
   $('#main').innerHTML = loaderHtml();
   ({submit: submitView, board: boardView, hist: histView, profile: profileView, admin: adminView, chat: groupChatView, pm: chatView, achieve: achieveView, settings: settingsView, mag: magView})[S.tab]();
-  magNav();
+  magNav(); admBadge();
 }
 function go(k) { clearInterval(S.gTimer); clearInterval(S.cdTimer); S.tab = k; if (k !== 'profile') S.viewId = null; if (k === 'admin') { S.adminSub = null; S.blogSub = null; S.blogEdit = null; }
   if (k === 'mag') S.magSub = null; S.edit = null; render(); }
@@ -1132,8 +1165,8 @@ function submitView() {
   const catOf = c => S.cats.find(k => k.id === c.category_id);
   $('#main').innerHTML = `<div id="sum"></div>
   ${notStarted ? `<div class="c"><b>ثبت شما از ${fd(S.M.active_from, {day: 'numeric', month: 'long'})} شروع می‌شود.</b></div>` : ''}
-  ${!inPeriod && !notStarted ? '<div class="c mu">امروز در هیچ مرحله‌ای از این لیگ نیست.</div>' : ''}
-  <div class="c"><div class="mu">چالش‌های مرحله ${fa(L)} — <b>${fd(S.today, {weekday: 'long', day: 'numeric', month: 'long'})}</b></div>
+  ${!inPeriod && !notStarted ? '<div class="c mu">امروز در هیچ هفته‌ای از این لیگ نیست.</div>' : ''}
+  <div class="c"><div class="mu">چالش‌های سطح ${fa(L)} — <b>${fd(S.today, {weekday: 'long', day: 'numeric', month: 'long'})}</b></div>
   ${a.map(c => `<label class="ch" style="--cc:${catOf(c)?.color || '#9aa6bf'}"><input type="checkbox" value="${c.id}" ${S.done.has(c.id) ? 'checked' : ''} onchange="tickFx(this)">${chIcon(catOf(c))}
     <span class="ct">${esc(c.title)}${c.description || c.link ? `<span class="bang" onclick="event.preventDefault();event.stopPropagation();showInfo('${c.id}')">!</span>` : ''}<small>${catOf(c) ? esc(catOf(c).name) : ''}</small></span>
     <b class="pt">${fa(c.base_points)}+</b></label>`).join('')}
@@ -1347,7 +1380,7 @@ async function histView() {
   const editable = d => canEdit && P && d >= P.start_date && d <= P.end_date && d < S.today && P.status !== 'closed';
   m.innerHTML = (S.edit && canEdit ? editCard() : '') + `<div class="c"><h3>روزهای عضویت شما</h3>
   <p class="mu">عضو از ${fd(from, {day: 'numeric', month: 'long', year: 'numeric'})} · ${fa(Math.max(1, Math.round((ms(S.today) - ms(from)) / DAY) + 1))} روز</p>
-  <p class="mu">ویرایش فقط برای روزهای مرحله جاری است و پس از تایید ادمین اعمال می‌شود.</p>
+  <p class="mu">ویرایش فقط برای روزهای هفته‌ی جاری است و پس از تایید ادمین اعمال می‌شود.</p>
   ${days.length ? days.map(d => {
     const r = sMap[d], waiting = pSet.has(d);
     return `<div class="row ${waiting ? 'dwait' : ''}"><div><div>${fd(d, {weekday: 'long', day: 'numeric', month: 'long'})}</div>
@@ -1467,13 +1500,9 @@ async function leaveWs() {
 
 /* ---------- مدیریت لیگ ---------- */
 const LEVEL_OK = () => {
-  const top = topLevel(); const probs = [];
+  const top = topLevel();
   if (!top) return ['هیچ چالشی تعریف نشده است'];
-  for (let g = 1; g <= top; g++) {
-    if (!lvlChallenges(g).length) probs.push(`سطح ${fa(g)} چالش فعال ندارد`);
-    else if (g > 1 && lvlSum(g) !== lvlSum(1)) probs.push(`جمع امتیاز سطح ${fa(g)} (${fa(lvlSum(g))}) باید برابر سطح ۱ (${fa(lvlSum(1))}) باشد`);
-  }
-  return probs;
+  return [...Array(top)].map((_, i) => i + 1).filter(g => !serverReady(g)).map(g => `سطح ${fa(g)} کامل نیست`);
 };
 // ---- مدیریت لیگ: صفحه اصلی با کاشی‌ها و صفحه‌های جدا ----
 const ADM = [
@@ -1512,7 +1541,8 @@ async function admReq() {
   const names = {}; pendM.forEach(x => names[x.user_id] = nmOf(x.profile));
   const ids = [...new Set(pendD.map(r => r.member_id))].filter(id => !names[id]);
   if (ids.length) { const {data} = await sb.from('memberships').select('user_id,profile').eq('workspace_id', S.wid).in('user_id', ids); (data || []).forEach(x => names[x.user_id] = nmOf(x.profile)); }
-  admPage('درخواست‌ها', section(`درخواست عضویت (${fa(pendM.length)})`, pendM.map(x => { const p = x.profile || {}; return `<div class="c" style="margin:8px 0">
+  admBadge();
+  admPage('درخواست‌ها', `<button type="button" class="lv-add" style="margin:0 0 8px" onclick="openAdm('hist')">تاریخچه‌ی درخواست‌ها</button>` + section(`درخواست عضویت (${fa(pendM.length)})`, pendM.map(x => { const p = x.profile || {}; return `<div class="c" style="margin:8px 0">
     <div class="row nob" style="justify-content:flex-start">${av(p, 48)}<b>${esc(nmOf(p))}</b></div>
     <div class="mu">${Object.entries(p).filter(([k]) => k !== 'avatar').map(([k, v]) => `${FIELDS[k]?.l || k}: ${k === 'birth_date' ? fd(v, {year: 'numeric', month: 'long', day: 'numeric'}) : esc(v)}`).join(' · ')}</div>
     <div style="display:flex;gap:8px;margin-top:6px"><button class="p small" onclick="decideMember('${x.user_id}',true)">تایید</button><button class="small" onclick="decideMember('${x.user_id}',false)">رد</button></div></div>`; }))
@@ -1582,16 +1612,232 @@ function fallbackCopy(t, cb) {
 }
 
 async function admCh() {
-  const probs = LEVEL_OK();
-  admPage('چالش‌ها و سطح‌ها', `<div class="c"><p class="mu">سطح ۱ شروع است. جمع امتیاز هر سطح باید برابر سطح ۱ باشد. سطح‌هایی که اولین عضو به آن رسیده قفل‌اند.</p>
-  ${probs.length ? `<div class="banner">${probs.map(esc).join('<br>')}</div>` : '<div class="chip">تنظیم سطح‌ها کامل است</div>'}</div>
-  <div id="lv-editor">${levelEditorHtml()}</div>
-  <button class="ghost2" style="width:100%;margin-top:8px" onclick="addLevel()">افزودن سطح جدید</button>
-  <button class="p big" style="margin-top:8px" onclick="saveLevels()">ذخیره چالش‌ها و سطح‌ها</button>
-  <p class="mu">هر مرحله در پایان هفته بسته می‌شود و مرحله جدید آغاز می‌شود.</p>`);
-  $('#main').insertAdjacentHTML('beforeend', '<div id="planBox"></div>');
-  loadPlanner();
+  if (!S.E || S.E.ws !== S.wid) S.E = {ws: S.wid, open: null, item: null, lv: {}};
+  admPage('چالش‌ها و سطح‌ها', `<p class="mu">مجموع امتیاز روزانه (چالش + پاداش) را سطح ۱ تعیین می‌کند و بقیه‌ی سطح‌ها همان است. برنامه‌ی هر سطح هر هفته تکرار می‌شود.</p><div id="lvbox"></div>`);
+  drawLevels();
 }
+const WD = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+const WDS = ['ش', '۱ش', '۲ش', '۳ش', '۴ش', '۵ش', 'ج'];
+const numOf = v => { const t = normD(v); return /^\d+$/.test(t) ? +t : null; };
+const newKey = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const lvLocked = g => g <= S.ws.levels_started;
+const dayTarget = () => S.ls?.[1] ? S.ls[1].points + S.ls[1].bonus : null;
+function draftFromServer(g) {
+  const items = S.ch.filter(c => c.level === g).map(c => ({key: c.id, id: c.id, title: c.title, points: c.base_points, category_id: c.category_id || '', description: c.description || '', link: c.link || '', is_active: c.is_active}));
+  const plan = S.lp?.[g] || {};
+  const ex = [0, 1, 2, 3, 4, 5, 6].map(d => new Set(plan[d] ? items.filter(i => !plan[d].includes(i.id)).map(i => i.key) : []));
+  return {items, ex, points: S.ls?.[g]?.points ?? '', bonus: S.ls?.[g]?.bonus ?? 0, dirty: false};
+}
+const lvNumbers = () => { const top = Math.max(1, topLevel(), ...Object.keys(S.E.lv).filter(g => S.E.lv[g].dirty).map(Number)); return [...Array(top)].map((_, i) => i + 1); };
+const draft = g => (S.E.lv[g]?.dirty ? S.E.lv[g] : (S.E.lv[g] = draftFromServer(g)));
+const dayTotal = (D, d) => D.items.filter(i => i.is_active && !D.ex[d].has(i.key)).reduce((s, i) => s + (numOf(i.points) || 0), 0);
+function lvProblems(g, D = draft(g)) {
+  const out = [], pts = numOf(D.points), T = dayTarget();
+  if (g > 1 && !serverReady(1)) out.push('اول سطح ۱ را کامل و ذخیره کنید');
+  if (!pts) out.push('امتیاز چالش‌های هر روز را وارد کنید');
+  if (g > 1 && pts && T && pts > T) out.push(`امتیاز چالش‌ها از مجموع روزانه (${fa(T)}) بیشتر است`);
+  if (!D.items.some(i => i.is_active)) out.push('هنوز چالش فعالی ندارد');
+  if (D.items.some(i => !i.title.trim())) out.push('عنوان بعضی چالش‌ها خالی است');
+  if (D.items.some(i => !numOf(i.points))) out.push('امتیاز بعضی چالش‌ها درست نیست');
+  if (pts && D.items.some(i => i.is_active)) {
+    const bad = [0, 1, 2, 3, 4, 5, 6].filter(d => dayTotal(D, d) !== pts);
+    if (bad.length === 7 && new Set(bad.map(d => dayTotal(D, d))).size === 1) {
+      const diff = dayTotal(D, 0) - pts;
+      out.push(`جمع هر روز ${fa(dayTotal(D, 0))} است؛ ${diff > 0 ? `${fa(diff)} امتیاز بیشتر از ${fa(pts)}. در برنامه‌ی هفته بعضی چالش‌ها را بردارید` : `${fa(-diff)} امتیاز کم است`}`);
+    } else if (bad.length) out.push(`جمع این روزها باید ${fa(pts)} باشد: ` + bad.map(d => `${WD[d]} (${fa(dayTotal(D, d))})`).join('، '));
+  }
+  return out;
+}
+function serverReady(g) {
+  const s = S.ls?.[g], T = dayTarget();
+  if (!s || T === null || s.points > T) return false;
+  return [0, 1, 2, 3, 4, 5, 6].every(d => {
+    const ids = S.lp?.[g]?.[d];
+    return lvlChallenges(g).filter(c => !ids || ids.includes(c.id)).reduce((a, c) => a + c.base_points, 0) === s.points;
+  });
+}
+function lvSummary(g, D) {
+  const pts = numOf(D.points), T = g === 1 ? null : dayTarget(), b = g === 1 ? numOf(D.bonus) || 0 : (pts && T ? Math.max(0, T - pts) : 0);
+  const ok = !lvProblems(g, D).length;
+  return `<span class="lv-sum">${pts ? `${fa(pts)} + ${fa(b)}` : ''} <small>${fa(D.items.length)} چالش</small></span>
+    <span class="lv-st ${D.dirty ? 'dirty' : ok ? 'ok' : 'bad'}">${D.dirty ? 'ذخیره‌نشده' : ok ? 'کامل' : 'ناقص'}</span>`;
+}
+function drawLevels() {
+  const box = $('#lvbox'); if (!box) return;
+  const nums = lvNumbers(), top = nums[nums.length - 1];
+  box.innerHTML = nums.map(g => {
+    const D = draft(g), open = S.E.open === g;
+    return `<section class="lv ${open ? 'open' : ''}" id="lv${g}">
+      <button type="button" class="lv-head" aria-expanded="${open}" onclick="lvToggle(${g})">
+        <span class="lv-arrow">▾</span><b>سطح ${fa(g)}${lvLocked(g) ? ' 🔒' : ''}</b><span class="lv-meta" id="lvm${g}">${lvSummary(g, D)}</span></button>
+      ${open ? lvBody(g, D, top) : ''}</section>`;
+  }).join('') + `<button type="button" class="lv-add" onclick="lvNew()">+ سطح جدید</button>`;
+  if (S.E.open) lvRefresh(S.E.open);
+}
+function lvBody(g, D, top) {
+  const locked = lvLocked(g), dis = locked && S.ls?.[g] ? 'disabled' : '';
+  return `<div class="lv-body">
+    ${locked ? '<p class="mu">این سطح عضو دارد: امتیازها و فهرست چالش‌ها قفل‌اند. برنامه‌ی هفته و متن‌ها قابل تغییرند.</p>' : ''}
+    <h4>۱. امتیاز روزانه</h4>
+    <div class="lv-goal">
+      <label>چالش‌ها<input inputmode="numeric" value="${D.points === '' ? '' : fa(numOf(D.points) ?? D.points)}" ${dis} oninput="lvSet(${g},'points',this.value)"></label><i>+</i>
+      <label>پاداش<input id="lvb${g}" inputmode="numeric" value="${g === 1 ? fa(numOf(D.bonus) || 0) : ''}" ${g === 1 ? dis : 'readonly tabindex="-1"'} ${g === 1 ? `oninput="lvSet(1,'bonus',this.value)"` : ''}></label><i>=</i>
+      <label>مجموع<output id="lvt${g}"></output></label></div>
+    <h4>۲. چالش‌ها</h4>
+    ${D.items.map(c => itemRow(g, c, locked)).join('') || '<p class="mu">یک چالش تازه بسازید یا از سطح دیگر بیاورید.</p>'}
+    ${locked ? '' : `<div class="lv-acts"><button type="button" onclick="itemAdd(${g})">+ چالش</button>${lvNumbers().some(x => x !== g && draft(x).items.length) ? `<button type="button" onclick="copyOpen(${g})">افزودن از سطح دیگر</button>` : ''}</div>`}
+    ${D.items.some(i => i.is_active) ? `<h4>۳. برنامه‌ی هفته</h4>
+    <p class="mu">هر هفته تکرار می‌شود. تغییرها از فردا اعمال می‌شوند.</p>
+    <div class="lg-scroll"><table class="plt"><tr><th></th>${WD.map((d, i) => `<th title="${d}">${WDS[i]}</th>`).join('')}</tr>
+    ${D.items.filter(c => c.is_active).map(c => `<tr><td class="pl-name"><span id="pn_${c.key}">${esc(c.title || 'بدون عنوان')}</span><small>${fa(numOf(c.points) || 0)}+</small></td>
+      ${WD.map((n, d) => `<td><input type="checkbox" aria-label="${n}" ${D.ex[d].has(c.key) ? '' : 'checked'} onchange="planSet(${g},${d},'${c.key}',this.checked)"></td>`).join('')}</tr>`).join('')}
+    <tr class="pl-tot"><td>جمع</td>${WD.map((_, d) => `<td id="pt${g}_${d}"></td>`).join('')}</tr></table></div>
+    <button type="button" class="small" onclick="planCopy(${g})">برنامه‌ی شنبه برای همه‌ی روزها</button>` : ''}
+    <div id="lvp${g}"></div>
+    <button type="button" class="p big" onclick="lvSave(${g})">ذخیره‌ی سطح ${fa(g)}</button>
+    ${g > 1 && g === top && !locked ? `<button type="button" class="small danger" style="margin-top:8px" onclick="lvDelete(${g})">حذف سطح ${fa(g)}</button>` : ''}
+  </div>`;
+}
+function itemRow(g, c, locked) {
+  const open = S.E.item === c.key, cat = S.cats.find(k => k.id === c.category_id), dis = locked ? 'disabled' : '';
+  const set = f => `itemSet(${g},'${c.key}','${f}',this.value)`;
+  return `<div class="it ${open ? 'open' : ''}">
+    <button type="button" class="it-head" aria-expanded="${open}" onclick="itemToggle('${c.key}')">
+      <span class="it-dot" style="background:${cat?.color || '#9aa6bf'}"></span>
+      <span class="it-t"><span id="it_${c.key}">${esc(c.title || 'چالش بدون عنوان')}</span>${c.from ? `<small>کپی از سطح ${fa(c.from)}</small>` : ''}${c.is_active ? '' : '<small>غیرفعال</small>'}</span>
+      <b class="it-p" id="ip_${c.key}">${fa(numOf(c.points) || 0)}</b><span class="lv-arrow">▾</span></button>
+    ${open ? `<div class="f it-body">
+      <label class="full">عنوان<input value="${esc(c.title)}" oninput="${set('title')}"></label>
+      <label>امتیاز<input inputmode="numeric" value="${c.points === '' ? '' : fa(numOf(c.points) ?? c.points)}" ${dis} oninput="${set('points')}"></label>
+      <label>دسته<select onchange="${set('category_id')};drawLevels()"><option value="">بدون دسته</option>${S.cats.map(k => `<option value="${k.id}" ${k.id === c.category_id ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}</select></label>
+      <label class="full">توضیح<textarea rows="2" oninput="${set('description')}">${esc(c.description)}</textarea></label>
+      <label class="full">لینک توضیح بیشتر (https)<input dir="ltr" value="${esc(c.link)}" oninput="${set('link')}"></label>
+      ${locked ? '' : `<label class="it-act"><input type="checkbox" ${c.is_active ? 'checked' : ''} onchange="itemSet(${g},'${c.key}','is_active',this.checked);drawLevels()"> فعال</label>
+      <button type="button" class="small danger" onclick="itemDel(${g},'${c.key}')">حذف چالش</button>`}
+    </div>` : ''}</div>`;
+}
+function lvRefresh(g) {
+  const D = draft(g), pts = numOf(D.points), T = g === 1 ? (pts || 0) + (numOf(D.bonus) || 0) : dayTarget();
+  const m = $('#lvm' + g); if (m) m.innerHTML = lvSummary(g, D);
+  const t = $('#lvt' + g); if (t) t.textContent = T ? fa(T) : '—';
+  if (g > 1 && $('#lvb' + g)) $('#lvb' + g).value = pts && T ? fa(Math.max(0, T - pts)) : '';
+  for (let d = 0; d < 7; d++) { const el = $(`#pt${g}_${d}`); if (el) { el.textContent = fa(dayTotal(D, d)); el.className = dayTotal(D, d) === pts ? 'ok' : 'bad'; } }
+  const p = $('#lvp' + g), probs = lvProblems(g, D);
+  if (p) p.innerHTML = probs.length ? `<div class="banner">${probs.map(esc).join('<br>')}${lvLocked(g) ? '' : '<br><small>می‌توانید ناقص ذخیره کنید؛ تا کامل نشود کسی وارد این سطح نمی‌شود.</small>'}</div>` : '';
+}
+function lvTouch(g) { draft(g).dirty = true; }
+function lvToggle(g) { S.E.open = S.E.open === g ? null : g; S.E.item = null; drawLevels(); if (S.E.open) $('#lv' + g).scrollIntoView({block: 'start', behavior: 'smooth'}); }
+function lvSet(g, f, v) { const D = draft(g); D[f] = v; D.dirty = true; lvRefresh(g); }
+function itemToggle(key) { S.E.item = S.E.item === key ? null : key; drawLevels(); }
+function itemSet(g, key, f, v) {
+  const D = draft(g), c = D.items.find(i => i.key === key); c[f] = v; D.dirty = true;
+  if (f === 'title') ['it_', 'pn_'].forEach(p => { const el = $('#' + p + key); if (el) el.textContent = v || 'بدون عنوان'; });
+  if (f === 'points') { const el = $('#ip_' + key); if (el) el.textContent = fa(numOf(v) || 0); const sm = $('#pn_' + key)?.nextElementSibling; if (sm) sm.textContent = fa(numOf(v) || 0) + '+'; }
+  lvRefresh(g);
+}
+function itemAdd(g) {
+  const D = draft(g), key = newKey();
+  D.items.push({key, id: null, title: '', points: 1, category_id: '', description: '', link: '', is_active: true}); D.dirty = true;
+  S.E.item = key; drawLevels(); $('#it_' + key)?.closest('.it').scrollIntoView({block: 'center', behavior: 'smooth'});
+}
+function itemDel(g, key) {
+  const D = draft(g); D.items = D.items.filter(i => i.key !== key); D.ex.forEach(s => s.delete(key)); D.dirty = true; S.E.item = null; drawLevels();
+}
+function planSet(g, d, key, on) { const D = draft(g); on ? D.ex[d].delete(key) : D.ex[d].add(key); D.dirty = true; lvRefresh(g); }
+function planCopy(g) { const D = draft(g); D.ex = D.ex.map(() => new Set(D.ex[0])); D.dirty = true; drawLevels(); }
+function copyOpen(g) {
+  const mine = new Set(draft(g).items.map(i => i.title.trim()));
+  openModal(`<h3>افزودن به سطح ${fa(g)}</h3><p class="mu">چالش‌ها را تیک بزنید. نسخه‌ی کپی مستقل است و اصل تغییر نمی‌کند.</p>
+    ${lvNumbers().filter(x => x !== g && draft(x).items.length).map(x => `<div class="cp-h"><b>سطح ${fa(x)}</b><button type="button" class="small" onclick="copyAll(this)">همه</button></div><div>
+      ${draft(x).items.map(c => `<label class="cp"><input type="checkbox" value="${x}|${c.key}" onchange="copyCount()"><span>${esc(c.title || 'بدون عنوان')}${mine.has(c.title.trim()) ? '<small>در این سطح هست</small>' : ''}</span><b>${fa(numOf(c.points) || 0)}</b></label>`).join('')}</div>`).join('')}
+    <div class="cp-foot"><button type="button" class="p" id="cpgo" disabled onclick="copyDo(${g})">چالشی انتخاب نشده</button><button type="button" class="ghost2" onclick="closeModal()">انصراف</button></div>`);
+}
+function copyAll(btn) { const boxes = [...btn.parentElement.nextElementSibling.querySelectorAll('input')], on = boxes.some(b => !b.checked); boxes.forEach(b => b.checked = on); copyCount(); }
+function copyCount() { const n = document.querySelectorAll('.cp input:checked').length, b = $('#cpgo'); b.disabled = !n; b.textContent = n ? `افزودن ${fa(n)} چالش` : 'چالشی انتخاب نشده'; }
+function copyDo(g) {
+  const D = draft(g);
+  const added = [...document.querySelectorAll('.cp input:checked')].map(i => {
+    const [x, key] = i.value.split('|'), c = draft(+x).items.find(k => k.key === key);
+    return {...c, key: newKey(), id: null, is_active: true, from: +x};
+  });
+  D.items.push(...added); D.dirty = true; S.E.item = added.length === 1 ? added[0].key : null;
+  closeModal(); document.querySelectorAll('.busy').forEach(b => b.classList.remove('busy')); drawLevels();
+  notify(`${fa(added.length)} چالش اضافه شد؛ بعد از ویرایش، سطح را ذخیره کنید`);
+}
+function lvNew() {
+  if (!serverReady(1)) return notify('اول سطح ۱ را کامل و ذخیره کنید', false);
+  const nums = lvNumbers(), last = nums[nums.length - 1];
+  if (last > topLevel()) { S.E.open = null; return lvToggle(last); }
+  const g = last + 1; S.E.lv[g] = {items: [], ex: [0, 1, 2, 3, 4, 5, 6].map(() => new Set()), points: '', bonus: 0, dirty: true};
+  S.E.open = null; lvToggle(g);
+}
+async function lvSave(g) {
+  const D = draft(g), pts = numOf(D.points), bonus = g === 1 ? numOf(D.bonus) ?? 0 : 0;
+  const fail = m => notify(m, false);
+  if (!pts) return fail('امتیاز چالش‌های هر روز را وارد کنید');
+  if (!D.items.length) return fail('حداقل یک چالش اضافه کنید');
+  if (D.items.some(i => !i.title.trim())) return fail('عنوان همه‌ی چالش‌ها را وارد کنید');
+  if (D.items.some(i => !numOf(i.points))) return fail('امتیاز هر چالش باید ۱ یا بیشتر باشد');
+  if (lvLocked(g) && lvProblems(g, D).length) return fail(lvProblems(g, D)[0]);
+  const items = D.items.map(i => ({key: i.key, id: i.id, title: i.title.trim(), points: numOf(i.points), category_id: i.category_id || null, description: i.description.trim() || null, link: i.link.trim() || null, is_active: i.is_active}));
+  const custom = D.ex.some(s => s.size);
+  const plan = custom ? Object.fromEntries(D.ex.map((s, d) => [d, D.items.filter(i => i.is_active && !s.has(i.key)).map(i => i.key)])) : null;
+  if (plan && Object.values(plan).some(a => !a.length)) return fail('هر روز هفته حداقل یک چالش لازم دارد');
+  const {data: ready, error} = await sb.rpc('save_level', {p_ws: S.wid, p_level: g, p_points: pts, p_bonus: bonus, p_items: items, p_plan: plan});
+  if (error) return fail(error.message);
+  delete S.E.lv[g]; S.E.item = null;
+  notify(ready ? `سطح ${fa(g)} ذخیره شد ✅` : `سطح ${fa(g)} به‌صورت ناقص ذخیره شد`); reload();
+}
+async function lvDelete(g) {
+  if (!confirm(`سطح ${fa(g)} و چالش‌هایش حذف شود؟`)) return;
+  if (g <= topLevel()) {
+    const {error} = await sb.rpc('delete_level', {p_ws: S.wid, p_level: g});
+    if (error) return notify(error.message, false);
+  }
+  delete S.E.lv[g]; S.E.open = null; notify('سطح حذف شد'); reload();
+}
+
+/* ---------- تاریخچه‌ی درخواست‌ها ---------- */
+const REQ_ST = {approved: 'تأیید شد', rejected: 'رد شد', cancelled: 'منقضی شد', pending: 'در انتظار'};
+async function admHist() {
+  const [de, au, pm] = await Promise.all([
+    sb.from('day_edit_requests').select('*').eq('workspace_id', S.wid).order('created_at', {ascending: false}).limit(200),
+    sb.from('audit_log').select('target_id,action,created_at').eq('workspace_id', S.wid).eq('target_type', 'membership').in('action', ['approve', 'reject']).order('created_at', {ascending: false}).limit(200),
+    sb.from('memberships').select('user_id,profile,joined_at,status').eq('workspace_id', S.wid)]);
+  if (S.adminSub !== 'hist') return;
+  const head = `<div class="admhead"><h2>تاریخچه‌ی درخواست‌ها</h2><button class="backarr" type="button" onclick="openAdm('req')" aria-label="بازگشت">${svg('<path d="M15 6l-6 6 6 6"/>', 'currentColor', 18)}</button></div>`;
+  const err = de.error || au.error || pm.error;
+  if (err) { $('#main').innerHTML = head + `<div class="msg err">${esc(err.message)}</div>`; return; }
+  const names = {}; pm.data.forEach(x => names[x.user_id] = nmOf(x.profile));
+  const when = t => new Date(t).toLocaleDateString('fa-IR-u-ca-persian', {timeZone: 'Asia/Tehran', day: 'numeric', month: 'long'}) + '، ' + new Date(t).toLocaleTimeString('fa-IR', {timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit'});
+  const rows = [
+    ...de.data.map(r => ({at: r.created_at, who: names[r.member_id], st: r.status, what: 'ویرایش روز ' + fd(r.activity_date, {weekday: 'long', day: 'numeric', month: 'long'}),
+      sub: `ثبت درخواست: ${when(r.created_at)}${r.decided_at ? `<br>نتیجه: ${when(r.decided_at)}` : ''}`})),
+    ...au.data.map(r => ({at: r.created_at, who: names[r.target_id], st: r.action === 'approve' ? 'approved' : 'rejected', what: 'عضویت در لیگ', sub: `نتیجه: ${when(r.created_at)}`})),
+    ...pm.data.filter(x => x.status === 'pending').map(x => ({at: x.joined_at, who: names[x.user_id], st: 'pending', what: 'عضویت در لیگ', sub: `ثبت درخواست: ${when(x.joined_at)}`}))
+  ].sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+  $('#main').innerHTML = head + `<div class="c">${rows.map(r => `<div class="row" style="align-items:flex-start"><div><b>${esc(r.who || '—')}</b><div>${r.what}</div><div class="mu">${r.sub}</div></div><span class="rq ${r.st}">${REQ_ST[r.st] || esc(r.st)}</span></div>`).join('') || '<p class="mu">هنوز درخواستی ثبت نشده است.</p>'}</div>`;
+}
+
+/* ---------- نشان درخواست جدید روی آیکن مدیریت ---------- */
+function admPaint() {
+  const b = $('#nav-admin'); if (!b) return;
+  const n = S.admPend?.ws === S.wid ? S.admPend.n : 0;
+  b.classList.toggle('pend', n > 0); b.querySelector('.cbdg')?.remove();
+  if (n > 0) b.insertAdjacentHTML('beforeend', `<em class="cbdg">${n > 99 ? '+' + fa(99) : fa(n)}</em>`);
+}
+async function admBadge() {
+  const ws = S.wid; admPaint();
+  if (!ws || !S.isAdmin || document.hidden) return;
+  const head = {count: 'exact', head: true};
+  const [a, b] = await Promise.all([
+    sb.from('memberships').select('user_id', head).eq('workspace_id', ws).eq('status', 'pending'),
+    sb.from('day_edit_requests').select('id', head).eq('workspace_id', ws).eq('status', 'pending')]);
+  if (a.error || b.error || ws !== S.wid) return;
+  S.admPend = {ws, n: (a.count || 0) + (b.count || 0)}; admPaint();
+}
+setInterval(admBadge, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) admBadge(); });
 
 async function admCat() {
   admPage('دسته‌ها', `<div class="c">${S.cats.map(catRow).join('') || '<p class="mu">هنوز دسته‌ای نیست.</p>'}</div>
@@ -1625,61 +1871,8 @@ async function admSet() {
   <div class="c"><h3>لوگوی لیگ</h3><div class="row nob" style="justify-content:flex-start">${logo(56)}${fileBtn('wslogo', 'تغییر لوگو', 'setLogo(this)')}</div></div>`);
 }
 
-const ADMIN_PAGES = {req: admReq, mem: admMem, inv: admInv, ch: admCh, cat: admCat, fld: admFld, blog: admBlog, set: admSet};
+const ADMIN_PAGES = {req: admReq, mem: admMem, inv: admInv, ch: admCh, cat: admCat, fld: admFld, blog: admBlog, set: admSet, hist: admHist};
 
-function levelEditorHtml() {
-  const top = Math.max(1, topLevel()); let h = '';
-  for (let L = 1; L <= top; L++) {
-    const locked = L <= S.ws.levels_started;
-    const list = S.ch.filter(c => c.level === L);
-    h += `<div class="c" data-level="${L}" style="border-style:dashed"><h3>سطح ${fa(L)} ${locked ? '<span class="lock">🔒 شروع شده</span>' : ''}</h3>
-      ${list.map(c => challengeRow(c, locked)).join('')}
-      ${locked ? '' : `<button class="small" onclick="addChallenge(${L})">+ چالش</button>`}</div>`;
-  }
-  return h;
-}
-function challengeRow(c, locked) {
-  const dis = locked ? 'disabled' : '';
-  return `<div class="c ch-row" data-id="${c.id}" data-locked="${locked ? 1 : 0}" style="margin:6px 0">
-    <div class="f">
-      <label class="full">عنوان<input class="cf-t" value="${esc(c.title)}"></label>
-      <label>امتیاز<input class="cf-p" inputmode="numeric" value="${fa(c.base_points)}" ${dis}></label>
-      <label>دسته<select class="cf-k"><option value="">بدون دسته</option>${S.cats.map(k => `<option value="${k.id}" ${k.id === c.category_id ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}</select></label>
-      <label class="full">توضیح<textarea class="cf-d" rows="2">${esc(c.description || '')}</textarea></label>
-      <label class="full">لینک توضیح بیشتر (https)<input class="cf-l" dir="ltr" value="${esc(c.link || '')}"></label>
-    </div>
-    <div class="row nob"><label><input type="checkbox" class="cf-a" style="width:auto" ${c.is_active ? 'checked' : ''} ${dis}> فعال</label>
-    ${locked ? '<span class="lock">قفل</span>' : `<button class="small danger" onclick="this.closest('.ch-row').remove()">حذف</button>`}</div></div>`;
-}
-function addChallenge(L) {
-  const box = document.querySelector(`[data-level="${L}"]`);
-  box.insertAdjacentHTML('beforeend', challengeRow({id: '', title: '', base_points: 1, category_id: null, description: '', link: '', is_active: true}, false));
-}
-function addLevel() {
-  const top = Math.max(1, document.querySelectorAll('[data-level]').length);
-  $('#lv-editor').insertAdjacentHTML('beforeend', `<div class="c" data-level="${top + 1}" style="border-style:dashed"><h3>سطح ${fa(top + 1)}</h3>
-    ${challengeRow({id: '', title: '', base_points: 1, category_id: null, description: '', link: '', is_active: true}, false)}
-    <button class="small" onclick="addChallenge(${top + 1})">+ چالش</button></div>`);
-}
-async function saveLevels() {
-  const items = []; let bad = null;
-  document.querySelectorAll('[data-level]').forEach(box => {
-    const L = +box.dataset.level;
-    box.querySelectorAll('.ch-row').forEach(r => {
-      const title = r.querySelector('.cf-t').value.trim();
-      const pts = normD(r.querySelector('.cf-p').value);
-      if (!title && !r.dataset.id) return; // ردیف خالی جدید
-      items.push({id: r.dataset.id || null, level: L, title, points: pts, category_id: r.querySelector('.cf-k').value || null,
-        description: r.querySelector('.cf-d').value.trim() || null, link: r.querySelector('.cf-l').value.trim() || null,
-        is_active: r.querySelector('.cf-a').checked});
-    });
-  });
-  if (!items.length) return notify('حداقل یک چالش لازم است', false);
-  if (items.some(i => !i.title)) return notify('عنوان همه چالش‌ها را وارد کنید', false);
-  const {error} = await sb.rpc('save_challenges', {p_ws: S.wid, p_items: items});
-  if (error) return notify(error.message, false);
-  notify('چالش‌ها و سطح‌ها ذخیره شد ✅'); reload();
-}
 async function decideMember(uid, ok) {
   const {error} = await sb.rpc('approve_membership', {p_ws: S.wid, p_user: uid, p_ok: ok});
   notify(error ? error.message : ok ? 'عضو تایید شد ✅' : 'درخواست رد شد', !error); adminView();
@@ -1904,7 +2097,7 @@ function renderDrawer() {
     ${item('chat', 'پیام‌های شخصی' + (S.pmWs === S.wid && S.pmCount ? `</span><em class="cnt">${fa(S.pmCount)}</em><span>` : ''), "drawerGo('pm')", member)}
     ${item('leagues', 'لیگ‌ها', "drawerGo('wsList')")}
     ${item('logout', 'خروج از حساب', 'logout()', true, 'danger')}
-    <div class="drw-ver">نسخه ۷.۱</div>`;
+    <div class="drw-ver">نسخه ۷.۲</div>`;
 }
 function setPmBadge() {
   const n = S.pmWs === S.wid ? S.pmCount || 0 : 0, b = $('#mailbtn');
@@ -2345,71 +2538,6 @@ async function sendMsg() {
   if (error) return notify('ارسال نشد: ' + error.message, false);
   (sent || []).forEach(r => sb.functions.invoke('chat-push', {body: {message_id: r.id}}).catch(() => {}));
   notify('پیام ارسال شد ✅'); chatView('out');
-}
-
-// ---- پاداش هر مرحله ----
-async function saveBonus(g) {
-  const mode = $('#bm_' + g).value, value = +normD($('#bv_' + g).value);
-  const {error} = await sb.rpc('set_level_bonus', {p_ws: S.wid, p_level: g, p_mode: mode, p_value: value});
-  if (error) return notify(error.message, false);
-  notify('پاداش مرحله ذخیره شد ✅'); reload();
-}
-
-// ---- برنامه‌ی روزهای هفته ----
-let PL = {level: 1, start: null, ids: {}, allEq: false};
-function openWeeks() { return (S.weeks || []).filter(w => w.status !== 'closed' && w.end_date >= S.today); }
-async function loadPlanner() {
-  const weeks = openWeeks();
-  if (!$('#planBox')) return;
-  if (!weeks.length) { $('#planBox').innerHTML = '<div class="c"><p class="mu">هفته‌ی بازی برای برنامه‌ریزی پیدا نشد.</p></div>'; return; }
-  if (!PL.start || !weeks.some(w => w.start_date === PL.start)) PL.start = weeks[0].start_date;
-  if (!PL.level || PL.level > Math.max(1, topLevel())) PL.level = 1;
-  await drawPlanner();
-}
-function setPL(level, start) { if (level) PL.level = level; if (start) PL.start = start; drawPlanner(); }
-async function drawPlanner() {
-  const box = $('#planBox'), weeks = openWeeks(), top = Math.max(1, topLevel());
-  const {data, error} = await sb.rpc('week_plan', {p_ws: S.wid, p_level: PL.level, p_start: PL.start});
-  if (error) return box.innerHTML = `<div class="c msg err">${esc(error.message)}</div>`;
-  PL.ids = {}; (data || []).forEach(r => (PL.ids[r.activity_date] ??= new Set()).add(r.challenge_id));
-  const days = [...Array(7)].map((_, i) => addDays(PL.start, i));
-  const chs = S.ch.filter(c => c.level === PL.level && c.is_active);
-  box.innerHTML = `<div class="c"><h3>برنامه‌ی روزهای هفته</h3>
-    <div class="chips-row">${[...Array(top)].map((_, i) => i + 1).map(g => `<button type="button" class="${g === PL.level ? 'on' : ''}" onclick="setPL(${g},null)">مرحله ${fa(g)}</button>`).join('')}</div>
-    <select id="plWeek" onchange="setPL(null,this.value)">${weeks.map(w => `<option value="${w.start_date}" ${w.start_date === PL.start ? 'selected' : ''}>${fd(w.start_date, {day: 'numeric', month: 'long'})} تا ${fd(w.end_date, {day: 'numeric', month: 'long'})}</option>`).join('')}</select>
-    <p class="mu" style="margin:6px 0">فقط روزهای آینده قابل تغییرند. جمع امتیاز همه‌ی روزها باید برابر باشد.</p>
-    <div class="lg-scroll"><table class="plt"><tr><th>چالش</th>${days.map(d => `<th class="${d <= S.today ? 'past' : ''}">${fd(d, {weekday: 'long'})}</th>`).join('')}</tr>
-    ${chs.map(c => `<tr><td class="pl-name">${esc(c.title)}<small>${fa(c.base_points)}+</small></td>${days.map(d => `<td><input type="checkbox" class="plc" data-d="${d}" data-c="${c.id}" data-p="${c.base_points}" ${PL.ids[d]?.has(c.id) ? 'checked' : ''} ${d <= S.today ? 'disabled' : ''} onchange="planTotals()"></td>`).join('')}</tr>`).join('')}
-    <tr class="pl-tot"><td>جمع امتیاز</td>${days.map(d => `<td id="pt_${d}">—</td>`).join('')}</tr></table></div>
-    <div class="brow" style="margin-top:12px"><span>پاداش این مرحله در این هفته</span>
-      <select id="bmode"><option value="none" ${(S.lb?.[PL.start + '|' + PL.level]?.mode || 'none') === 'none' ? 'selected' : ''}>بدون پاداش</option><option value="percent" ${S.lb?.[PL.start + '|' + PL.level]?.mode === 'percent' ? 'selected' : ''}>درصد</option><option value="fixed" ${S.lb?.[PL.start + '|' + PL.level]?.mode === 'fixed' ? 'selected' : ''}>عدد ثابت</option></select>
-      <input id="bval" inputmode="numeric" value="${fa(S.lb?.[PL.start + '|' + PL.level]?.value ?? 0)}"><button class="small" type="button" onclick="saveWeekBonus()">ذخیره</button></div>
-    <button class="p big" style="margin-top:10px" type="button" onclick="savePlan()">ذخیره برنامه‌ی هفته</button></div>`;
-  planTotals();
-}
-function planTotals() {
-  const days = [...Array(7)].map((_, i) => addDays(PL.start, i));
-  const sums = {}; days.forEach(d => sums[d] = 0);
-  document.querySelectorAll('.plc').forEach(i => { if (i.checked) sums[i.dataset.d] += +i.dataset.p; });
-  const first = sums[days[0]];
-  PL.allEq = first > 0 && days.every(d => sums[d] === first);
-  days.forEach(d => { const el = $('#pt_' + d); if (el) { el.textContent = fa(sums[d]); el.className = PL.allEq ? 'ok' : (sums[d] !== first ? 'bad' : ''); } });
-}
-async function saveWeekBonus() {
-  const mode = $('#bmode').value, value = +normD($('#bval').value || '0');
-  const {error} = await sb.rpc('set_level_bonus', {p_ws: S.wid, p_level: PL.level, p_week_start: PL.start, p_mode: mode, p_value: value});
-  if (error) return notify(error.message, false);
-  notify('پاداش این هفته ذخیره شد ✅'); reload();
-}
-async function savePlan() {
-  planTotals();
-  if (!PL.allEq) return notify('جمع امتیاز همه‌ی روزهای هفته باید برابر و بیشتر از صفر باشد', false);
-  const plan = {};
-  [...Array(7)].map((_, i) => addDays(PL.start, i)).filter(d => d > S.today)
-    .forEach(d => plan[d] = [...document.querySelectorAll(`.plc[data-d="${d}"]:checked`)].map(i => i.dataset.c));
-  const {error} = await sb.rpc('save_week_plan', {p_ws: S.wid, p_level: PL.level, p_start: PL.start, p_plan: plan});
-  if (error) return notify(error.message, false);
-  notify('برنامه‌ی هفته ذخیره شد ✅'); reload();
 }
 
 /* ---------- مجله (مطالب) ---------- */
@@ -3086,7 +3214,7 @@ const chatParam = new URLSearchParams(location.search).get('chat');
 const pmParam = new URLSearchParams(location.search).get('pm');
 const postParam = new URLSearchParams(location.search).get('npost');
 if (chatParam) history.replaceState(null, '', location.pathname);
-const APP_VER = '7.1';
+const APP_VER = '7.2';
 const newer = (a, b) => a.localeCompare(b, undefined, {numeric: true}) > 0;
 async function checkVersion() {
   if ($('#upd') || document.hidden) return;
